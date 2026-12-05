@@ -1,0 +1,252 @@
+{
+  "Metadata": {
+    "title": "Fabian Kleine | Web Developer",
+    "description": "Fabian Kleine is a web developer from Germany. Projects, tech stack and how to get in touch.",
+    "projectTitle": "{title} | Fabian Kleine"
+  },
+  "Nav": {
+    "main": "Main",
+    "home": "Overview",
+    "projects": "Projects",
+    "about": "About",
+    "awards": "Awards",
+    "contact": "Contact",
+    "toggle": "Open menu",
+    "theme": "Toggle dark mode"
+  },
+  "Search": {
+    "open": "Search",
+    "title": "Search",
+    "description": "Search pages, projects and settings",
+    "placeholder": "Search fabian-kleine.dev",
+    "empty": "No results.",
+    "pages": "Pages",
+    "home": "Overview",
+    "projects": "All projects",
+    "about": "About",
+    "awards": "Awards",
+    "projectsGroup": "Projects",
+    "actions": "Actions",
+    "contact": "Send a message",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match system"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "Footer": {
+    "label": "Site map",
+    "contactLine": "More ways to reach me: <contact>send a message</contact> or find me on <github>GitHub</github>.",
+    "explore": "Explore",
+    "connect": "Connect",
+    "legal": "Legal",
+    "contact": "Contact form",
+    "copyright": "Copyright © {year} Fabian Kleine. All rights reserved."
+  },
+  "Consent": {
+    "eyebrow": "Privacy",
+    "title": "Load project videos?",
+    "description": "The project showcase videos are hosted by jsDelivr and GitHub. Loading them sends your IP address to these providers, partly in the USA. Without your consent, only preview images are shown.",
+    "details": "More in the <link>Privacy Policy</link>. You can change your choice at any time via \"Privacy settings\" in the footer.",
+    "allow": "Allow videos",
+    "deny": "Images only",
+    "settings": "Privacy settings",
+    "videoBlocked": "This video is hosted on {host}. Loading it sends your IP address to that provider."
+  },
+  "Legal": {
+    "title": "Legal",
+    "metaTitle": "{title} | Fabian Kleine",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "imprint": "Legal Notice"
+  },
+  "Contact": {
+    "title": "Get in touch",
+    "description": "Questions, ideas or a concrete project? Fill in the form and I'll get back to you as soon as I can.",
+    "name": "Name",
+    "namePlaceholder": "John Doe",
+    "email": "Email",
+    "emailPlaceholder": "john.doe@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "What's it about?",
+    "message": "Message",
+    "messagePlaceholder": "Your message",
+    "acceptPrivacy": "I have read the <link>Privacy Policy</link>.",
+    "sending": "Sending",
+    "success": "Thank you for your message! I will get back to you as soon as possible.",
+    "send": "Send message",
+    "close": "Close",
+    "errors": {
+      "nameRequired": "Name is required",
+      "invalidEmail": "Invalid email address",
+      "subjectRequired": "Subject is required",
+      "messageRequired": "Message is required",
+      "privacyRequired": "Please confirm that you have read the privacy policy",
+      "sendFailed": "Failed to send message. Please try again later.",
+      "unknown": "An unknown error occurred"
+    }
+  },
+  "Media": {
+    "play": "Play",
+    "replay": "Replay",
+    "pause": "Pause",
+    "unavailable": "Video not available"
+  },
+  "Project": {
+    "live": "Live",
+    "source": "Open source",
+    "offline": "Offline",
+    "learnMore": "Learn more",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code"
+  },
+  "ProjectPage": {
+    "languageLabel": "Language notice",
+    "languageFallback": "This project is only available in {language, select, de {German} other {English}}.",
+    "back": "All projects",
+    "liveDemo": "Try the live demo",
+    "viewCode": "View source code",
+    "highlightsEyebrow": "Highlights",
+    "highlightsTitle": "What it does.",
+    "storyEyebrow": "Behind the scenes",
+    "storyTitle": "How it was built.",
+    "specs": "Tech specs",
+    "status": "Status",
+    "demo": "Live demo",
+    "source": "Source",
+    "builtWith": "Built with",
+    "next": "Next project"
+  },
+  "Projects": {
+    "eyebrow": "Projects",
+    "title": "Everything I've built.",
+    "lead": "{total} projects, {openSource} of them open source."
+  },
+  "Home": {
+    "ribbon": {
+      "latest": "New project: {title}.",
+      "cta": "Learn more"
+    },
+    "hero": {
+      "eyebrow": "Web Developer",
+      "available": "Available for new projects",
+      "tagline": "Built for the web.",
+      "intro": "I'm an apprentice and self-taught developer. I build modern, accessible web apps with clean code and a great user experience.",
+      "viewProjects": "View projects",
+      "contact": "Get in touch"
+    },
+    "numbers": {
+      "eyebrow": "At a glance",
+      "title": "A team of one. Real output.",
+      "projects": "Projects shipped",
+      "tech": "Technologies in the stack",
+      "certifications": "Shopware 6 certifications",
+      "openSource": "Open source projects",
+      "live": "{live} of {total} projects are live right now."
+    },
+    "projects": {
+      "eyebrow": "Projects",
+      "title": "Built to be used.",
+      "lead": "A selection of what I've designed, built and shipped. Each one solves a real problem, most of them my own.",
+      "moreTitle": "And more.",
+      "moreText": "{count} more projects, from small tools to early experiments.",
+      "moreCta": "See all projects"
+    },
+    "stack": {
+      "eyebrow": "Tech specs",
+      "title": "The stack.",
+      "lead": "{count} technologies I work with, and how well I know each of them.",
+      "primary": "Daily drivers",
+      "secondary": "Toolbox",
+      "level": "{level, select, 1 {Basics} 2 {Familiar} 3 {Proficient} 4 {Advanced} other {Expert}}",
+      "levelAria": "Proficiency {level} of 5"
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "From school straight into code.",
+      "summary": "My path so far: from school straight into an apprenticeship as an IT specialist for application development, where I build and maintain Shopware shops and plugins.",
+      "journey": "Journey",
+      "badgeAlt": "Fabian Kleine personal badge",
+      "record": [
+        {
+          "period": "Since 2024",
+          "title": "IT Specialist for Application Development",
+          "org": "Apprenticeship at a Shopware agency",
+          "bullets": [
+            "Building and maintaining client shops and Shopware Store plugins",
+            "Shopware 6 certified in backend and frontend development"
+          ]
+        },
+        {
+          "period": "2024",
+          "title": "Abitur",
+          "org": "University entrance qualification",
+          "bullets": []
+        }
+      ]
+    },
+    "awards": {
+      "eyebrow": "Awards",
+      "title": "Earned, not given.",
+      "lead": "One badge for each technology I've put serious time into. Select a badge to see where it's been used.",
+      "certificationsCaption": "{count, plural, one {# certification} other {# certifications}}",
+      "projectsCaption": "{count, plural, one {# project} other {# projects}}",
+      "certifications": "Certifications",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "projects": "Projects",
+      "liveDemos": "Live demos",
+      "openSource": "Open source"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Have a project in mind?",
+      "tagline": "Let's talk.",
+      "text": "Questions, ideas or a concrete project: send me a message and I'll get back to you as soon as I can.",
+      "message": "Send a message",
+      "github": "Find me on GitHub",
+      "location": "Niederrhein, Germany",
+      "localTime": "It's <time></time> here.",
+      "mapLabel": "Map of Europe with a pin on the Niederrhein region in Germany, where I live"
+    }
+  },
+  "Awards": {
+    "alt": "{name} badge",
+    "open": "Show details for {name}",
+    "certifications": "Certifications",
+    "validUntil": "Valid until {date}",
+    "usedIn": "Used in",
+    "partners": "Works well with",
+    "items": {
+      "shopware": {
+        "unit": "Commerce Specialist",
+        "summary": "My daily work at a Shopware agency: building and maintaining client shops and developing plugins for the Shopware Store. Backed by official Shopware 6 certifications from Shopware AG, covering backend development at two levels and storefront frontend development.",
+        "work": [
+          "Client shops at a Shopware agency (build and maintenance)",
+          "Shopware Store plugin (sole developer)",
+          "Major rewrites of two Store plugins"
+        ]
+      },
+      "nextjs": {
+        "unit": "Full-Stack Builder",
+        "summary": "My framework of choice for full stack React apps, from database backed web apps to this portfolio."
+      },
+      "react": {
+        "unit": "Interface Builder",
+        "summary": "Component driven interfaces, from small single purpose tools to full applications."
+      },
+      "postgresql": {
+        "unit": "Data Architect",
+        "summary": "The relational database behind my full stack apps, always paired with a type safe TypeScript ORM: Drizzle for a lightweight, SQL-like approach, Prisma for a schema first workflow with a generated client and migrations, plus Prisma Accelerate for query caching."
+      },
+      "tailwindcss": {
+        "unit": "Design Systems",
+        "summary": "My default for styling, used in nearly every project. Paired with Shadcn UI, I get accessible components that live as source code in my project and can be shaped to fit any design."
+      }
+    }
+  }
+}

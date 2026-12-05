@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev      # Start development server
 pnpm build    # Production build
 pnpm start    # Start production server
-pnpm lint     # ESLint
+pnpm lint     # ESLint (flat config in eslint.config.mjs)
+pnpm icons    # Download SimpleIcons brand icons to public/icons/tech
 ```
 
 No test suite is configured.
@@ -19,21 +20,24 @@ A shadcn MCP server is configured in [.mcp.json](.mcp.json). It exposes shadcn c
 
 ## Architecture
 
-Personal portfolio site built with **Next.js 15 App Router**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **MDX** for project content.
+Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **TypeScript**, **Tailwind CSS 4**, **shadcn/ui** and **MDX** for project content. The design follows apple.com: white and `#f5f5f7` surfaces, pill buttons, large tight headlines, frosted nav, one action blue.
 
 ### Content Management
 
-Projects are MDX files in [projects/](projects/) with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts) — `projectSlugs` lists all projects, `featuredProjectSlugs` controls the homepage feature grid. No code changes needed to add/remove projects from display.
+Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage bento grid. A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
 
-`config.ts` also defines the two tech stack marquees and the tech cloud shown on the homepage.
+`config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates, the awards and the personal badge shown in the About section.
 
 ### Key Directories
 
-- [app/](app/) — App Router pages and API routes. `app/projects/[slug]` renders MDX project pages dynamically.
-- [components/](components/) — Split into `ui/` (Shadcn base components), `magicui/` (typing animation, blur fade, bento grid), `aceternityui/` (3D marquee), `home/` (homepage sections), and root-level shared components.
-- [lib/](lib/) — Utility helpers.
-- [hooks/](hooks/) — Custom React hooks (currently `useCookie` for cookie consent).
-- [projects/](projects/) — MDX project content files.
+- [app/](app/): App Router pages and server actions. `app/projects/[slug]` renders MDX project pages.
+- [components/](components/): `ui/` (shadcn components, maia style), `home/` (homepage sections: awards, map, count-up), `blog/` (MDX media and typography), `legal/`, and root-level shared components (nav, footer, section, project tile, command menu).
+- [lib/](lib/): helpers (`projects.ts`, `awards.ts`, `consent.ts`, `nav.ts`, `utils.ts`).
+- [projects/](projects/): MDX project content files.
+
+### shadcn
+
+Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`) and the `cn` package. Theme tokens live in [app/globals.css](app/globals.css): Apple palette for light and dark, plus custom `--surface` (alternating section band), `--link` and `--success`. Type scale utilities: `type-hero`, `type-headline`, `type-title`, `type-eyebrow`, `type-lead`, `type-stat`; also `text-gradient` and `glass`. Fonts are the system stack (SF Pro on Apple devices) with Inter from `next/font` as fallback.
 
 ### Contact Form
 
@@ -41,12 +45,24 @@ Projects are MDX files in [projects/](projects/) with frontmatter (img, title, d
 
 ### MDX Setup
 
-MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for syntax highlighting and GitHub-style alerts. Custom component mappings (styled typography, images) live in [mdx-components.tsx](mdx-components.tsx).
+MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for syntax highlighting and GitHub-style alerts. Custom component mappings (styled typography, images) live in [mdx-components.tsx](mdx-components.tsx). On project pages the write-up headings are shifted down one level (`#` renders as h2), since the page already has its h1.
+
+### Internationalization
+
+`next-intl` without i18n routing (no locale in the URL). [i18n/request.ts](i18n/request.ts) reads the locale from the `NEXT_LOCALE` cookie, falling back to `Accept-Language`, then `en`. UI strings live in [i18n/messages/en.json](i18n/messages/en.json) and [i18n/messages/de.json](i18n/messages/de.json), and `en.json` types all message keys (see [global.d.ts](global.d.ts)). The footer switcher and the command menu call the `setLocale` server action in [i18n/actions.ts](i18n/actions.ts). Award `unit`/`summary` text is stored in messages under `Awards.items.<id>`, and the About section's journey under `Home.about.record`, not in `config.ts`. A project can exist in one or both languages: `loadProject` in [lib/projects.ts](lib/projects.ts) falls back to the other language, and the detail page then shows a language notice. Legal pages under [app/legal/](app/legal/) have an `en.mdx` and `de.mdx` per document, picked by locale in `page.tsx`; controller details for the privacy policy live in `config.legal`.
 
 ### Theming
 
-Dark/light mode via `next-themes`. CSS variables drive Tailwind theming. Path alias `@/*` maps to the repo root.
+Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section always renders dark by putting the `dark` class on its wrapper. Path alias `@/*` maps to the repo root.
+
+### Motion
+
+`[data-reveal]` elements fade up when scrolled into view ([components/reveal-on-view.tsx](components/reveal-on-view.tsx)); `data-reveal-delay` staggers them. Hero elements use the `hero-in` class. Both respect `prefers-reduced-motion`.
 
 ### Icons
 
-Lucide React for UI icons. Brand/tech icons are loaded from the SimpleIcons CDN — not bundled locally.
+Hugeicons for UI icons. Brand/tech icons are SimpleIcons SVGs self-hosted in `public/icons/tech/` (GDPR: no third-party requests without consent). After adding a tech slug in `config.ts` or project frontmatter, run `pnpm icons` to download it. Black-only brands are listed in [lib/mono-icons.json](lib/mono-icons.json); they are fetched in black and inverted in dark mode by `TechIcon`.
+
+### Consent
+
+Third-party hosted project videos (jsDelivr, GitHub) only load after consent. [lib/consent.ts](lib/consent.ts) keeps the decision in localStorage; [components/consent-banner.tsx](components/consent-banner.tsx) renders the banner and the footer "Privacy settings" button. `ImageVideo` falls back to the preview image and `Video` to a placeholder without consent. Any new external resource or storage entry needs consent gating where required and an entry in the privacy and cookie policies.

@@ -1,8 +1,12 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { PlayIcon, PauseIcon, RotateCcwIcon } from "lucide-react";
-import { useState, useRef, useCallback, useEffect } from "react";
+
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PauseIcon, PlayIcon, ReloadIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
+import { MediaFrame } from "@/components/blog/media-frame";
+import { isExternalUrl, setConsent, useExternalMedia } from "@/lib/consent";
 
 interface VideoProps {
     title: string;
@@ -12,102 +16,111 @@ interface VideoProps {
 }
 
 export default function Video({ title, video, width, className }: VideoProps) {
-    const [isVideoError, setIsVideoError] = useState(false);
-    const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const [progress, setProgress] = useState(0);
-    const rafRef = useRef<number | null>(null);
+    const externalMedia = useExternalMedia();
 
-    const tick = useCallback(() => {
-        const el = videoRef.current;
-        if (el && el.duration) {
-            setProgress((el.currentTime / el.duration) * 100);
-        }
-        rafRef.current = requestAnimationFrame(tick);
-    }, []);
+    // third-party hosted videos only load with consent
+    if (!externalMedia && isExternalUrl(video)) {
+        return <BlockedVideo title={title} video={video} width={width} className={className} />;
+    }
 
-    const startRaf = useCallback(() => {
-        if (rafRef.current) cancelAnimationFrame(rafRef.current);
-        rafRef.current = requestAnimationFrame(tick);
-    }, [tick]);
+    return <VideoPlayer title={title} video={video} width={width} className={className} />;
+}
 
-    const stopRaf = useCallback(() => {
-        if (rafRef.current) {
-            cancelAnimationFrame(rafRef.current);
-            rafRef.current = null;
-        }
-    }, []);
-
-    useEffect(() => () => stopRaf(), [stopRaf]);
-
-    const handlePlay = () => {
-        videoRef.current?.play().catch((e) => console.error("Error playing video:", e));
-        setIsVideoPlaying(true);
-        startRaf();
-    };
-
-    const handlePause = () => {
-        videoRef.current?.pause();
-        setIsVideoPlaying(false);
-        stopRaf();
-    };
-
-    const handleRestart = () => {
-        const el = videoRef.current;
-        if (el) {
-            el.currentTime = 0;
-            el.play().catch((e) => console.error("Error playing video:", e));
-        }
-        setProgress(0);
-        setIsVideoPlaying(true);
-        startRaf();
-    };
-
-    const handleEnded = () => {
-        setIsVideoPlaying(false);
-        setProgress(100);
-        stopRaf();
-    };
+function BlockedVideo({ title, video, width, className }: VideoProps) {
+    const t = useTranslations("Consent");
 
     return (
-        <div title={title} style={{ width: `${width}px` }} className={cn("rounded-xl aspect-video object-cover object-center overflow-hidden relative", className)}>
-            <video
-                ref={videoRef}
-                className="w-full cursor-pointer"
-                src={video}
-                playsInline
-                preload="metadata"
-                onError={() => setIsVideoError(true)}
-                onEnded={handleEnded}
-                onClick={handlePause}
-            />
-            <div onClick={handlePlay} className={cn("absolute group bg-background/50 cursor-pointer inset-0 items-center justify-center transition-all duration-200 ease-out hover:bg-background/35", isVideoPlaying ? "hidden" : "flex")}>
-                <div className="flex size-28 items-center justify-center rounded-full bg-primary/10 backdrop-blur-md">
-                    <div className="flex items-center justify-center rounded-full size-20 bg-linear-to-b from-primary/30 to-primary shadow-md transition-all duration-200 ease-out group-hover:scale-[1.2]">
-                        <PlayIcon className="size-8 scale-100 fill-white text-white transition-transform duration-200 ease-out group-hover:scale-105" />
-                    </div>
-                </div>
-                <span className="sr-only">Play</span>
-            </div>
-            <div className={cn("absolute bottom-0 py-2 px-4 bg-background/35 justify-center items-center gap-2 w-full", isVideoPlaying ? "flex" : "hidden")}>
-                <Button onClick={handlePause} variant="ghost" size="icon" className="rounded-full">
-                    <PauseIcon className="size-6 fill-white text-white" />
-                    <span className="sr-only">Pause</span>
-                </Button>
-                <Button onClick={handleRestart} variant="ghost" size="icon" className="rounded-full">
-                    <RotateCcwIcon className="size-5 text-white" />
-                    <span className="sr-only">Restart</span>
-                </Button>
-                <div className="relative h-1.5 w-full rounded-full bg-white/20 overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
-                </div>
-            </div>
-            <span className="sr-only">{title}</span>
-            {isVideoError && (
-                <div className="absolute inset-0 flex items-center justify-center bg-background/50">
-                    <span className="text-white">Video not available</span>
-                </div>
-            )}
-        </div>
+        <MediaFrame caption={title} width={width} className={className}>
+            <span className="flex aspect-video flex-col items-center justify-center gap-4 p-6 text-center">
+                <span className="max-w-sm text-sm text-muted-foreground">{t("videoBlocked", { host: new URL(video).hostname })}</span>
+                <Button size="sm" onClick={() => setConsent("granted")}>{t("allow")}</Button>
+            </span>
+        </MediaFrame>
+    );
+}
+
+const RING = 2 * Math.PI * 17;
+
+/** apple.com style player: a round play/pause button in the corner with the progress drawn around it */
+function VideoPlayer({ title, video, width, className }: VideoProps) {
+    const t = useTranslations("Media");
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [playing, setPlaying] = useState(false);
+    const [ended, setEnded] = useState(false);
+    const [error, setError] = useState(false);
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        if (!playing) return;
+        let frame = requestAnimationFrame(function tick() {
+            const el = videoRef.current;
+            if (el?.duration) setProgress(el.currentTime / el.duration);
+            frame = requestAnimationFrame(tick);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [playing]);
+
+    const toggle = () => {
+        const el = videoRef.current;
+        if (!el) return;
+        if (playing) {
+            el.pause();
+            setPlaying(false);
+            return;
+        }
+        if (ended) el.currentTime = 0;
+        el.play().then(() => {
+            setPlaying(true);
+            setEnded(false);
+        }, () => setError(true));
+    };
+
+    const label = playing ? t("pause") : ended ? t("replay") : t("play");
+
+    return (
+        <MediaFrame caption={title} width={width} className={className}>
+            <span className="relative block aspect-video">
+                <video
+                    ref={videoRef}
+                    className="block size-full cursor-pointer object-cover"
+                    src={video}
+                    playsInline
+                    preload="metadata"
+                    onClick={toggle}
+                    onError={() => setError(true)}
+                    onEnded={() => {
+                        setPlaying(false);
+                        setEnded(true);
+                        setProgress(1);
+                    }}
+                />
+                {error ? (
+                    <span className="absolute inset-0 flex items-center justify-center bg-surface text-sm text-muted-foreground">{t("unavailable")}</span>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={toggle}
+                        className="glass absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full text-foreground ring-1 ring-foreground/10 transition-transform outline-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 sm:right-4 sm:bottom-4"
+                    >
+                        <svg viewBox="0 0 40 40" className="pointer-events-none absolute inset-0 size-full -rotate-90" aria-hidden="true">
+                            <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeOpacity={0.15} strokeWidth={2} />
+                            <circle
+                                cx="20"
+                                cy="20"
+                                r="17"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                strokeDasharray={RING}
+                                strokeDashoffset={RING * (1 - progress)}
+                            />
+                        </svg>
+                        <HugeiconsIcon icon={playing ? PauseIcon : ended ? ReloadIcon : PlayIcon} strokeWidth={2} className="size-4 fill-current" />
+                        <span className="sr-only">{label}</span>
+                    </button>
+                )}
+            </span>
+        </MediaFrame>
     );
 }

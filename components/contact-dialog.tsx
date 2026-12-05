@@ -1,29 +1,26 @@
 "use client";
 
-import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
-import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { z } from "zod";
+import { create } from "zustand";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CheckmarkCircle02Icon, Loading03Icon, Mail01Icon, Message01Icon, SentIcon, TextIcon, UserIcon } from "@hugeicons/core-free-icons";
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogDescription,
+    DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-    DialogFooter,
-    DialogClose,
-} from "@/components/ui/dialog"
-
-import { Button } from "@/components/ui/button"
-import { ReactNode } from "react"
-import { z } from "zod";
-import { LoaderCircle } from "lucide-react";
-import { create } from "zustand";
-import IconInput from "./ui/icon-input";
-import { Checkbox } from "./ui/checkbox";
-import { TypographyLink } from "./blog/typography";
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group";
 import { sendContactMessage } from "@/app/actions/contact";
 
 interface ContactDialogStore {
@@ -45,6 +42,8 @@ interface ContactDialogStore {
     setSubjectError: (error: boolean) => void;
     messageError: boolean;
     setMessageError: (error: boolean) => void;
+    privacyError: boolean;
+    setPrivacyError: (error: boolean) => void;
     formError: string;
     setFormError: (error: string) => void;
     isLoading: boolean;
@@ -72,6 +71,8 @@ export const useContactDialogStore = create<ContactDialogStore>((set) => ({
     setSubjectError: (error) => set({ subjectError: error }),
     messageError: false,
     setMessageError: (error) => set({ messageError: error }),
+    privacyError: false,
+    setPrivacyError: (error) => set({ privacyError: error }),
     formError: "",
     setFormError: (error) => set({ formError: error }),
     isLoading: false,
@@ -80,185 +81,183 @@ export const useContactDialogStore = create<ContactDialogStore>((set) => ({
     setCompleted: (completed) => set({ completed }),
 }));
 
-export default function ContactDialog({ children }: { children: ReactNode }) {
-    const {
-        name,
-        setName,
-        email,
-        setEmail,
-        subject,
-        setSubject,
-        message,
-        setMessage,
-        privacyPolicy,
-        setPrivacyPolicy,
-        nameError,
-        setNameError,
-        emailError,
-        setEmailError,
-        subjectError,
-        setSubjectError,
-        messageError,
-        setMessageError,
-        formError,
-        setFormError,
-        isLoading,
-        setIsLoading,
-        completed,
-        setCompleted,
-    } = useContactDialogStore();
+interface ContactDialogProps {
+    children?: ReactNode;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    /** without a trigger there is nothing to return focus to, so the caller picks the target */
+    onCloseAutoFocus?: (event: Event) => void;
+}
+
+/** opened by its `children` as trigger, or controlled through `open` when there is none (the command menu) */
+export default function ContactDialog({ children, open, onOpenChange, onCloseAutoFocus }: ContactDialogProps) {
+    const t = useTranslations("Contact");
+    const store = useContactDialogStore();
+    const { name, email, subject, message, privacyPolicy, isLoading, completed } = store;
 
     const contactSchema = z.object({
-        name: z.string().min(1, "Name is required"),
-        email: z.string().email("Invalid email address"),
-        subject: z.string().min(1, "Subject is required"),
-        message: z.string().min(1, "Message is required"),
-        privacyPolicy: z.boolean().refine((val) => val, {
-            message: "You must accept the privacy policy",
-        }),
+        name: z.string().min(1, t("errors.nameRequired")),
+        email: z.string().email(t("errors.invalidEmail")),
+        subject: z.string().min(1, t("errors.subjectRequired")),
+        message: z.string().min(1, t("errors.messageRequired")),
+        privacyPolicy: z.boolean().refine((val) => val, { message: t("errors.privacyRequired") }),
     });
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
         if (isLoading) return;
 
+        const parsed = contactSchema.safeParse({ name, email, subject, message, privacyPolicy });
+        const failed = (field: string) => !parsed.success && parsed.error.errors.some((err) => err.path[0] === field);
+        store.setNameError(failed("name"));
+        store.setEmailError(failed("email"));
+        store.setSubjectError(failed("subject"));
+        store.setMessageError(failed("message"));
+        store.setPrivacyError(failed("privacyPolicy"));
+        if (!parsed.success) {
+            store.setFormError(parsed.error.errors.map((err) => err.message).join(", "));
+            return;
+        }
+
+        store.setFormError("");
+        store.setIsLoading(true);
         try {
-            contactSchema.parse({ name, email, subject, message, privacyPolicy });
-            setNameError(false);
-            setEmailError(false);
-            setSubjectError(false);
-            setMessageError(false);
-            setFormError("");
-            setIsLoading(true);
-
             const result = await sendContactMessage({ name, email, subject, message });
-
-            if (!result.success) {
-                throw new Error(result.error);
-            }
-
-            setIsLoading(false);
-            setName("");
-            setEmail("");
-            setSubject("");
-            setMessage("");
-
-            setCompleted(true);
+            if (!result.success) throw new Error(t("errors.sendFailed"));
+            store.setName("");
+            store.setEmail("");
+            store.setSubject("");
+            store.setMessage("");
+            store.setPrivacyPolicy(false);
+            store.setCompleted(true);
         } catch (error) {
-            if (error instanceof z.ZodError) {
-                setNameError(!!error.errors.find(err => err.path[0] === "name"));
-                setEmailError(!!error.errors.find(err => err.path[0] === "email"));
-                setSubjectError(!!error.errors.find(err => err.path[0] === "subject"));
-                setMessageError(!!error.errors.find(err => err.path[0] === "message"));
-
-                const formErrorMessage = error.errors.map(err => err.message).join(", ");
-                setFormError(formErrorMessage);
-                setIsLoading(false);
-                return;
-            }
-            if (error instanceof Error) {
-                setFormError(error.message);
-                setIsLoading(false);
-            } else {
-                setFormError("An unknown error occurred");
-                setIsLoading(false);
-            }
+            store.setFormError(error instanceof Error ? error.message : t("errors.unknown"));
+        } finally {
+            store.setIsLoading(false);
         }
     };
 
+    const handleOpenChange = (next: boolean) => {
+        // a finished message resets to a fresh form the next time the dialog opens
+        if (!next && completed) store.setCompleted(false);
+        onOpenChange?.(next);
+    };
+
     return (
-        <Dialog>
-            <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <Dialog open={open} onOpenChange={handleOpenChange}>
+            {children && <DialogTrigger asChild>{children}</DialogTrigger>}
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg" onCloseAutoFocus={onCloseAutoFocus}>
                 <DialogHeader>
-                    <DialogTitle className="tracking-tight text-3xl">Contact Me</DialogTitle>
-                    {!completed && !isLoading && (
-                        <DialogDescription>
-                            If you have any questions or inquiries, feel free to reach out to me by filling in the form below.
-                        </DialogDescription>
-                    )}
+                    <DialogTitle className="font-heading text-[28px] leading-tight font-semibold">{t("title")}</DialogTitle>
+                    {!completed && <DialogDescription className="text-[15px]">{t("description")}</DialogDescription>}
                 </DialogHeader>
-                {!completed && !isLoading && (
-                    <div className="flex flex-col gap-4 w-full">
-                        <Label htmlFor="name" className="text-sm font-medium">Name</Label>
-                        <IconInput icon="User">
-                            <Input
-                                id="name"
-                                placeholder="John Doe"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                disabled={isLoading}
-                                autoComplete="name"
-                                className={cn(nameError && "border-red-500")}
-                            />
-                        </IconInput>
-                        <Label htmlFor="email" className="text-sm font-medium">Email</Label>
-                        <IconInput icon="Mail">
-                            <Input
-                                id="email"
-                                placeholder="john.doe@example.com"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                disabled={isLoading}
-                                autoComplete="email"
-                                className={cn(emailError && "border-red-500")}
-                            />
-                        </IconInput>
-                        <Label htmlFor="subject" className="text-sm font-medium">Subject</Label>
-                        <IconInput icon="BookType">
-                            <Input
-                                id="subject"
-                                placeholder="Subject"
-                                value={subject}
-                                onChange={(e) => setSubject(e.target.value)}
-                                disabled={isLoading}
-                                className={cn(subjectError && "border-red-500")}
-                            />
-                        </IconInput>
-                        <Label htmlFor="message" className="text-sm font-medium">Message</Label>
-                        <IconInput icon="MessageSquare">
-                            <Textarea
-                                id="message"
-                                placeholder="Your Message"
-                                rows={4}
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                disabled={isLoading}
-                                className={cn(messageError && "border-red-500")}
-                            />
-                        </IconInput>
-                        <div className="flex justify-center items-center space-x-2">
-                            <Checkbox checked={privacyPolicy} onCheckedChange={setPrivacyPolicy} id="terms" />
-                            <Label htmlFor="terms" className="block">I Accept the <TypographyLink href='/legal/privacy-policy'>Privacy Policy</TypographyLink></Label>
-                        </div>
-                        {formError && (
-                            <p className="text-red-500 text-sm mt-2">{formError}</p>
-                        )}
+
+                {completed ? (
+                    <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
+                        <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={1.5} className="size-12 text-success" />
+                        <p className="max-w-xs text-[15px]">{t("success")}</p>
                     </div>
+                ) : (
+                    <form id="contact-form" onSubmit={handleSubmit} noValidate>
+                        <FieldGroup>
+                            <Field data-invalid={store.nameError || undefined}>
+                                <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
+                                <InputGroup>
+                                    <InputGroupInput
+                                        id="contact-name"
+                                        placeholder={t("namePlaceholder")}
+                                        value={name}
+                                        onChange={(e) => store.setName(e.target.value)}
+                                        disabled={isLoading}
+                                        autoComplete="name"
+                                        aria-invalid={store.nameError}
+                                    />
+                                    <InputGroupAddon><HugeiconsIcon icon={UserIcon} strokeWidth={1.75} /></InputGroupAddon>
+                                </InputGroup>
+                            </Field>
+                            <Field data-invalid={store.emailError || undefined}>
+                                <FieldLabel htmlFor="contact-email">{t("email")}</FieldLabel>
+                                <InputGroup>
+                                    <InputGroupInput
+                                        id="contact-email"
+                                        type="email"
+                                        placeholder={t("emailPlaceholder")}
+                                        value={email}
+                                        onChange={(e) => store.setEmail(e.target.value)}
+                                        disabled={isLoading}
+                                        autoComplete="email"
+                                        aria-invalid={store.emailError}
+                                    />
+                                    <InputGroupAddon><HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} /></InputGroupAddon>
+                                </InputGroup>
+                            </Field>
+                            <Field data-invalid={store.subjectError || undefined}>
+                                <FieldLabel htmlFor="contact-subject">{t("subject")}</FieldLabel>
+                                <InputGroup>
+                                    <InputGroupInput
+                                        id="contact-subject"
+                                        placeholder={t("subjectPlaceholder")}
+                                        value={subject}
+                                        onChange={(e) => store.setSubject(e.target.value)}
+                                        disabled={isLoading}
+                                        aria-invalid={store.subjectError}
+                                    />
+                                    <InputGroupAddon><HugeiconsIcon icon={TextIcon} strokeWidth={1.75} /></InputGroupAddon>
+                                </InputGroup>
+                            </Field>
+                            <Field data-invalid={store.messageError || undefined}>
+                                <FieldLabel htmlFor="contact-message">{t("message")}</FieldLabel>
+                                <InputGroup>
+                                    <InputGroupTextarea
+                                        id="contact-message"
+                                        placeholder={t("messagePlaceholder")}
+                                        rows={4}
+                                        value={message}
+                                        onChange={(e) => store.setMessage(e.target.value)}
+                                        disabled={isLoading}
+                                        aria-invalid={store.messageError}
+                                    />
+                                    {/* pinned to the first line instead of centered on the textarea */}
+                                    <InputGroupAddon className="self-start pt-2.5">
+                                        <HugeiconsIcon icon={Message01Icon} strokeWidth={1.75} />
+                                    </InputGroupAddon>
+                                </InputGroup>
+                            </Field>
+                            <Field orientation="horizontal" data-invalid={store.privacyError || undefined}>
+                                <Checkbox
+                                    id="contact-privacy"
+                                    checked={privacyPolicy}
+                                    onCheckedChange={(checked) => store.setPrivacyPolicy(checked === true)}
+                                    disabled={isLoading}
+                                    aria-invalid={store.privacyError}
+                                />
+                                <FieldLabel htmlFor="contact-privacy" className="font-normal">
+                                    {/* one text run, the label itself is a flex container */}
+                                    <span>
+                                        {t.rich("acceptPrivacy", {
+                                            link: (chunks) => <Link href="/legal/privacy-policy" target="_blank" className="text-link hover:underline">{chunks}</Link>,
+                                        })}
+                                    </span>
+                                </FieldLabel>
+                            </Field>
+                            {store.formError && <FieldError>{store.formError}</FieldError>}
+                        </FieldGroup>
+                    </form>
                 )}
-                {isLoading && (
-                    <div className="flex flex-col gap-4 w-full">
-                        <LoaderCircle className="animate-spin mx-auto size-14" />
-                        <p className="text-lg text-center">Sending your message...</p>
-                    </div>
-                )}
-                {completed && (
-                    <p className="text-green-500 text-sm">Thank you for your message! I will get back to you as soon as possible.</p>
-                )}
+
                 <DialogFooter>
-                    {!completed && !isLoading && (
-                        <InteractiveHoverButton disabled={isLoading} onClick={handleSubmit} type="submit">
-                            Send Message
-                        </InteractiveHoverButton>
-                    )}
-                    {completed && (
+                    {completed ? (
                         <DialogClose asChild>
-                            <Button variant="outline">
-                                Close
-                            </Button>
+                            <Button variant="secondary" size="lg">{t("close")}</Button>
                         </DialogClose>
+                    ) : (
+                        <Button type="submit" form="contact-form" size="lg" disabled={isLoading}>
+                            <HugeiconsIcon icon={isLoading ? Loading03Icon : SentIcon} strokeWidth={1.75} data-icon="inline-start" className={isLoading ? "animate-spin" : undefined} />
+                            {isLoading ? t("sending") : t("send")}
+                        </Button>
                     )}
                 </DialogFooter>
             </DialogContent>
         </Dialog>
-    )
+    );
 }

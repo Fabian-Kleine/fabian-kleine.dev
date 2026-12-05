@@ -1,53 +1,60 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Raleway, IBM_Plex_Sans, Roboto } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import { ThemeProvider } from "next-themes";
-import ThemeParticles from "@/components/magicui/theme-particles";
 import AnalyticsWrapper from "@/components/analytics";
-import { cn } from "@/lib/utils";
+import { ConsentBanner } from "@/components/consent-banner";
+import { CommandMenu } from "@/components/command-menu";
+import { RevealOnView } from "@/components/reveal-on-view";
+import { getProjects } from "@/lib/projects";
 
-const ibmPlexSansHeading = IBM_Plex_Sans({subsets:['latin'],variable:'--font-heading'});
+// fallback for everything that isn't an Apple device (those get SF Pro through the system font stack)
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
+// hides [data-reveal] before first paint so content fades in instead of flashing
+const revealScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-reveal','')}catch(e){}`;
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Metadata");
+    return {
+        title: t("title"),
+        description: t("description"),
+    };
+}
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "Fabian Kleine | Portfolio",
-  description: "This is my portfolio page where you can find out more about me and my projects.",
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    ],
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", roboto.variable, ibmPlexSansHeading.variable)}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          <Navbar />
-          <main className="relative min-h-screen overflow-clip">
-            <ThemeParticles />
-            {children}
-          </main>
-          <Footer />
-        </ThemeProvider>
-        <AnalyticsWrapper />
-      </body>
-    </html>
-  );
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    const locale = await getLocale();
+    const projects = await getProjects();
+
+    return (
+        <html lang={locale} suppressHydrationWarning className={inter.variable}>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+            </head>
+            <body>
+                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+                    <NextIntlClientProvider>
+                        <Navbar />
+                        <main className="min-h-screen">{children}</main>
+                        <Footer />
+                        <ConsentBanner />
+                        <CommandMenu projects={projects.map(({ title, slug, description, demo, github }) => ({ title, slug, description, demo, github }))} />
+                        <RevealOnView />
+                    </NextIntlClientProvider>
+                </ThemeProvider>
+                <AnalyticsWrapper />
+            </body>
+        </html>
+    );
 }

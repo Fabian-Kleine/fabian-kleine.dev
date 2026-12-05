@@ -1,14 +1,7 @@
-export default function LegalLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function LegalLayout({ children }: { children: React.ReactNode }) {
     return (
-        <section className="relative flex justify-center mt-24 px-6">
-            <div className="w-full max-w-4xl">
-                {children}
-                <div className="my-24" />
-            </div>
+        <section className="mx-auto max-w-[44rem] px-5 pt-[clamp(3rem,8vw,5rem)] pb-[clamp(4.5rem,11vw,8rem)] sm:px-6">
+            {children}
         </section>
     );
 }

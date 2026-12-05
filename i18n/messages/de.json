@@ -1,0 +1,252 @@
+{
+  "Metadata": {
+    "title": "Fabian Kleine | Webentwickler",
+    "description": "Fabian Kleine ist Webentwickler aus Deutschland. Projekte, Tech-Stack und Kontakt.",
+    "projectTitle": "{title} | Fabian Kleine"
+  },
+  "Nav": {
+    "main": "Hauptnavigation",
+    "home": "Übersicht",
+    "projects": "Projekte",
+    "about": "Über mich",
+    "awards": "Abzeichen",
+    "contact": "Kontakt",
+    "toggle": "Menü öffnen",
+    "theme": "Dunkelmodus umschalten"
+  },
+  "Search": {
+    "open": "Suche",
+    "title": "Suche",
+    "description": "Seiten, Projekte und Einstellungen durchsuchen",
+    "placeholder": "fabian-kleine.dev durchsuchen",
+    "empty": "Keine Ergebnisse.",
+    "pages": "Seiten",
+    "home": "Übersicht",
+    "projects": "Alle Projekte",
+    "about": "Über mich",
+    "awards": "Abzeichen",
+    "projectsGroup": "Projekte",
+    "actions": "Aktionen",
+    "contact": "Nachricht schreiben",
+    "appearance": "Darstellung",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Wie System"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "Footer": {
+    "label": "Seitenübersicht",
+    "contactLine": "Weitere Wege zu mir: <contact>Nachricht schreiben</contact> oder auf <github>GitHub</github> vorbeischauen.",
+    "explore": "Entdecken",
+    "connect": "Kontakt",
+    "legal": "Rechtliches",
+    "contact": "Kontaktformular",
+    "copyright": "Copyright © {year} Fabian Kleine. Alle Rechte vorbehalten."
+  },
+  "Consent": {
+    "eyebrow": "Datenschutz",
+    "title": "Projektvideos laden?",
+    "description": "Die Projektvideos werden über jsDelivr und GitHub bereitgestellt. Beim Laden wird deine IP-Adresse an diese Anbieter übertragen, teilweise in die USA. Ohne deine Einwilligung werden nur Vorschaubilder angezeigt.",
+    "details": "Mehr dazu in der <link>Datenschutzerklärung</link>. Du kannst deine Wahl jederzeit über „Datenschutz-Einstellungen“ im Footer ändern.",
+    "allow": "Videos erlauben",
+    "deny": "Nur Bilder",
+    "settings": "Datenschutz-Einstellungen",
+    "videoBlocked": "Dieses Video wird über {host} bereitgestellt. Beim Laden wird deine IP-Adresse an diesen Anbieter übertragen."
+  },
+  "Legal": {
+    "title": "Rechtliches",
+    "metaTitle": "{title} | Fabian Kleine",
+    "privacyPolicy": "Datenschutzerklärung",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "imprint": "Impressum"
+  },
+  "Contact": {
+    "title": "Schreib mir",
+    "description": "Fragen, Ideen oder ein konkretes Projekt? Füll einfach das Formular aus und ich melde mich so schnell wie möglich.",
+    "name": "Name",
+    "namePlaceholder": "Max Mustermann",
+    "email": "E-Mail",
+    "emailPlaceholder": "max.mustermann@example.com",
+    "subject": "Betreff",
+    "subjectPlaceholder": "Worum geht's?",
+    "message": "Nachricht",
+    "messagePlaceholder": "Deine Nachricht",
+    "acceptPrivacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen.",
+    "sending": "Wird gesendet",
+    "success": "Danke für deine Nachricht! Ich melde mich so schnell wie möglich bei dir.",
+    "send": "Nachricht senden",
+    "close": "Schließen",
+    "errors": {
+      "nameRequired": "Name fehlt",
+      "invalidEmail": "E-Mail-Adresse ungültig",
+      "subjectRequired": "Betreff fehlt",
+      "messageRequired": "Nachricht fehlt",
+      "privacyRequired": "Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.",
+      "sendFailed": "Die Nachricht konnte nicht gesendet werden. Versuch es bitte später noch einmal.",
+      "unknown": "Da ist etwas schiefgelaufen"
+    }
+  },
+  "Media": {
+    "play": "Abspielen",
+    "replay": "Erneut abspielen",
+    "pause": "Pausieren",
+    "unavailable": "Video nicht verfügbar"
+  },
+  "Project": {
+    "live": "Live",
+    "source": "Open Source",
+    "offline": "Offline",
+    "learnMore": "Mehr erfahren",
+    "liveDemo": "Live-Demo",
+    "sourceCode": "Quellcode"
+  },
+  "ProjectPage": {
+    "languageLabel": "Sprachhinweis",
+    "languageFallback": "Dieses Projekt ist nur auf {language, select, de {Deutsch} other {Englisch}} verfügbar.",
+    "back": "Alle Projekte",
+    "liveDemo": "Live-Demo ausprobieren",
+    "viewCode": "Quellcode ansehen",
+    "highlightsEyebrow": "Highlights",
+    "highlightsTitle": "Was es kann.",
+    "storyEyebrow": "Hinter den Kulissen",
+    "storyTitle": "Wie es entstanden ist.",
+    "specs": "Technische Daten",
+    "status": "Status",
+    "demo": "Live-Demo",
+    "source": "Quellcode",
+    "builtWith": "Gebaut mit",
+    "next": "Nächstes Projekt"
+  },
+  "Projects": {
+    "eyebrow": "Projekte",
+    "title": "Alles, was ich gebaut habe.",
+    "lead": "{total} Projekte, davon {openSource} Open Source."
+  },
+  "Home": {
+    "ribbon": {
+      "latest": "Neues Projekt: {title}.",
+      "cta": "Mehr erfahren"
+    },
+    "hero": {
+      "eyebrow": "Webentwickler",
+      "available": "Offen für neue Projekte",
+      "tagline": "Gebaut fürs Web.",
+      "intro": "Ich mache gerade meine Ausbildung und habe mir das Programmieren selbst beigebracht. Ich baue moderne, barrierefreie Webanwendungen mit sauberem Code und einer guten User Experience.",
+      "viewProjects": "Projekte ansehen",
+      "contact": "Kontakt aufnehmen"
+    },
+    "numbers": {
+      "eyebrow": "Auf einen Blick",
+      "title": "Ein Ein-Mann-Team. Echte Ergebnisse.",
+      "projects": "Projekte umgesetzt",
+      "tech": "Technologien im Stack",
+      "certifications": "Shopware-6-Zertifikate",
+      "openSource": "Open-Source-Projekte",
+      "live": "{live} von {total} Projekten sind gerade live."
+    },
+    "projects": {
+      "eyebrow": "Projekte",
+      "title": "Gebaut, um benutzt zu werden.",
+      "lead": "Eine Auswahl dessen, was ich entworfen, gebaut und veröffentlicht habe. Jedes Projekt löst ein echtes Problem, meistens mein eigenes.",
+      "moreTitle": "Und noch mehr.",
+      "moreText": "{count} weitere Projekte, von kleinen Tools bis zu frühen Experimenten.",
+      "moreCta": "Alle Projekte ansehen"
+    },
+    "stack": {
+      "eyebrow": "Technische Daten",
+      "title": "Der Stack.",
+      "lead": "{count} Technologien, mit denen ich arbeite, und wie gut ich sie jeweils kenne.",
+      "primary": "Tagesgeschäft",
+      "secondary": "Werkzeugkiste",
+      "level": "{level, select, 1 {Grundlagen} 2 {Vertraut} 3 {Sicher} 4 {Routiniert} other {Experte}}",
+      "levelAria": "Kenntnisstand {level} von 5"
+    },
+    "about": {
+      "eyebrow": "Über mich",
+      "title": "Von der Schule direkt in den Code.",
+      "summary": "Mein bisheriger Weg: von der Schule direkt in die Ausbildung zum Fachinformatiker für Anwendungsentwicklung, in der ich Shopware-Shops und -Plugins entwickle und betreue.",
+      "journey": "Werdegang",
+      "badgeAlt": "Persönliches Abzeichen von Fabian Kleine",
+      "record": [
+        {
+          "period": "Seit 2024",
+          "title": "Fachinformatiker für Anwendungsentwicklung",
+          "org": "Ausbildung in einer Shopware-Agentur",
+          "bullets": [
+            "Aufbau und Betreuung von Kundenshops und Shopware-Store-Plugins",
+            "Shopware-6-zertifiziert in Backend- und Frontend-Entwicklung"
+          ]
+        },
+        {
+          "period": "2024",
+          "title": "Abitur",
+          "org": "Allgemeine Hochschulreife",
+          "bullets": []
+        }
+      ]
+    },
+    "awards": {
+      "eyebrow": "Abzeichen",
+      "title": "Verdient, nicht geschenkt.",
+      "lead": "Ein Abzeichen für jede Technologie, in die ich richtig Zeit gesteckt habe. Wähle eins aus, um zu sehen, wo es zum Einsatz kam.",
+      "certificationsCaption": "{count, plural, one {# Zertifikat} other {# Zertifikate}}",
+      "projectsCaption": "{count, plural, one {# Projekt} other {# Projekte}}",
+      "certifications": "Zertifikate",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "projects": "Projekte",
+      "liveDemos": "Live-Demos",
+      "openSource": "Open Source"
+    },
+    "contact": {
+      "eyebrow": "Kontakt",
+      "title": "Ein Projekt im Kopf?",
+      "tagline": "Lass uns reden.",
+      "text": "Ob Frage, Idee oder konkretes Projekt: Schreib mir eine Nachricht und ich melde mich so schnell wie möglich zurück.",
+      "message": "Nachricht schreiben",
+      "github": "Zu GitHub",
+      "location": "Niederrhein, Deutschland",
+      "localTime": "Hier ist es <time></time> Uhr.",
+      "mapLabel": "Europakarte mit einer Markierung am Niederrhein in Deutschland, wo ich wohne"
+    }
+  },
+  "Awards": {
+    "alt": "{name}-Abzeichen",
+    "open": "Details zu {name} anzeigen",
+    "certifications": "Zertifikate",
+    "validUntil": "Gültig bis {date}",
+    "usedIn": "Eingesetzt in",
+    "partners": "Passt gut zu",
+    "items": {
+      "shopware": {
+        "unit": "Commerce-Spezialist",
+        "summary": "Mein Arbeitsalltag in einer Shopware-Agentur: Kundenshops aufbauen und betreuen sowie Plugins für den Shopware Store entwickeln. Dazu offiziell zertifiziert von der Shopware AG: Backend-Entwicklung auf zwei Stufen und Frontend-Entwicklung für die Storefront.",
+        "work": [
+          "Kundenshops in einer Shopware-Agentur (Aufbau und Betreuung)",
+          "Shopware-Store-Plugin (eigenständig entwickelt)",
+          "Umfassende Neuentwicklung von zwei Store-Plugins"
+        ]
+      },
+      "nextjs": {
+        "unit": "Full-Stack-Entwickler",
+        "summary": "Mein Framework der Wahl für Full-Stack-Apps mit React, von Web-Apps mit Datenbank im Rücken bis zu diesem Portfolio."
+      },
+      "react": {
+        "unit": "Interface-Entwickler",
+        "summary": "Oberflächen aus Komponenten, von kleinen Tools mit klarem Zweck bis zu ausgewachsenen Anwendungen."
+      },
+      "postgresql": {
+        "unit": "Datenarchitekt",
+        "summary": "Die relationale Datenbank hinter meinen Full-Stack-Apps, immer kombiniert mit einem typsicheren TypeScript-ORM: Drizzle für einen schlanken, SQL-nahen Ansatz, Prisma für einen Schema-first-Workflow mit generiertem Client und Migrationen, dazu Prisma Accelerate für Query-Caching."
+      },
+      "tailwindcss": {
+        "unit": "Design-Systeme",
+        "summary": "Mein Standard fürs Styling, im Einsatz in fast jedem Projekt. Zusammen mit Shadcn UI bekomme ich barrierearme Komponenten, die als Quellcode in meinem Projekt liegen und sich an jedes Design anpassen lassen."
+      }
+    }
+  }
+}
