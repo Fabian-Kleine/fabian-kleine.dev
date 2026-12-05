@@ -24,7 +24,7 @@ Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **Ty
 
 ### Content Management
 
-Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage bento grid. A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
+Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage gallery (an Apple style carousel on the shadcn `carousel`, the other projects form its closing slide). A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
 
 `config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates and the awards (shown as liquid metal brand logos; the About section has a metal "FK" monogram).
 

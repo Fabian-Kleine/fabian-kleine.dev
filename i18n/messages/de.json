@@ -157,7 +157,9 @@
       "lead": "Eine Auswahl dessen, was ich entworfen, gebaut und veröffentlicht habe. Jedes Projekt löst ein echtes Problem, meistens mein eigenes.",
       "moreTitle": "Und noch mehr.",
       "moreText": "{count} weitere Projekte, von kleinen Tools bis zu frühen Experimenten.",
-      "moreCta": "Alle Projekte ansehen"
+      "moreCta": "Alle Projekte ansehen",
+      "previous": "Vorheriges Projekt",
+      "next": "Nächstes Projekt"
     },
     "stack": {
       "eyebrow": "Technische Daten",

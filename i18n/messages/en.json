@@ -157,7 +157,9 @@
       "lead": "A selection of what I've designed, built and shipped. Each one solves a real problem, most of them my own.",
       "moreTitle": "And more.",
       "moreText": "{count} more projects, from small tools to early experiments.",
-      "moreCta": "See all projects"
+      "moreCta": "See all projects",
+      "previous": "Previous project",
+      "next": "Next project"
     },
     "stack": {
       "eyebrow": "Tech specs",

@@ -8,11 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import ContactDialog from "@/components/contact-dialog";
 import { ChevronLink } from "@/components/chevron-link";
-import { ProjectTile } from "@/components/project-tile";
 import { Section, container } from "@/components/section";
 import { StatusDot } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
 import { Awards } from "@/components/home/awards";
+import { ProjectGallery } from "@/components/home/project-gallery";
 import { CountUp } from "@/components/home/count-up";
 import { EuropeMap } from "@/components/home/europe-map";
 import { LocalTime } from "@/components/home/local-time";
@@ -134,32 +134,8 @@ export default async function Home() {
             </Section>
 
             {/* ================= PROJECTS ================= */}
-            <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} lead={t("projects.lead")} surface>
-                <div className="grid gap-5 md:grid-cols-2">
-                    {featured.map((project, i) => (
-                        <ProjectTile key={project.title} project={project} wide={i === 0} className={cn(i === 0 && "md:col-span-2")} />
-                    ))}
-                    <article data-reveal className="flex flex-col items-center gap-4 rounded-3xl bg-card px-7 py-12 text-center ring-1 ring-foreground/5 sm:px-10 md:col-span-2">
-                        <h3 className="type-title">{t("projects.moreTitle")}</h3>
-                        <p className="max-w-md text-[17px] text-muted-foreground">{t("projects.moreText", { count: archived.length })}</p>
-                        <ul className="flex max-w-2xl flex-wrap justify-center gap-2">
-                            {archived.map((project) => (
-                                <li key={project.title}>
-                                    {project.slug ? (
-                                        <Badge asChild variant="secondary" className="h-8 px-3.5 text-[13px]">
-                                            <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                                        </Badge>
-                                    ) : (
-                                        <Badge variant="secondary" className="h-8 px-3.5 text-[13px]">{project.title}</Badge>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                        <Button asChild size="lg" variant="secondary" className="mt-2">
-                            <Link href="/projects">{t("projects.moreCta")}</Link>
-                        </Button>
-                    </article>
-                </div>
+            <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} lead={t("projects.lead")} surface className="overflow-x-clip">
+                <ProjectGallery projects={featured} more={archived} />
             </Section>
 
             {/* ================= STACK ================= */}
