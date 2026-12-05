@@ -10,7 +10,6 @@ interface Config {
     },
     certificates: Certificate[];
     /** personal badge shown in the About section */
-    profileBadge: { image: string; width: number; height: number };
     awards: Award[];
     cookies: {
         /** shows the consent banner for externally hosted project videos; when off, they never load */
@@ -45,9 +44,6 @@ export interface Award {
     /** also keys the translated unit and summary under `Awards.items` in i18n/messages/*.json */
     id: string;
     name: string;
-    image: string;
-    width: number;
-    height: number;
     /** SimpleIcons slug used to find the projects built with this technology */
     tech: string;
     /** shows the certificates issued by this issuer inside the award details */
@@ -150,14 +146,10 @@ export const config: Config = {
             validUntil: "April 2027",
         },
     ],
-    profileBadge: { image: "/badges/fk.webp", width: 489, height: 640 },
     awards: [
         {
             id: "shopware",
             name: "Shopware",
-            image: "/badges/shopware.webp",
-            width: 509,
-            height: 640,
             tech: "shopware",
             certificateIssuer: "Shopware AG",
             extraPartners: [
@@ -171,9 +163,6 @@ export const config: Config = {
         {
             id: "nextjs",
             name: "Next.js",
-            image: "/badges/nextjs.webp",
-            width: 608,
-            height: 640,
             tech: "next.js",
             excludeProjects: ["mywishlists"],
             extraPartners: [
@@ -185,9 +174,6 @@ export const config: Config = {
         {
             id: "react",
             name: "React",
-            image: "/badges/react.webp",
-            width: 556,
-            height: 640,
             tech: "react",
             excludePartners: ["vue.js"],
             extraPartners: [
@@ -199,9 +185,6 @@ export const config: Config = {
         {
             id: "postgresql",
             name: "PostgreSQL",
-            image: "/badges/postgresql.webp",
-            width: 598,
-            height: 640,
             tech: "postgresql",
             excludePartners: ["shadcnui", "tailwindcss"],
             extraPartners: [
@@ -211,9 +194,6 @@ export const config: Config = {
         {
             id: "tailwindcss",
             name: "Tailwind CSS",
-            image: "/badges/tailwindcss.webp",
-            width: 601,
-            height: 640,
             tech: "tailwindcss",
             excludePartners: ["postgresql", "drizzle", "supabase", "node.js", "express", "cheerio", "axios", "reactrouter"],
         },

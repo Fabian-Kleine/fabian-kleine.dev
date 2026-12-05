@@ -1,67 +1,95 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
+import MetallicPaint from "@/components/react-bits/metallic-paint";
 import { TechIcon } from "@/components/tech-icon";
 import type { AwardDetails } from "@/lib/awards";
+import { cn, getSimpleIconsUrl } from "@/lib/utils";
 
-/** award grid like Apple Fitness: badges on a dark stage, each opening its details */
+/** award grid like Apple Fitness: each technology's logo in liquid metal on a dark stage, opening its details */
 export function Awards({ awards }: { awards: AwardDetails[] }) {
     return (
         <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
             {awards.map((award, i) => (
                 <li key={award.id} data-reveal data-reveal-delay={i * 80}>
-                    <AwardDialog award={award} />
+                    <MetalAward award={award} />
                 </li>
             ))}
         </ul>
     );
 }
 
-function AwardDialog({ award }: { award: AwardDetails }) {
+function MetalAward({ award }: { award: AwardDetails }) {
+    const t = useTranslations("Awards");
+    // still until hovered or focused, so five WebGL canvases cost one frame each
+    const [active, setActive] = useState(false);
+
+    return (
+        <AwardDialog award={award} visual={<MetalLogo icon={award.tech} followTheme className="size-36" />}>
+            <button
+                type="button"
+                aria-label={t("open", { name: award.name })}
+                onPointerEnter={() => setActive(true)}
+                onPointerLeave={() => setActive(false)}
+                onFocus={() => setActive(true)}
+                onBlur={() => setActive(false)}
+                className="group/award flex w-full flex-col items-center gap-4 rounded-3xl p-3 text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+                <span className="relative flex aspect-square w-full max-w-40 items-center justify-center">
+                    <span aria-hidden="true" className="absolute inset-[22%] rounded-full bg-white/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover/award:opacity-100" />
+                    <MetalLogo icon={award.tech} paused={!active} className="relative size-full transition-transform duration-500 ease-(--ease-apple) group-hover/award:scale-105" />
+                </span>
+                <span className="flex flex-col gap-0.5">
+                    <span className="text-[17px] font-semibold">{award.name}</span>
+                    <span className="text-sm text-muted-foreground">{award.caption}</span>
+                </span>
+            </button>
+        </AwardDialog>
+    );
+}
+
+/** the brand logo in liquid metal; a CSS chrome silhouette until the shader is ready or without WebGL2 */
+/** `followTheme` for places outside the dark stage (the dialog), where light mode means a white background */
+function MetalLogo({ icon, paused, followTheme, className }: { icon: string; paused?: boolean; followTheme?: boolean; className?: string }) {
+    const [ready, setReady] = useState(false);
+    const { resolvedTheme } = useTheme();
+    const src = getSimpleIconsUrl(icon);
+
+    return (
+        <span aria-hidden="true" className={cn("relative block", className)}>
+            <LogoMask src={src} className={cn("absolute inset-[22%] [background:var(--chrome)] transition-opacity duration-700", ready && "opacity-0")} />
+            <span className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")}>
+                <MetallicPaint imageSrc={src} scale={0.62} lightMode={followTheme && resolvedTheme === "light"} paused={paused} intro={false} mouseTilt={0.4} onReady={() => setReady(true)} />
+            </span>
+        </span>
+    );
+}
+
+/** a logo painted with any background through its SVG as mask */
+function LogoMask({ src, className }: { src: string; className?: string }) {
+    const mask = { maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, maskSize: "contain", WebkitMaskSize: "contain", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat", maskPosition: "center", WebkitMaskPosition: "center" };
+    return <span aria-hidden="true" className={cn("block", className)} style={mask} />;
+}
+
+/** the award details: stats, certificates, projects and partner technologies; `visual` heads it */
+function AwardDialog({ award, visual, children }: { award: AwardDetails; visual: React.ReactNode; children: React.ReactNode }) {
     const t = useTranslations("Awards");
 
     return (
         <Dialog>
-            <DialogTrigger asChild>
-                <button
-                    type="button"
-                    aria-label={t("open", { name: award.name })}
-                    className="group/award flex w-full flex-col items-center gap-4 rounded-3xl p-3 text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                    <span className="relative flex aspect-square w-full max-w-40 items-center justify-center">
-                        <span aria-hidden="true" className="absolute inset-[18%] rounded-full bg-primary/25 opacity-0 blur-2xl transition-opacity duration-500 group-hover/award:opacity-100" />
-                        <Image
-                            src={award.image}
-                            alt={t("alt", { name: award.name })}
-                            width={award.width}
-                            height={award.height}
-                            sizes="160px"
-                            className="relative size-full object-contain drop-shadow-[0_14px_18px_rgb(0_0_0/0.45)] transition-transform duration-500 ease-(--ease-apple) group-hover/award:-translate-y-1.5 group-hover/award:scale-105"
-                        />
-                    </span>
-                    <span className="flex flex-col gap-0.5">
-                        <span className="text-[17px] font-semibold">{award.name}</span>
-                        <span className="text-sm text-muted-foreground">{award.caption}</span>
-                    </span>
-                </button>
-            </DialogTrigger>
+            <DialogTrigger asChild>{children}</DialogTrigger>
             <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader className="items-center pt-4 text-center">
-                    <Image
-                        src={award.image}
-                        alt=""
-                        width={award.width}
-                        height={award.height}
-                        sizes="144px"
-                        className="mb-3 h-36 w-auto object-contain drop-shadow-[0_14px_18px_rgb(0_0_0/0.35)] duration-700 animate-in fade-in-0 zoom-in-75"
-                    />
+                    <div className="mb-3 duration-700 animate-in fade-in-0 zoom-in-90">{visual}</div>
                     <p className="text-sm font-semibold text-muted-foreground">{award.unit}</p>
                     <DialogTitle className="font-heading text-[28px] leading-tight font-semibold">{award.name}</DialogTitle>
                     <DialogDescription className="max-w-prose text-[15px] text-pretty">{award.summary}</DialogDescription>

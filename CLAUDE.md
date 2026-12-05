@@ -26,7 +26,7 @@ Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **Ty
 
 Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage bento grid. A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
 
-`config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates, the awards and the personal badge shown in the About section.
+`config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates and the awards (shown as liquid metal brand logos; the About section has a metal "FK" monogram).
 
 ### Key Directories
 
@@ -37,7 +37,7 @@ Projects are MDX files in [projects/](projects/), one folder per language (`proj
 
 ### shadcn
 
-Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`) and the `cn` package. Theme tokens live in [app/globals.css](app/globals.css): Apple palette for light and dark, plus custom `--surface` (alternating section band), `--link` and `--success`. Type scale utilities: `type-hero`, `type-headline`, `type-title`, `type-eyebrow`, `type-lead`, `type-stat`; also `text-gradient` and `glass`. Fonts are the system stack (SF Pro on Apple devices) with Inter from `next/font` as fallback.
+Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`) and the `cn` package. Theme tokens live in [app/globals.css](app/globals.css): Apple palette for light and dark, plus custom `--surface` (alternating section band), `--link` and `--success`. Type scale utilities: `type-hero`, `type-headline`, `type-title`, `type-eyebrow`, `type-lead`, `type-stat`; also `text-chrome` (metal lettering, used once in the hero; put it on an inline span) and `glass`. Fonts are the system stack (SF Pro on Apple devices) with Inter from `next/font` as fallback.
 
 ### Contact Form
 
@@ -56,6 +56,8 @@ MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for sy
 Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section always renders dark by putting the `dark` class on its wrapper. Path alias `@/*` maps to the repo root.
 
 ### Motion
+
+Two React Bits components (registry `@react-bits` in `components.json`) live in [components/react-bits/](components/react-bits/), with local edits marked `local addition`. `MetallicPaint` (WebGL2 liquid metal) is used through [components/metallic-text.tsx](components/metallic-text.tsx), which keeps the real text in the DOM and falls back to `text-chrome` without WebGL2; it draws one line only. `ScrollExpand` drives the homepage spotlight of the newest project on md and up; phones get a plain image.
 
 `[data-reveal]` elements fade up when scrolled into view ([components/reveal-on-view.tsx](components/reveal-on-view.tsx)); `data-reveal-delay` staggers them. Hero elements use the `hero-in` class. Both respect `prefers-reduced-motion`.
 

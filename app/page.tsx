@@ -16,11 +16,14 @@ import { Awards } from "@/components/home/awards";
 import { CountUp } from "@/components/home/count-up";
 import { EuropeMap } from "@/components/home/europe-map";
 import { LocalTime } from "@/components/home/local-time";
+import { MetallicText } from "@/components/metallic-text";
+import ScrollExpand from "@/components/react-bits/scroll-expand";
 import { config, type Tech } from "@/config";
 import { getAwards } from "@/lib/awards";
 import { GITHUB_URL } from "@/lib/nav";
 import { getAllTech, getProjects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import type { ProjectMetaData } from "@/types";
 
 export default async function Home() {
     const t = await getTranslations("Home");
@@ -58,7 +61,7 @@ export default async function Home() {
             )}
 
             {/* ================= HERO ================= */}
-            <section aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-[clamp(3.5rem,9vw,6.5rem)]">
+            <section aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(3.5rem,8vw,5.5rem)] md:pb-0">
                 <div aria-hidden="true" className="absolute inset-x-0 -top-40 -z-10 mx-auto h-[36rem] max-w-4xl bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_22%,transparent),transparent)] blur-3xl" />
                 <div className={cn(container, "flex flex-col items-center text-center")}>
                     <Badge asChild variant="secondary" className="hero-in h-7 gap-2 px-3 text-[13px]">
@@ -66,7 +69,10 @@ export default async function Home() {
                     </Badge>
                     <p className="hero-in mt-6 type-eyebrow text-muted-foreground" style={{ "--hero-delay": 80 } as React.CSSProperties}>{t("hero.eyebrow")}</p>
                     <h1 id="hero-title" className="hero-in mt-2 type-hero" style={{ "--hero-delay": 140 } as React.CSSProperties}>Fabian Kleine</h1>
-                    <p className="hero-in mt-1 type-hero text-gradient pb-2" style={{ "--hero-delay": 220 } as React.CSSProperties}>{t("hero.tagline")}</p>
+                    {/* one line, sized to fit phones too, since the metal is drawn as a single line */}
+                    <div className="hero-in mt-1 type-hero" style={{ "--hero-delay": 220, fontSize: "min(clamp(3rem, 9vw, 6rem), 10.5vw)" } as React.CSSProperties}>
+                        <MetallicText text={t("hero.tagline")} />
+                    </div>
                     <p className="hero-in mt-5 max-w-2xl type-lead text-muted-foreground text-pretty" style={{ "--hero-delay": 320 } as React.CSSProperties}>{t("hero.intro")}</p>
                     <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ "--hero-delay": 420 } as React.CSSProperties}>
                         <Button asChild size="xl">
@@ -75,26 +81,39 @@ export default async function Home() {
                         <ChevronLink href="#contact" className="text-[17px]">{t("hero.contact")}</ChevronLink>
                     </div>
                 </div>
+            </section>
 
-                {/* featured projects fanned out like a product lineup */}
-                <div aria-hidden="true" className="hero-in relative mx-auto mt-[clamp(3rem,8vw,5rem)] h-[clamp(13rem,40vw,26rem)] max-w-5xl" style={{ "--hero-delay": 560 } as React.CSSProperties}>
-                    {featured.slice(0, 3).map((project, i) => (
-                        <Image
-                            key={project.title}
-                            src={project.img}
-                            alt=""
-                            width={1600}
-                            height={900}
-                            sizes="(max-width: 1024px) 62vw, 640px"
-                            priority={i === 0}
-                            className={cn(
-                                "absolute bottom-0 left-1/2 aspect-video w-[62%] rounded-t-2xl object-cover shadow-[0_20px_60px_rgb(0_0_0/0.25)] ring-1 ring-foreground/10",
-                                i === 0 && "z-10 -translate-x-1/2",
-                                i === 1 && "-translate-x-[95%] translate-y-[6%] -rotate-6 scale-90 opacity-90",
-                                i === 2 && "-translate-x-[5%] translate-y-[6%] rotate-6 scale-90 opacity-90",
-                            )}
-                        />
-                    ))}
+            {/* ================= SPOTLIGHT ================= */}
+            {/* the newest project grows from a framed picture to full bleed while scrolling (Apple product film) */}
+            <section aria-label={t("spotlight.eyebrow")}>
+                <ScrollExpand
+                    className="hidden md:block"
+                    useWindowScroll
+                    src={latest.img}
+                    alt={latest.title}
+                    title={latest.title}
+                    startWidth={68}
+                    startHeight={66}
+                    startRadius={28}
+                    mediaZoom={1.15}
+                    scrollDistance={0.9}
+                    holdDistance={0.3}
+                    overlayScrim={0.7}
+                >
+                    <div className="dark mt-auto mb-[2%] flex max-w-2xl flex-col items-center gap-3 rounded-[2rem] bg-black/55 px-10 py-8 text-foreground ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
+                        <p className="type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
+                        <h2 className="type-headline">{latest.title}</h2>
+                        <p className="type-lead text-pretty first-letter:uppercase">{latest.description}</p>
+                        <SpotlightLinks project={latest} className="mt-3" />
+                    </div>
+                </ScrollExpand>
+                {/* phones get a plain framed picture, a portrait crop of a screenshot would hide most of it */}
+                <div className={cn(container, "flex flex-col items-center gap-4 pb-[clamp(4.5rem,11vw,8rem)] text-center md:hidden")}>
+                    <Image src={latest.img} alt={latest.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-2xl object-cover shadow-[0_20px_60px_rgb(0_0_0/0.2)] ring-1 ring-foreground/10" />
+                    <p className="mt-4 type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
+                    <h2 className="type-title">{latest.title}</h2>
+                    <p className="text-[17px] text-muted-foreground text-pretty first-letter:uppercase">{latest.description}</p>
+                    <SpotlightLinks project={latest} />
                 </div>
             </section>
 
@@ -104,7 +123,7 @@ export default async function Home() {
                     {numbers.map((item, i) => (
                         <div key={item.label} data-reveal data-reveal-delay={i * 90} className="flex flex-col-reverse items-center gap-2">
                             <dt className="max-w-[12rem] text-[17px] text-muted-foreground">{item.label}</dt>
-                            <dd className="type-stat text-gradient"><CountUp to={item.value} delay={i * 120} /></dd>
+                            <dd className="type-stat"><CountUp to={item.value} delay={i * 120} /></dd>
                         </div>
                     ))}
                 </dl>
@@ -160,16 +179,11 @@ export default async function Home() {
             {/* ================= ABOUT ================= */}
             <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} surface>
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-                    <div data-reveal className="relative mx-auto flex w-full max-w-sm justify-center rounded-3xl bg-card px-10 py-12 ring-1 ring-foreground/5">
-                        <div aria-hidden="true" className="absolute inset-[20%] rounded-full bg-primary/20 blur-3xl" />
-                        <Image
-                            src={config.profileBadge.image}
-                            alt={t("about.badgeAlt")}
-                            width={config.profileBadge.width}
-                            height={config.profileBadge.height}
-                            sizes="280px"
-                            className="relative h-auto w-full max-w-60 drop-shadow-[0_20px_24px_rgb(0_0_0/0.35)]"
-                        />
+                    {/* monogram in the same liquid metal as the hero and the awards; decorative, the name is the page's h1 */}
+                    <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-3xl bg-card ring-1 ring-foreground/5">
+                        <div className="font-heading text-[clamp(8rem,30vw,13rem)] leading-none font-bold tracking-[-0.04em]">
+                            <MetallicText text="FK" />
+                        </div>
                     </div>
                     <div className="flex flex-col gap-8">
                         <p data-reveal className="type-lead text-pretty">{t("about.summary")}</p>
@@ -211,7 +225,7 @@ export default async function Home() {
                         <p data-reveal className="type-eyebrow text-muted-foreground">{t("contact.eyebrow")}</p>
                         <h2 id="contact-title" data-reveal className="mt-3 type-headline text-balance">
                             {t("contact.title")}<br />
-                            <span className="text-gradient">{t("contact.tagline")}</span>
+                            <span className="text-muted-foreground">{t("contact.tagline")}</span>
                         </h2>
                         <p data-reveal className="mt-5 max-w-xl type-lead text-muted-foreground text-pretty">{t("contact.text")}</p>
                         <div data-reveal className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -262,5 +276,17 @@ function StackRow({ tech, label, aria }: { tech: Tech; label: string; aria: stri
                 ))}
             </span>
         </li>
+    );
+}
+
+/** the spotlight's "Learn more" links: write-up first, then demo and source */
+async function SpotlightLinks({ project, className }: { project: ProjectMetaData; className?: string }) {
+    const t = await getTranslations("Project");
+    return (
+        <div className={cn("flex flex-wrap justify-center gap-x-6 gap-y-1 text-[17px]", className)}>
+            {project.slug && <ChevronLink href={`/projects/${project.slug}`}>{t("learnMore")}</ChevronLink>}
+            {project.demo && <ChevronLink href={project.demo} external>{t("liveDemo")}</ChevronLink>}
+            {project.github && <ChevronLink href={project.github} external>{t("sourceCode")}</ChevronLink>}
+        </div>
     );
 }

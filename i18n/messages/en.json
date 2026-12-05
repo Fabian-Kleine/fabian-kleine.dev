@@ -139,6 +139,9 @@
       "viewProjects": "View projects",
       "contact": "Get in touch"
     },
+    "spotlight": {
+      "eyebrow": "Newest project"
+    },
     "numbers": {
       "eyebrow": "At a glance",
       "title": "A team of one. Real output.",
@@ -170,7 +173,6 @@
       "title": "From school straight into code.",
       "summary": "My path so far: from school straight into an apprenticeship as an IT specialist for application development, where I build and maintain Shopware shops and plugins.",
       "journey": "Journey",
-      "badgeAlt": "Fabian Kleine personal badge",
       "record": [
         {
           "period": "Since 2024",
@@ -215,7 +217,6 @@
     }
   },
   "Awards": {
-    "alt": "{name} badge",
     "open": "Show details for {name}",
     "certifications": "Certifications",
     "validUntil": "Valid until {date}",

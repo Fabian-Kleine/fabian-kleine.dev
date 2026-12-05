@@ -79,6 +79,9 @@
   --accent: oklch(0.971 0.003 286.4);
   --accent-foreground: oklch(0.232 0.004 286.1);
   --success: oklch(0.730 0.194 147.4);
+  /* brushed graphite with a pale reflection band, for chrome lettering on white */
+  --chrome: linear-gradient(180deg, #5b5b60 0%, #1d1d1f 34%, #2c2c2e 49%, #9a9aa0 53%, #3a3a3c 66%, #1d1d1f 100%);
+  --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.5 0.07 55 / 0.35) 47%, oklch(0.52 0.06 220 / 0.4) 51%, oklch(0.48 0.07 300 / 0.3) 55%, transparent 60%);
   --destructive: oklch(0.575 0.236 29.2);
   --border: oklch(0.865 0.007 286.3);
   --input: oklch(0.865 0.007 286.3);
@@ -117,6 +120,9 @@
   --accent: oklch(0.294 0.004 286.2);
   --accent-foreground: oklch(0.971 0.003 286.4);
   --success: oklch(0.756 0.208 147);
+  /* polished silver with a dark horizon line, like Apple's "PRO" lettering */
+  --chrome: linear-gradient(180deg, #ffffff 0%, #d8d8dd 30%, #8e8e93 48%, #4a4a4f 52%, #b9b9be 64%, #f5f5f7 86%, #9a9aa0 100%);
+  --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.85 0.1 55 / 0.45) 47%, oklch(0.88 0.07 220 / 0.5) 51%, oklch(0.8 0.1 300 / 0.4) 55%, transparent 60%);
   --destructive: oklch(0.663 0.224 28.3);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
@@ -214,9 +220,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Apple Pro style gradient text */
-@utility text-gradient {
-  background-image: linear-gradient(120deg, var(--link) 0%, oklch(0.62 0.21 290) 55%, oklch(0.66 0.2 340) 100%);
+/* polished metal lettering (Apple "PRO"), also the fallback of MetallicText without WebGL2; put it on an inline span */
+@utility text-chrome {
+  background-image: var(--chrome-sheen), var(--chrome);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 37.5% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

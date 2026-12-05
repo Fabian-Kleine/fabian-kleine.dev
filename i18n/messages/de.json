@@ -139,6 +139,9 @@
       "viewProjects": "Projekte ansehen",
       "contact": "Kontakt aufnehmen"
     },
+    "spotlight": {
+      "eyebrow": "Neuestes Projekt"
+    },
     "numbers": {
       "eyebrow": "Auf einen Blick",
       "title": "Ein Ein-Mann-Team. Echte Ergebnisse.",
@@ -170,7 +173,6 @@
       "title": "Von der Schule direkt in den Code.",
       "summary": "Mein bisheriger Weg: von der Schule direkt in die Ausbildung zum Fachinformatiker für Anwendungsentwicklung, in der ich Shopware-Shops und -Plugins entwickle und betreue.",
       "journey": "Werdegang",
-      "badgeAlt": "Persönliches Abzeichen von Fabian Kleine",
       "record": [
         {
           "period": "Seit 2024",
@@ -215,7 +217,6 @@
     }
   },
   "Awards": {
-    "alt": "{name}-Abzeichen",
     "open": "Details zu {name} anzeigen",
     "certifications": "Zertifikate",
     "validUntil": "Gültig bis {date}",
