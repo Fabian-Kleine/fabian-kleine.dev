@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Raleway, IBM_Plex_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Raleway, IBM_Plex_Sans, Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const ibmPlexSansHeading = IBM_Plex_Sans({subsets:['latin'],variable:'--font-heading'});
 
-const raleway = Raleway({subsets:['latin'],variable:'--font-sans'});
+const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +33,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", raleway.variable, ibmPlexSansHeading.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", roboto.variable, ibmPlexSansHeading.variable)}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
