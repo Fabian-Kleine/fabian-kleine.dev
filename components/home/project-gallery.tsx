@@ -14,8 +14,9 @@ const sentence = (text: string) => {
 };
 
 const slide = "basis-[88%] pl-5 sm:basis-[78%] lg:basis-[68%]";
-const media = "block overflow-hidden rounded-[28px] ring-1 ring-foreground/5";
-const caption = "max-w-[30rem] text-[17px] leading-[1.42] font-semibold tracking-[-0.01em] text-pretty sm:text-[19px]";
+const media = "block overflow-hidden rounded-tile ring-1 ring-foreground/5";
+// Apple tagline size (21px / 600) from sm up, with a little more leading since captions wrap
+const caption = "max-w-[34rem] text-[17px] leading-[1.42] font-semibold tracking-[-0.01em] text-pretty sm:text-[21px] sm:leading-[1.29] sm:tracking-[0.011em]";
 
 /**
  * Apple style gallery: big rounded media cards with a short caption below, the first card on the
@@ -100,8 +101,8 @@ export async function ProjectGallery({ projects, more }: { projects: ProjectMeta
             </CarouselContent>
 
             <div className="mt-10 flex justify-end gap-3.5">
-                <CarouselPrevious variant="secondary" size="icon" aria-label={t("previous")} className="static size-9 disabled:opacity-35" />
-                <CarouselNext variant="secondary" size="icon" aria-label={t("next")} className="static size-9 disabled:opacity-35" />
+                <CarouselPrevious aria-label={t("previous")} className="static disabled:opacity-35" />
+                <CarouselNext aria-label={t("next")} className="static disabled:opacity-35" />
             </div>
         </Carousel>
     );

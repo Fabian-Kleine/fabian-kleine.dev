@@ -61,8 +61,7 @@ export default async function Home() {
             )}
 
             {/* ================= HERO ================= */}
-            <section aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(3.5rem,8vw,5.5rem)] md:pb-0">
-                <div aria-hidden="true" className="absolute inset-x-0 -top-40 -z-10 mx-auto h-[36rem] max-w-4xl bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_22%,transparent),transparent)] blur-3xl" />
+            <section aria-labelledby="hero-title" className="pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(3.5rem,8vw,5.5rem)] md:pb-0">
                 <div className={cn(container, "flex flex-col items-center text-center")}>
                     <Badge asChild variant="secondary" className="hero-in h-7 gap-2 px-3 text-[13px]">
                         <a href="#contact"><StatusDot />{t("hero.available")}</a>
@@ -100,7 +99,7 @@ export default async function Home() {
                     holdDistance={0.3}
                     overlayScrim={0.7}
                 >
-                    <div className="dark mt-auto mb-[2%] flex max-w-2xl flex-col items-center gap-3 rounded-[2rem] bg-black/55 px-10 py-8 text-foreground ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
+                    <div className="dark mt-auto mb-[2%] flex max-w-2xl flex-col items-center gap-3 rounded-tile bg-black/55 px-10 py-8 text-foreground ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
                         <p className="type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
                         <h2 className="type-headline">{latest.title}</h2>
                         <p className="type-lead text-pretty first-letter:uppercase">{latest.description}</p>
@@ -109,7 +108,7 @@ export default async function Home() {
                 </ScrollExpand>
                 {/* phones get a plain framed picture, a portrait crop of a screenshot would hide most of it */}
                 <div className={cn(container, "flex flex-col items-center gap-4 pb-[clamp(4.5rem,11vw,8rem)] text-center md:hidden")}>
-                    <Image src={latest.img} alt={latest.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-2xl object-cover shadow-[0_20px_60px_rgb(0_0_0/0.2)] ring-1 ring-foreground/10" />
+                    <Image src={latest.img} alt={latest.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-card object-cover shadow-product ring-1 ring-foreground/10" />
                     <p className="mt-4 type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
                     <h2 className="type-title">{latest.title}</h2>
                     <p className="text-[17px] text-muted-foreground text-pretty first-letter:uppercase">{latest.description}</p>
@@ -118,7 +117,7 @@ export default async function Home() {
             </section>
 
             {/* ================= NUMBERS ================= */}
-            <Section id="glance" eyebrow={t("numbers.eyebrow")} title={t("numbers.title")} center className="border-t">
+            <Section id="glance" eyebrow={t("numbers.eyebrow")} title={t("numbers.title")} center dark>
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-12 text-center lg:grid-cols-4">
                     {numbers.map((item, i) => (
                         <div key={item.label} data-reveal data-reveal-delay={i * 90} className="flex flex-col-reverse items-center gap-2">
@@ -128,7 +127,7 @@ export default async function Home() {
                     ))}
                 </dl>
                 <div data-reveal className="mx-auto mt-16 flex max-w-md flex-col items-center gap-3 text-center">
-                    <Progress value={(live / projects.length) * 100} className="h-1.5" aria-label={t("numbers.live", { live, total: projects.length })} />
+                    <Progress value={(live / projects.length) * 100} className="h-1.5 bg-foreground/15" aria-label={t("numbers.live", { live, total: projects.length })} />
                     <p className="text-sm text-muted-foreground">{t("numbers.live", { live, total: projects.length })}</p>
                 </div>
             </Section>
@@ -142,7 +141,7 @@ export default async function Home() {
             <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })}>
                 <div className="grid gap-5 lg:grid-cols-2">
                     {stacks.map((stack) => (
-                        <div key={stack.title} data-reveal className="rounded-3xl bg-surface p-6 sm:p-8">
+                        <div key={stack.title} data-reveal className="rounded-tile bg-surface p-6 sm:p-8">
                             <h3 className="mb-2 text-[21px] font-semibold">{stack.title}</h3>
                             <ul className="divide-y">
                                 {stack.items.map((tech) => <StackRow key={tech.icon} tech={tech} label={t("stack.level", { level: String(tech.level) })} aria={t("stack.levelAria", { level: tech.level })} />)}
@@ -156,7 +155,7 @@ export default async function Home() {
             <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} surface>
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
                     {/* monogram in the same liquid metal as the hero and the awards; decorative, the name is the page's h1 */}
-                    <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-3xl bg-card ring-1 ring-foreground/5">
+                    <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-tile bg-card ring-1 ring-foreground/5">
                         <div className="font-heading text-[clamp(8rem,30vw,13rem)] leading-none font-bold tracking-[-0.04em]">
                             <MetallicText text="FK" />
                         </div>
@@ -168,7 +167,7 @@ export default async function Home() {
                             <ol className="relative flex flex-col gap-8 border-l pl-6">
                                 {t.raw("about.record").map((entry: { period: string; title: string; org: string; bullets: string[] }, i: number) => (
                                     <li key={entry.title} className="relative">
-                                        <span aria-hidden="true" className={cn("absolute top-1.5 -left-[1.82rem] size-2.5 rounded-full ring-4 ring-surface", i === 0 ? "bg-primary" : "bg-muted-foreground/50")} />
+                                        <span aria-hidden="true" className={cn("absolute top-1.5 -left-[1.82rem] size-2.5 rounded-full ring-4 ring-surface", i === 0 ? "bg-foreground" : "bg-muted-foreground/50")} />
                                         <p className="text-sm text-muted-foreground">{entry.period}</p>
                                         <p className="mt-0.5 text-[19px] font-semibold">{entry.title}</p>
                                         <p className="text-[15px] text-muted-foreground">{entry.org}</p>
@@ -195,7 +194,7 @@ export default async function Home() {
             </div>
 
             {/* ================= CONTACT ================= */}
-            <section id="contact" aria-labelledby="contact-title" className="scroll-mt-12 py-[clamp(4.5rem,11vw,8rem)]">
+            <section id="contact" aria-labelledby="contact-title" className="scroll-mt-11 py-[clamp(4.5rem,11vw,8rem)]">
                 <div className={cn(container, "grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16")}>
                     <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
                         <p data-reveal className="type-eyebrow text-muted-foreground">{t("contact.eyebrow")}</p>
@@ -211,7 +210,7 @@ export default async function Home() {
                                     {t("contact.message")}
                                 </Button>
                             </ContactDialog>
-                            <Button asChild size="xl" variant="secondary">
+                            <Button asChild size="xl" variant="outline-primary">
                                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                                     <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} data-icon="inline-start" />
                                     {t("contact.github")}
@@ -221,10 +220,10 @@ export default async function Home() {
                     </div>
 
                     {/* Apple Maps style location card */}
-                    <figure data-reveal className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl bg-surface ring-1 ring-foreground/5">
+                    <figure data-reveal className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-tile bg-surface ring-1 ring-foreground/5">
                         <EuropeMap label={t("contact.mapLabel")} className="absolute inset-0 size-full scale-125" />
-                        <figcaption className="glass absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ring-foreground/8">
-                            <span className="flex size-9 flex-none items-center justify-center rounded-full bg-primary text-primary-foreground">
+                        <figcaption className="glass absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/8">
+                            <span className="flex size-9 flex-none items-center justify-center rounded-full bg-foreground text-background">
                                 <HugeiconsIcon icon={Location01Icon} strokeWidth={1.75} className="size-4.5" />
                             </span>
                             <span className="flex flex-col text-left">
@@ -248,7 +247,7 @@ function StackRow({ tech, label, aria }: { tech: Tech; label: string; aria: stri
             <span className="hidden text-sm text-muted-foreground sm:inline">{label}</span>
             <span role="img" aria-label={aria} className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((dot) => (
-                    <span key={dot} className={cn("size-2 rounded-full", dot <= tech.level ? "bg-primary" : "bg-foreground/12")} />
+                    <span key={dot} className={cn("size-2 rounded-full", dot <= tech.level ? "bg-foreground" : "bg-foreground/12")} />
                 ))}
             </span>
         </li>

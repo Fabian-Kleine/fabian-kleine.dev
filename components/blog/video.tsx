@@ -100,7 +100,7 @@ function VideoPlayer({ title, video, width, className }: VideoProps) {
                     <button
                         type="button"
                         onClick={toggle}
-                        className="glass absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full text-foreground ring-1 ring-foreground/10 transition-transform outline-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 sm:right-4 sm:bottom-4"
+                        className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-chip text-foreground backdrop-blur-md transition-[scale,background-color] outline-none hover:bg-chip-hover focus-visible:focus-ring active:scale-95 sm:right-4 sm:bottom-4"
                     >
                         <svg viewBox="0 0 40 40" className="pointer-events-none absolute inset-0 size-full -rotate-90" aria-hidden="true">
                             <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeOpacity={0.15} strokeWidth={2} />

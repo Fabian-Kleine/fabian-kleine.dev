@@ -42,7 +42,7 @@ function MetalAward({ award }: { award: AwardDetails }) {
                 onPointerLeave={() => setActive(false)}
                 onFocus={() => setActive(true)}
                 onBlur={() => setActive(false)}
-                className="group/award flex w-full flex-col items-center gap-4 rounded-3xl p-3 text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="group/award flex w-full flex-col items-center gap-4 rounded-card p-3 text-center outline-none focus-visible:focus-ring"
             >
                 <span className="relative flex aspect-square w-full max-w-40 items-center justify-center">
                     <span aria-hidden="true" className="absolute inset-[22%] rounded-full bg-white/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover/award:opacity-100" />
@@ -97,7 +97,7 @@ function AwardDialog({ award, visual, children }: { award: AwardDetails; visual:
 
                 <dl className="grid grid-cols-3 gap-2 text-center">
                     {award.stats.map((stat) => (
-                        <div key={stat.label} className="rounded-2xl bg-surface px-2 py-4">
+                        <div key={stat.label} className="rounded-card bg-surface px-2 py-4">
                             <dd className="font-heading text-3xl font-semibold tabular-nums">{stat.value}</dd>
                             <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
                         </div>
@@ -114,7 +114,7 @@ function AwardDialog({ award, visual, children }: { award: AwardDetails; visual:
                                     href={`/certificats/${cert.file}.png`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group/cert flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-foreground/5 transition-shadow hover:ring-foreground/15"
+                                    className="group/cert flex flex-col overflow-hidden rounded-card bg-surface ring-1 ring-foreground/5 transition-shadow hover:ring-foreground/15"
                                 >
                                     <span className="relative block aspect-4/3">
                                         <Image

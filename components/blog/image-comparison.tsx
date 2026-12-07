@@ -73,7 +73,7 @@ export default function ImageComparison({
                 {afterLabel && <ComparisonLabel className="right-3" hidden={position > 80}>{afterLabel}</ComparisonLabel>}
 
                 <span className="pointer-events-none absolute inset-y-0 block w-0.5 -translate-x-1/2 bg-white/90 shadow-[0_0_8px_rgb(0_0_0/0.3)]" style={{ left: `${position}%` }}>
-                    <span className="absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-[scale,box-shadow] group-active:scale-95 group-has-focus-visible:ring-3 group-has-focus-visible:ring-ring/50">
+                    <span className="absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-[scale,box-shadow] group-active:scale-95 group-has-focus-visible:focus-ring">
                         <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} className="-mr-1 size-4" />
                         <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="-ml-1 size-4" />
                     </span>
@@ -100,7 +100,7 @@ function ComparisonLabel({ children, className, hidden }: { children: React.Reac
         <span
             aria-hidden="true"
             className={cn(
-                "pointer-events-none absolute bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur-md transition-opacity",
+                "pointer-events-none absolute bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md transition-opacity",
                 hidden && "opacity-0",
                 className,
             )}

@@ -38,7 +38,7 @@ export function TypographyOrderedList({ children, className }: Props) {
 export function TypographyInlineCode({ children, className }: Props) {
     // fenced blocks arrive as <code class="hljs language-x"> inside <pre>, leave those alone
     if (className?.includes("language-") || className?.includes("hljs")) return <code className={className}>{children}</code>;
-    return <code className={cn("rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.88em]", className)}>{children}</code>;
+    return <code className={cn("rounded-control bg-surface px-1.5 py-0.5 font-mono text-[0.88em]", className)}>{children}</code>;
 }
 
 export function TypographyLink({ children, className, ...props }: { children: React.ReactNode; className?: string } & React.ComponentProps<typeof Link>) {

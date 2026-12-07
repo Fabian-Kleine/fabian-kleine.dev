@@ -18,6 +18,9 @@
   --color-surface: var(--surface);
   --color-link: var(--link);
   --color-success: var(--success);
+  --color-tile: var(--tile);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -56,6 +59,15 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
+  /* Apple radius grammar (DESIGN.md): use these in site components, the scale above is for shadcn internals */
+  --radius-control: 8px; /* compact utility controls */
+  --radius-field: 11px; /* inputs and textareas */
+  --radius-card: 18px; /* content cards */
+  --radius-tile: 28px; /* large media, section panels, dialogs */
+
+  /* the one shadow in the system, for screenshots and media resting on a surface */
+  --shadow-product: 3px 5px 30px 0 rgb(0 0 0 / 0.22);
+
   --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
@@ -79,6 +91,11 @@
   --accent: oklch(0.971 0.003 286.4);
   --accent-foreground: oklch(0.232 0.004 286.1);
   --success: oklch(0.730 0.194 147.4);
+  /* the dark band between light sections (#272729) */
+  --tile: oklch(0.273 0.003 286.1);
+  /* translucent gray of round controls (rgba(210,210,215,.64)) */
+  --chip: rgb(210 210 215 / 0.64);
+  --chip-hover: rgb(223 223 227 / 0.7);
   /* brushed graphite with a pale reflection band, for chrome lettering on white */
   --chrome: linear-gradient(180deg, #5b5b60 0%, #1d1d1f 34%, #2c2c2e 49%, #9a9aa0 53%, #3a3a3c 66%, #1d1d1f 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.5 0.07 55 / 0.35) 47%, oklch(0.52 0.06 220 / 0.4) 51%, oklch(0.48 0.07 300 / 0.3) 55%, transparent 60%);
@@ -120,6 +137,10 @@
   --accent: oklch(0.294 0.004 286.2);
   --accent-foreground: oklch(0.971 0.003 286.4);
   --success: oklch(0.756 0.208 147);
+  /* a micro step above the #161617 bands (#1d1d1f), black is the page itself */
+  --tile: oklch(0.232 0.004 286.1);
+  --chip: rgb(66 66 69 / 0.72);
+  --chip-hover: rgb(80 80 84 / 0.76);
   /* polished silver with a dark horizon line, like Apple's "PRO" lettering */
   --chrome: linear-gradient(180deg, #ffffff 0%, #d8d8dd 30%, #8e8e93 48%, #4a4a4f 52%, #b9b9be 64%, #f5f5f7 86%, #9a9aa0 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.85 0.1 55 / 0.45) 47%, oklch(0.88 0.07 220 / 0.5) 51%, oklch(0.8 0.1 300 / 0.4) 55%, transparent 60%);
@@ -159,6 +180,13 @@
   body {
     @apply bg-background text-[17px] leading-[1.47] tracking-[-0.022em] text-foreground;
   }
+  /* Inter stands in for SF Pro off Apple platforms (set in app/layout.tsx): tighter headlines, less leading for its taller x-height */
+  html[data-font="inter"] {
+    --display-nudge: -0.01em;
+  }
+  html[data-font="inter"] body {
+    line-height: 1.44;
+  }
   ::selection {
     background: color-mix(in oklab, var(--primary) 25%, transparent);
   }
@@ -172,7 +200,7 @@
   font-size: clamp(3rem, 9vw, 6rem);
   line-height: 1.05;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: calc(-0.015em + var(--display-nudge, 0em));
 }
 
 /* section headline */
@@ -181,7 +209,7 @@
   font-size: clamp(2.25rem, 5.5vw, 3.5rem);
   line-height: 1.07;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: calc(-0.005em + var(--display-nudge, 0em));
 }
 
 /* tile and card title */
@@ -190,7 +218,7 @@
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.125;
   font-weight: 600;
-  letter-spacing: 0.004em;
+  letter-spacing: calc(0.004em + var(--display-nudge, 0em));
 }
 
 /* small label above a headline */
@@ -216,7 +244,7 @@
   font-size: clamp(3rem, 7vw, 5rem);
   line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: calc(-0.015em + var(--display-nudge, 0em));
   font-variant-numeric: tabular-nums;
 }
 
@@ -231,6 +259,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* keyboard focus: 2px solid focus blue, offset from the control (use with focus-visible:) */
+@utility focus-ring {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 /* frosted bars and floating panels */
@@ -283,7 +317,7 @@
 
 pre {
   margin-block: 1.5rem;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-card);
   overflow: hidden;
   font-size: 0.875rem;
 }
@@ -302,7 +336,7 @@ pre code.hljs {
 
   margin-block: 1.5rem;
   padding: 1rem 1.25rem;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-card);
   background: var(--surface);
   border-left: 0.25rem solid var(--github-alert-default-color);
 }

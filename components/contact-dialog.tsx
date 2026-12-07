@@ -34,16 +34,21 @@ interface ContactDialogStore {
     setMessage: (message: string) => void;
     privacyPolicy: boolean;
     setPrivacyPolicy: (privacyPolicy: boolean) => void;
-    nameError: boolean;
-    setNameError: (error: boolean) => void;
-    emailError: boolean;
-    setEmailError: (error: boolean) => void;
-    subjectError: boolean;
-    setSubjectError: (error: boolean) => void;
-    messageError: boolean;
-    setMessageError: (error: boolean) => void;
-    privacyError: boolean;
-    setPrivacyError: (error: boolean) => void;
+    /** the field's message, empty when valid */
+    nameError: string;
+    setNameError: (error: string) => void;
+    /** the field's message, empty when valid */
+    emailError: string;
+    setEmailError: (error: string) => void;
+    /** the field's message, empty when valid */
+    subjectError: string;
+    setSubjectError: (error: string) => void;
+    /** the field's message, empty when valid */
+    messageError: string;
+    setMessageError: (error: string) => void;
+    /** the field's message, empty when valid */
+    privacyError: string;
+    setPrivacyError: (error: string) => void;
     formError: string;
     setFormError: (error: string) => void;
     isLoading: boolean;
@@ -63,15 +68,15 @@ export const useContactDialogStore = create<ContactDialogStore>((set) => ({
     setMessage: (message) => set({ message }),
     privacyPolicy: false,
     setPrivacyPolicy: (privacyPolicy) => set({ privacyPolicy }),
-    nameError: false,
+    nameError: "",
     setNameError: (error) => set({ nameError: error }),
-    emailError: false,
+    emailError: "",
     setEmailError: (error) => set({ emailError: error }),
-    subjectError: false,
+    subjectError: "",
     setSubjectError: (error) => set({ subjectError: error }),
-    messageError: false,
+    messageError: "",
     setMessageError: (error) => set({ messageError: error }),
-    privacyError: false,
+    privacyError: "",
     setPrivacyError: (error) => set({ privacyError: error }),
     formError: "",
     setFormError: (error) => set({ formError: error }),
@@ -108,14 +113,15 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
         if (isLoading) return;
 
         const parsed = contactSchema.safeParse({ name, email, subject, message, privacyPolicy });
-        const failed = (field: string) => !parsed.success && parsed.error.errors.some((err) => err.path[0] === field);
+        // each field shows its own message under it (Apple style red hairline plus caption)
+        const failed = (field: string) => (!parsed.success && parsed.error.errors.find((err) => err.path[0] === field)?.message) || "";
         store.setNameError(failed("name"));
         store.setEmailError(failed("email"));
         store.setSubjectError(failed("subject"));
         store.setMessageError(failed("message"));
         store.setPrivacyError(failed("privacyPolicy"));
         if (!parsed.success) {
-            store.setFormError(parsed.error.errors.map((err) => err.message).join(", "));
+            store.setFormError("");
             return;
         }
 
@@ -160,7 +166,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                 ) : (
                     <form id="contact-form" onSubmit={handleSubmit} noValidate>
                         <FieldGroup>
-                            <Field data-invalid={store.nameError || undefined}>
+                            <Field data-invalid={!!store.nameError || undefined}>
                                 <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
                                 <InputGroup>
                                     <InputGroupInput
@@ -170,12 +176,14 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         onChange={(e) => store.setName(e.target.value)}
                                         disabled={isLoading}
                                         autoComplete="name"
-                                        aria-invalid={store.nameError}
+                                        aria-invalid={!!store.nameError}
+                                        aria-describedby={store.nameError ? "contact-name-error" : undefined}
                                     />
                                     <InputGroupAddon><HugeiconsIcon icon={UserIcon} strokeWidth={1.75} /></InputGroupAddon>
                                 </InputGroup>
+                                <FieldError id="contact-name-error">{store.nameError}</FieldError>
                             </Field>
-                            <Field data-invalid={store.emailError || undefined}>
+                            <Field data-invalid={!!store.emailError || undefined}>
                                 <FieldLabel htmlFor="contact-email">{t("email")}</FieldLabel>
                                 <InputGroup>
                                     <InputGroupInput
@@ -186,12 +194,14 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         onChange={(e) => store.setEmail(e.target.value)}
                                         disabled={isLoading}
                                         autoComplete="email"
-                                        aria-invalid={store.emailError}
+                                        aria-invalid={!!store.emailError}
+                                        aria-describedby={store.emailError ? "contact-email-error" : undefined}
                                     />
                                     <InputGroupAddon><HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} /></InputGroupAddon>
                                 </InputGroup>
+                                <FieldError id="contact-email-error">{store.emailError}</FieldError>
                             </Field>
-                            <Field data-invalid={store.subjectError || undefined}>
+                            <Field data-invalid={!!store.subjectError || undefined}>
                                 <FieldLabel htmlFor="contact-subject">{t("subject")}</FieldLabel>
                                 <InputGroup>
                                     <InputGroupInput
@@ -200,12 +210,14 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         value={subject}
                                         onChange={(e) => store.setSubject(e.target.value)}
                                         disabled={isLoading}
-                                        aria-invalid={store.subjectError}
+                                        aria-invalid={!!store.subjectError}
+                                        aria-describedby={store.subjectError ? "contact-subject-error" : undefined}
                                     />
                                     <InputGroupAddon><HugeiconsIcon icon={TextIcon} strokeWidth={1.75} /></InputGroupAddon>
                                 </InputGroup>
+                                <FieldError id="contact-subject-error">{store.subjectError}</FieldError>
                             </Field>
-                            <Field data-invalid={store.messageError || undefined}>
+                            <Field data-invalid={!!store.messageError || undefined}>
                                 <FieldLabel htmlFor="contact-message">{t("message")}</FieldLabel>
                                 <InputGroup>
                                     <InputGroupTextarea
@@ -215,21 +227,24 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         value={message}
                                         onChange={(e) => store.setMessage(e.target.value)}
                                         disabled={isLoading}
-                                        aria-invalid={store.messageError}
+                                        aria-invalid={!!store.messageError}
+                                        aria-describedby={store.messageError ? "contact-message-error" : undefined}
                                     />
                                     {/* pinned to the first line instead of centered on the textarea */}
-                                    <InputGroupAddon className="self-start pt-2.5">
+                                    <InputGroupAddon className="self-start pt-3">
                                         <HugeiconsIcon icon={Message01Icon} strokeWidth={1.75} />
                                     </InputGroupAddon>
                                 </InputGroup>
+                                <FieldError id="contact-message-error">{store.messageError}</FieldError>
                             </Field>
-                            <Field orientation="horizontal" data-invalid={store.privacyError || undefined}>
+                            <Field orientation="horizontal" data-invalid={!!store.privacyError || undefined}>
                                 <Checkbox
                                     id="contact-privacy"
                                     checked={privacyPolicy}
                                     onCheckedChange={(checked) => store.setPrivacyPolicy(checked === true)}
                                     disabled={isLoading}
-                                    aria-invalid={store.privacyError}
+                                    aria-invalid={!!store.privacyError}
+                                    aria-describedby={store.privacyError ? "contact-privacy-error" : undefined}
                                 />
                                 <FieldLabel htmlFor="contact-privacy" className="font-normal">
                                     {/* one text run, the label itself is a flex container */}
@@ -240,6 +255,8 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                     </span>
                                 </FieldLabel>
                             </Field>
+                            {/* below the checkbox row, which is laid out horizontally */}
+                            {store.privacyError && <FieldError id="contact-privacy-error" className="-mt-4">{store.privacyError}</FieldError>}
                             {store.formError && <FieldError>{store.formError}</FieldError>}
                         </FieldGroup>
                     </form>

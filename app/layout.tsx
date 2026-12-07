@@ -18,6 +18,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // hides [data-reveal] before first paint so content fades in instead of flashing
 const revealScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-reveal','')}catch(e){}`;
 
+// off Apple platforms the system stack falls through to Inter; flags it before first paint for its metric tweaks in globals.css
+const fontScript = `try{if(!/Mac|iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.setAttribute('data-font','inter')}catch(e){}`;
+
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Metadata");
     return {
@@ -40,7 +43,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     return (
         <html lang={locale} suppressHydrationWarning className={inter.variable}>
             <head>
-                <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+                <script dangerouslySetInnerHTML={{ __html: revealScript + fontScript }} />
             </head>
             <body>
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

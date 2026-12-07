@@ -18,7 +18,7 @@ export function ConsentBanner() {
         <section
             role="region"
             aria-labelledby="consentTitle"
-            className="glass fixed inset-x-3 bottom-3 z-50 flex flex-col gap-4 rounded-3xl p-5 shadow-[0_8px_40px_rgb(0_0_0/0.16)] ring-1 ring-foreground/10 duration-500 animate-in fade-in-0 slide-in-from-bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm"
+            className="glass fixed inset-x-3 bottom-3 z-50 flex flex-col gap-4 rounded-tile p-5 ring-1 ring-foreground/10 duration-500 animate-in fade-in-0 slide-in-from-bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm"
         >
             <div className="flex flex-col gap-1.5">
                 <p className="text-xs font-semibold text-muted-foreground">{t("eyebrow")}</p>

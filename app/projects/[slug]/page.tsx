@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     return (
         <>
             {/* ================= LOCAL NAV (Apple product sub-nav) ================= */}
-            <nav aria-label={metadata.title} className="glass sticky top-12 z-30 border-b border-foreground/8">
+            <nav aria-label={metadata.title} className="glass sticky top-11 z-30 border-b border-foreground/8">
                 <div className={cn(container, "flex h-13 items-center justify-between gap-4")}>
                     <div className="flex min-w-0 items-center gap-3">
                         <Link href="/projects" className="flex items-center text-muted-foreground hover:text-foreground" aria-label={t("back")}>
@@ -75,16 +75,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
             {fallback && (
                 <div className={cn(container, "pt-6")}>
-                    <p role="note" aria-label={t("languageLabel")} className="flex items-center justify-center gap-2 rounded-2xl bg-surface px-4 py-3 text-center text-sm text-muted-foreground">
-                        <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} className="size-4 flex-none text-link" />
+                    <p role="note" aria-label={t("languageLabel")} className="flex items-center justify-center gap-2 rounded-card bg-surface px-4 py-3 text-center text-sm text-muted-foreground">
+                        <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} className="size-4 flex-none" />
                         {t("languageFallback", { language: project.locale })}
                     </p>
                 </div>
             )}
 
             {/* ================= HERO ================= */}
-            <section aria-labelledby="project-title" className="relative isolate overflow-hidden pt-[clamp(3rem,8vw,5.5rem)]">
-                <div aria-hidden="true" className="absolute inset-x-0 -top-40 -z-10 mx-auto h-[30rem] max-w-3xl bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)] blur-3xl" />
+            <section aria-labelledby="project-title" className="pt-[clamp(3rem,8vw,5.5rem)]">
                 <div className={cn(container, "flex flex-col items-center text-center")}>
                     <h1 id="project-title" lang={project.locale} className="hero-in type-hero text-balance">{metadata.title}</h1>
                     <p lang={project.locale} className="hero-in mt-5 max-w-2xl type-lead text-muted-foreground text-pretty first-letter:uppercase" style={{ "--hero-delay": 120 } as React.CSSProperties}>
@@ -116,7 +115,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     )}
                 </div>
                 <div className={cn(container, "hero-in mt-[clamp(3rem,7vw,4.5rem)] max-w-[1100px]")} style={{ "--hero-delay": 360 } as React.CSSProperties}>
-                    <div className="overflow-hidden rounded-2xl shadow-[0_30px_80px_rgb(0_0_0/0.22)] ring-1 ring-foreground/10 sm:rounded-3xl">
+                    <div className="overflow-hidden rounded-card shadow-product ring-1 ring-foreground/10 sm:rounded-tile">
                         <ImageVideo title={metadata.title} img={metadata.img} video={metadata.video} />
                     </div>
                 </div>
@@ -131,8 +130,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     </header>
                     <ul lang={project.locale} className="grid gap-4 sm:grid-cols-2">
                         {metadata.bullets.map((bullet, i) => (
-                            <li key={bullet} data-reveal data-reveal-delay={(i % 2) * 90} className="flex gap-4 rounded-3xl bg-card p-6 ring-1 ring-foreground/5 sm:p-7 sm:last:odd:col-span-2">
-                                <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={1.75} className="mt-0.5 size-6 flex-none text-primary" />
+                            <li key={bullet} data-reveal data-reveal-delay={(i % 2) * 90} className="flex gap-4 rounded-card bg-card p-6 ring-1 ring-foreground/5 sm:p-7 sm:last:odd:col-span-2">
+                                <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={1.75} className="mt-0.5 size-6 flex-none text-foreground" />
                                 <span className="text-[17px] leading-[1.47] first-letter:uppercase">{bullet}</span>
                             </li>
                         ))}
@@ -175,7 +174,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <div className={cn(container, "pb-[clamp(4.5rem,11vw,8rem)]")}>
                     <Link
                         href={`/projects/${nextSlug}`}
-                        className="group/next flex items-center justify-between gap-6 rounded-3xl bg-surface px-7 py-8 transition-colors hover:bg-secondary sm:px-10"
+                        className="group/next flex items-center justify-between gap-6 rounded-tile bg-surface px-7 py-8 transition-colors hover:bg-secondary sm:px-10"
                     >
                         <span className="flex flex-col gap-1">
                             <span className="text-sm text-muted-foreground">{t("next")}</span>

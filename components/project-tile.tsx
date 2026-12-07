@@ -28,7 +28,7 @@ export function ProjectTile({ project, className }: ProjectTileProps) {
         <article
             data-reveal
             className={cn(
-                "group/tile relative row-span-6 grid grid-rows-subgrid gap-y-3 overflow-hidden rounded-3xl bg-card px-6 pt-10 text-center ring-1 ring-foreground/5 sm:px-10",
+                "group/tile relative row-span-6 grid grid-rows-subgrid gap-y-3 overflow-hidden rounded-tile bg-card px-6 pt-10 text-center ring-1 ring-foreground/5 sm:px-10",
                 className,
             )}
         >
@@ -38,7 +38,7 @@ export function ProjectTile({ project, className }: ProjectTileProps) {
             <h3 className="type-title text-balance">
                 {href ? (
                     // the whole tile is clickable through this link's ::after
-                    <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-ring/50">
+                    <Link href={href} className="after:absolute after:inset-0 after:rounded-tile focus-visible:outline-none after:focus-visible:focus-ring">
                         {project.title}
                     </Link>
                 ) : project.title}
@@ -59,7 +59,7 @@ export function ProjectTile({ project, className }: ProjectTileProps) {
                 {project.github && <ChevronLink href={project.github} external>{t("sourceCode")}</ChevronLink>}
             </div>
             <div className="mt-5 self-end">
-                <div className="overflow-hidden rounded-t-2xl shadow-[0_-4px_30px_rgb(0_0_0/0.08)] ring-1 ring-foreground/8 transition-transform duration-700 ease-(--ease-apple) group-hover/tile:-translate-y-1.5">
+                <div className="overflow-hidden rounded-t-card shadow-product ring-1 ring-foreground/8 transition-transform duration-700 ease-(--ease-apple) group-hover/tile:-translate-y-1.5">
                     <ImageVideo title={project.title} img={project.img} video={project.video} />
                 </div>
             </div>

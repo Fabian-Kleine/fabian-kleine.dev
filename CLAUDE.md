@@ -22,6 +22,12 @@ A shadcn MCP server is configured in [.mcp.json](.mcp.json). It exposes shadcn c
 
 Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **TypeScript**, **Tailwind CSS 4**, **shadcn/ui** and **MDX** for project content. The design follows apple.com: white and `#f5f5f7` surfaces, pill buttons, large tight headlines, frosted nav, one action blue.
 
+## Design system
+
+- Follow [DESIGN.md](DESIGN.md) at the repository root for all UI work: layout, color, type, spacing and components. Its **Site adaptations** section at the end lists where this site deliberately differs from the Apple guide; it wins over the rest of the file.
+- Use its tokens through the theme in [app/globals.css](app/globals.css) (Tailwind classes or CSS variables). Never hard-code hex, px or font values.
+- Before finishing UI work, check the result against DESIGN.md.
+
 ### Content Management
 
 Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage gallery (an Apple style carousel on the shadcn `carousel`, the other projects form its closing slide). A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
@@ -37,7 +43,7 @@ Projects are MDX files in [projects/](projects/), one folder per language (`proj
 
 ### shadcn
 
-Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`) and the `cn` package. Theme tokens live in [app/globals.css](app/globals.css): Apple palette for light and dark, plus custom `--surface` (alternating section band), `--link` and `--success`. Type scale utilities: `type-hero`, `type-headline`, `type-title`, `type-eyebrow`, `type-lead`, `type-stat`; also `text-chrome` (metal lettering, used once in the hero; put it on an inline span) and `glass`. Fonts are the system stack (SF Pro on Apple devices) with Inter from `next/font` as fallback.
+Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`) and the `cn` package. Theme tokens live in [app/globals.css](app/globals.css): Apple palette for light and dark, plus custom `--surface` (alternating section band), `--tile` (near-black band, `<Section dark>`), `--chip` (translucent round controls), `--link` and `--success`. Radii: `rounded-control` (8px), `rounded-field` (11px, inputs), `rounded-card` (18px), `rounded-tile` (28px, large media and panels), `rounded-full` for pills; `shadow-product` is the only shadow and goes on imagery. Keyboard focus is `focus-visible:focus-ring`. Button adds `variant="outline-primary"` (second CTA), `variant="chip"` and `size="icon-xl"` (44px round controls); buttons shrink to 95% when pressed. Type scale utilities: `type-hero`, `type-headline`, `type-title`, `type-eyebrow`, `type-lead`, `type-stat`; also `text-chrome` (metal lettering, used once in the hero; put it on an inline span) and `glass`. Fonts are the system stack (SF Pro on Apple devices) with Inter from `next/font` as fallback; a head script sets `html[data-font="inter"]` off Apple platforms, which tightens display tracking and body leading for Inter.
 
 ### Contact Form
 
