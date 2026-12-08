@@ -292,8 +292,12 @@ function CardFace({ award }: { award: AwardDetails }) {
                 <>
                     <p className={headline}>
                         {t.rich("device", {
-                            // the logo stands in for the name
-                            logo: () => <TechIcon name={award.name} icon={award.tech} size={24} className="inline-block size-[1.2em] align-[-0.25em]" />,
+                            // the logo stands in for the name; its own box keeps it inline, since Logoforge shows the dark copy with `dark:block`
+                            logo: () => (
+                                <span className="inline-block size-[1.2em] align-[-0.25em]">
+                                    <TechIcon name={award.name} icon={award.tech} size={24} className="size-full" />
+                                </span>
+                            ),
                             count: award.projectCount,
                             project: award.screenshot?.title ?? "",
                         })}

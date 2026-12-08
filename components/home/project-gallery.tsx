@@ -28,13 +28,13 @@ const phones = [
     {
         device: devices["iphone-pro"],
         flip: true,
-        phone: "absolute top-[4%] -left-[12%] z-10 block w-[78%] sm:-left-[5%] sm:w-[56%] md:w-[60%]",
+        phone: "absolute top-[4%] -left-[12%] z-10 block w-[78%] sm:top-[9%] sm:-left-[7%] sm:w-[56%] md:w-[60%]",
         text: "top-[60%] left-6 max-w-[28%] text-left sm:top-auto sm:bottom-[7%] sm:left-12 sm:max-w-[34%]",
     },
     {
         device: devices.iphone,
         flip: false,
-        phone: "absolute -right-[12%] -bottom-[10%] block w-[78%] sm:-right-[5%] sm:-bottom-[14%] sm:w-[56%] md:w-[60%]",
+        phone: "absolute -right-[12%] -bottom-[10%] block w-[78%] sm:-right-[7%] sm:-bottom-[5%] sm:w-[56%] md:w-[60%]",
         text: "top-[24%] right-6 max-w-[28%] items-end text-right sm:top-[6%] sm:right-12 sm:max-w-[34%]",
     },
 ];
