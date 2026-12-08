@@ -96,6 +96,33 @@
       "unknown": "Da ist etwas schiefgelaufen"
     }
   },
+  "Mail": {
+    "role": "Webentwickler · F&E Software",
+    "legal": {
+      "imprint": "Impressum",
+      "privacy-policy": "Datenschutzerklärung",
+      "cookie-policy": "Cookie-Richtlinie"
+    },
+    "automated": "Dies ist eine automatisch erstellte Nachricht. Bitte antworte nicht auf diese E-Mail.",
+    "notification": {
+      "eyebrow": "Gesicherte Verbindung // Eingang",
+      "subject": "Neue Kontaktanfrage von {name}: {subject}",
+      "title": "Neue Kontaktanfrage von {name}",
+      "heading": "Nachricht von {name}",
+      "details": "Details",
+      "name": "Name",
+      "email": "E-Mail",
+      "subjectLabel": "Betreff",
+      "reply": "Antworten"
+    },
+    "confirmation": {
+      "eyebrow": "Gesicherte Verbindung // empfangen",
+      "subject": "Danke für deine Nachricht!",
+      "greeting": "Hallo {name},",
+      "body": "Danke für deine Nachricht! Ich melde mich bald bei dir.",
+      "regards": "Viele Grüße"
+    }
+  },
   "Media": {
     "standby": "Videofeed // Standby",
     "play": "Abspielen",

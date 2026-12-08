@@ -96,6 +96,33 @@
       "unknown": "An unknown error occurred"
     }
   },
+  "Mail": {
+    "role": "Web Developer · F&E Software",
+    "legal": {
+      "imprint": "Legal Notice",
+      "privacy-policy": "Privacy Policy",
+      "cookie-policy": "Cookie Policy"
+    },
+    "automated": "This is an automated message. Please do not reply to this email.",
+    "notification": {
+      "eyebrow": "Secure channel // incoming",
+      "subject": "New contact request from {name}: {subject}",
+      "title": "New contact request from {name}",
+      "heading": "Message received from {name}",
+      "details": "Info",
+      "name": "Name",
+      "email": "Email",
+      "subjectLabel": "Subject",
+      "reply": "Reply"
+    },
+    "confirmation": {
+      "eyebrow": "Secure channel // received",
+      "subject": "Thank you for your message!",
+      "greeting": "Hello {name},",
+      "body": "Thank you for your message! I will get back to you soon.",
+      "regards": "Best regards,"
+    }
+  },
   "Media": {
     "standby": "Video feed // standby",
     "play": "Play",
