@@ -5,8 +5,8 @@ import { cn } from "cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
+import { XIcon } from "@phosphor-icons/react/ssr"
+
 
 function Dialog({
   ...props
@@ -75,7 +75,7 @@ function DialogContent({
               className="absolute top-4 right-4"
               size="icon-sm"
             >
-              <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
+              <XIcon weight="bold" />
               <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>

@@ -167,7 +167,7 @@
       "contact": "Get in touch"
     },
     "spotlight": {
-      "eyebrow": "Newest project"
+      "eyebrow": "{newest, select, true {Newest project} other {In the spotlight}}"
     },
     "numbers": {
       "eyebrow": "At a glance",
@@ -179,14 +179,15 @@
       "live": "{live} of {total} projects are live right now."
     },
     "projects": {
-      "eyebrow": "Projects",
-      "title": "Built to be used.",
-      "lead": "A selection of what I've designed, built and shipped. Each one solves a real problem, most of them my own.",
+      "title": "Featured projects.",
       "moreTitle": "And more.",
       "moreText": "{count} more projects, from small tools to early experiments.",
       "moreCta": "See all projects",
-      "previous": "Previous project",
-      "next": "Next project"
+      "nav": "Choose a project",
+      "show": "Show {title}",
+      "play": "Play",
+      "pause": "Pause",
+      "replay": "Replay"
     },
     "stack": {
       "eyebrow": "Tech specs",

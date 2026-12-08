@@ -1,0 +1,329 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { DeviceFrame } from "@/components/home/device-frame";
+import { isExternalUrl, useExternalMedia } from "@/lib/consent";
+import type { Device, ShowcaseLayout } from "@/lib/devices";
+import { cn } from "@/lib/utils";
+
+/** how long a slide without a playing video (still image) stays before the gallery moves on */
+const STILL_MS = 6000;
+/** the caption is gone once its card is this fraction of a slide away from the active position */
+const CAPTION_FADE = 2.5;
+
+type Status = "playing" | "paused" | "ended";
+
+export type HighlightSlide = {
+    id: string;
+    /** accessible name of the slide's dot, e.g. "Show Favorlist" */
+    dotLabel: string;
+    caption: React.ReactNode;
+    /** project preview, shown on the screen of `device`; slides without media show `panel` and end the autoplay */
+    media?: { title: string; img: string; video?: string };
+    device?: Device;
+    layout: ShowcaseLayout;
+    panel?: React.ReactNode;
+};
+
+type HighlightsGalleryProps = {
+    slides: HighlightSlide[];
+    label: string;
+    labels: { nav: string; play: string; pause: string; replay: string };
+};
+
+/**
+ * Apple "Highlights" gallery: big rounded cards with the media in a device mockup and the caption above,
+ * beside or below it, the next card peeking in from the right, and a dot nav whose active dot fills while
+ * the slide plays. Captions fade and fly in with the carousel's motion, so only the active card shows one.
+ * Only the active slide's video plays; when it ends the gallery moves on. Clicking the media pauses or
+ * resumes, clicking a peeking card brings it in. Slides stay visible outside the content width, so the parent has to clip overflow.
+ */
+export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryProps) {
+    const [api, setApi] = useState<CarouselApi>();
+    const [index, setIndex] = useState(0);
+    const [status, setStatus] = useState<Status>("playing");
+    const [progress, setProgress] = useState(0);
+    const [inView, setInView] = useState(false);
+    const [failed, setFailed] = useState<Record<number, boolean>>({});
+    const externalMedia = useExternalMedia();
+    const rootRef = useRef<HTMLDivElement>(null);
+    const videos = useRef<(HTMLVideoElement | null)[]>([]);
+    const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+    // time spent on a still slide, kept across pauses
+    const elapsed = useRef(0);
+    const last = slides.length - 1;
+
+    const playable = useCallback(
+        (i: number) => {
+            const video = slides[i]?.media?.video;
+            return !!video && !failed[i] && (externalMedia || !isExternalUrl(video));
+        },
+        [slides, failed, externalMedia],
+    );
+
+    // follow the carousel: a new slide starts from the beginning, the closing panel ends the autoplay
+    useEffect(() => {
+        if (!api) return;
+        const onSelect = () => {
+            const i = api.selectedScrollSnap();
+            elapsed.current = 0;
+            setIndex(i);
+            setProgress(0);
+            setStatus((s) => (slides[i]?.media ? (s === "ended" ? "playing" : s) : s === "playing" ? "ended" : s));
+        };
+        api.on("select", onSelect);
+        return () => {
+            api.off("select", onSelect);
+        };
+    }, [api, slides]);
+
+    // captions follow the carousel: they fade and fly with their distance from the active position, so only the active card shows one
+    useEffect(() => {
+        if (!api) return;
+        const fade = () => {
+            const position = api.scrollProgress();
+            const snaps = api.scrollSnapList();
+            const span = Math.max(snaps.length - 1, 1);
+            snaps.forEach((snap, i) => {
+                const el = slideRefs.current[i];
+                if (!el) return;
+                // in slides: positive while the card is right of the active position, negative once it has passed to the left
+                const offset = Math.max(-1, Math.min((snap - position) * span, 1));
+                const distance = Math.abs(offset);
+                el.style.setProperty("--caption", String(Math.max(0, 1 - distance * CAPTION_FADE)));
+                // the caption drifts against its card's motion: while the cards move right it leaves to the left and the
+                // next one comes in from the right, and the other way round
+                el.style.setProperty("--caption-x", String(-offset));
+            });
+        };
+        fade();
+        // `scroll` stops a frame short of the target, `settle` lands every card on its exact resting values
+        api.on("scroll", fade).on("settle", fade).on("reInit", fade);
+        return () => {
+            api.off("scroll", fade).off("settle", fade).off("reInit", fade);
+        };
+    }, [api]);
+
+    // play only while the gallery is on screen; reduced motion starts paused
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        let first = true;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setInView(entry.isIntersecting);
+                if (first && entry.isIntersecting) {
+                    first = false;
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setStatus((s) => (s === "playing" ? "paused" : s));
+                }
+            },
+            { threshold: 0.3 },
+        );
+        observer.observe(root);
+        return () => observer.disconnect();
+    }, []);
+
+    // drive the active slide: play its video (or time the still) and move on when it is done
+    useEffect(() => {
+        videos.current.forEach((video, i) => {
+            if (!video || i === index) return;
+            video.pause();
+            if (video.currentTime > 0) video.currentTime = 0;
+        });
+
+        const video = playable(index) ? videos.current[index] : null;
+        if (status !== "playing" || !inView || !slides[index]?.media) {
+            video?.pause();
+            return;
+        }
+
+        const advance = () => {
+            if (index >= last) setStatus("ended");
+            else api?.scrollTo(index + 1);
+        };
+
+        if (video) {
+            video.addEventListener("ended", advance);
+            video.play().catch((error: DOMException) => {
+                // autoplay refused (power saving, data saver): wait for the visitor to press play
+                if (error.name === "NotAllowedError") setStatus("paused");
+            });
+        }
+
+        let frame = 0;
+        const start = performance.now() - elapsed.current;
+        const tick = (now: number) => {
+            if (video) {
+                setProgress(video.duration ? video.currentTime / video.duration : 0);
+            } else {
+                elapsed.current = now - start;
+                if (elapsed.current >= STILL_MS) {
+                    setProgress(1);
+                    advance();
+                    return;
+                }
+                setProgress(elapsed.current / STILL_MS);
+            }
+            frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+
+        return () => {
+            cancelAnimationFrame(frame);
+            video?.removeEventListener("ended", advance);
+        };
+    }, [api, index, last, status, inView, slides, playable]);
+
+    const replay = () => {
+        elapsed.current = 0;
+        setProgress(0);
+        const first = videos.current[0];
+        if (first) first.currentTime = 0;
+        setStatus("playing");
+        api?.scrollTo(0);
+    };
+
+    const toggle = () => {
+        if (status === "playing") setStatus("paused");
+        else if (status === "ended" || !slides[index]?.media) replay();
+        else setStatus("playing");
+    };
+
+    const onMediaClick = (i: number) => {
+        // Embla swallows the click that ends a drag, so this only runs for real clicks
+        if (i === index) toggle();
+        else api?.scrollTo(i);
+    };
+
+    const hasMedia = !!slides[index]?.media;
+    const finished = status === "ended" || !hasMedia;
+    // the closing panel has nothing to play, so its dot stays empty
+    const fill = !hasMedia ? 0 : status === "ended" ? 1 : progress;
+    const control = finished
+        ? { icon: ArrowCounterClockwiseIcon, weight: "bold" as const, label: labels.replay }
+        : status === "playing"
+          ? { icon: PauseIcon, weight: "fill" as const, label: labels.pause }
+          : { icon: PlayIcon, weight: "fill" as const, label: labels.play };
+
+    return (
+        <Carousel
+            ref={rootRef}
+            setApi={setApi}
+            opts={{ align: "start", containScroll: false }}
+            aria-label={label}
+            // the bottom padding keeps the controls' resting place under the cards
+            className="pb-21 **:data-[slot=carousel-content]:overflow-visible"
+        >
+            <CarouselContent className="-ml-5">
+                {slides.map((slide, i) => {
+                    const media = slide.media && (
+                        playable(i) ? (
+                            <video
+                                ref={(el) => {
+                                    videos.current[i] = el;
+                                }}
+                                src={slide.media.video}
+                                muted
+                                playsInline
+                                poster={slide.media.img}
+                                preload={i === index ? "auto" : "none"}
+                                aria-label={slide.media.title}
+                                onError={() => setFailed((f) => ({ ...f, [i]: true }))}
+                                className="block size-full object-cover object-center"
+                            />
+                        ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={slide.media.img} alt={slide.media.title} loading="lazy" className="block size-full object-cover object-center" />
+                        )
+                    );
+
+                    return (
+                        <CarouselItem
+                            key={slide.id}
+                            ref={(el) => {
+                                slideRefs.current[i] = el;
+                            }}
+                            aria-label={slide.dotLabel}
+                            // tabbing into a peeking card's links brings that card in
+                            onFocusCapture={() => i !== index && api?.scrollTo(i)}
+                            style={{ "--caption": i === 0 ? 1 : 0, "--caption-x": i === 0 ? 0 : -1 } as React.CSSProperties}
+                            className="basis-[88%] pl-5 sm:basis-[92%] xl:basis-full"
+                        >
+                            <article
+                                className={cn(
+                                    "flex aspect-[3/4] flex-col overflow-hidden rounded-tile bg-surface sm:aspect-[4/3] md:aspect-[16/10]",
+                                    slide.layout === "side" && "md:flex-row",
+                                    slide.layout === "bottom" && "flex-col-reverse",
+                                )}
+                            >
+                                <div
+                                    className={cn(
+                                        "relative z-10 translate-x-[calc(var(--caption-x)*var(--caption-travel))] px-6 opacity-(--caption) [--caption-travel:6rem] motion-reduce:translate-x-0 sm:px-12 md:[--caption-travel:12rem]",
+                                        slide.layout === "bottom" ? "pb-8 sm:pb-12" : "pt-8 sm:pt-12",
+                                        slide.layout === "side" && "md:w-[38%] md:flex-none md:self-center md:pt-0 md:pr-0",
+                                    )}
+                                >
+                                    {slide.caption}
+                                </div>
+                                <div className="relative min-h-0 flex-1">
+                                    {slide.device && media ? (
+                                        // the play/pause button below does the same for keyboard and screen readers
+                                        <div
+                                            onClick={() => onMediaClick(i)}
+                                            className={cn(
+                                                "absolute left-1/2 w-[88%] -translate-x-1/2 cursor-pointer md:w-[76%]",
+                                                slide.layout === "bottom" ? "bottom-6 sm:bottom-10" : "top-6 sm:top-10",
+                                                slide.layout === "side" && "md:top-1/2 md:left-[6%] md:w-[112%] md:translate-x-0 md:-translate-y-1/2",
+                                            )}
+                                        >
+                                            <DeviceFrame device={slide.device} sizes="(min-width: 1024px) 800px, 90vw">{media}</DeviceFrame>
+                                        </div>
+                                    ) : (
+                                        // the panel lays itself out over the whole area under the caption and may run off the card's edges
+                                        <div className="absolute inset-0">{slide.panel}</div>
+                                    )}
+                                </div>
+                            </article>
+                        </CarouselItem>
+                    );
+                })}
+            </CarouselContent>
+
+            {/* the controls stick to the bottom of the viewport from 120px below the cards' top edge down to their resting place */}
+            <div className="pointer-events-none absolute inset-x-0 top-30 bottom-0 z-20 flex flex-col justify-end">
+                <div className="pointer-events-auto sticky bottom-8 flex items-center justify-center gap-3.5 self-center">
+                    <div role="group" aria-label={labels.nav} className="flex h-11 items-center rounded-full bg-chip px-3 backdrop-blur-sm backdrop-saturate-150">
+                        {slides.map((slide, i) => {
+                            const active = i === index;
+                            return (
+                                <button
+                                    key={slide.id}
+                                    type="button"
+                                    aria-label={slide.dotLabel}
+                                    aria-current={active ? "true" : undefined}
+                                    onClick={() => api?.scrollTo(i)}
+                                    className="group/dot flex h-11 items-center rounded-full px-1.5 outline-none focus-visible:focus-ring"
+                                >
+                                    <span
+                                        className={cn(
+                                            "relative block h-2 overflow-hidden rounded-full bg-foreground/40 transition-[width,background-color] duration-500 ease-apple",
+                                            active ? "w-12" : "w-2 group-hover/dot:bg-foreground/60",
+                                        )}
+                                    >
+                                        {active && <span className="absolute inset-y-0 left-0 rounded-full bg-foreground/80" style={{ width: `${fill * 100}%` }} />}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                    <Button variant="chip" size="icon-xl" onClick={toggle} aria-label={control.label} className="backdrop-blur-sm backdrop-saturate-150">
+                        <control.icon weight={control.weight} />
+                    </Button>
+                </div>
+            </div>
+        </Carousel>
+    );
+}

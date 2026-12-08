@@ -118,11 +118,11 @@
   --sidebar-ring: oklch(0.563 0.193 256.2);
 }
 
-/* Apple dark: black canvas, #161617 sections, #1d1d1f tiles, #2997ff links */
+/* Apple dark: black canvas, #121214 sections and cards, #1d1d1f tiles, #2997ff links */
 .dark {
   --background: oklch(0 0 0);
   --foreground: oklch(0.971 0.003 286.4);
-  --surface: oklch(0.201 0.002 0);
+  --surface: oklch(0.183 0.004 286.0);
   --card: oklch(0.232 0.004 286.1);
   --card-foreground: oklch(0.971 0.003 286.4);
   --popover: oklch(0.232 0.004 286.1);
@@ -132,12 +132,12 @@
   --link: oklch(0.669 0.181 251.8);
   --secondary: oklch(0.294 0.004 286.2);
   --secondary-foreground: oklch(0.971 0.003 286.4);
-  --muted: oklch(0.201 0.002 0);
+  --muted: oklch(0.183 0.004 286.0);
   --muted-foreground: oklch(0.622 0.007 286.2);
   --accent: oklch(0.294 0.004 286.2);
   --accent-foreground: oklch(0.971 0.003 286.4);
   --success: oklch(0.756 0.208 147);
-  /* a micro step above the #161617 bands (#1d1d1f), black is the page itself */
+  /* a step above the #121214 bands (#1d1d1f), black is the page itself */
   --tile: oklch(0.232 0.004 286.1);
   --chip: rgb(66 66 69 / 0.72);
   --chip-hover: rgb(80 80 84 / 0.76);
@@ -203,11 +203,11 @@
   letter-spacing: calc(-0.015em + var(--display-nudge, 0em));
 }
 
-/* section headline */
+/* section headline: 30px on phones up to 48px from tablets on */
 @utility type-headline {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
-  line-height: 1.07;
+  font-size: clamp(1.875rem, 6vw, 3rem);
+  line-height: 1.08;
   font-weight: 600;
   letter-spacing: calc(-0.005em + var(--display-nudge, 0em));
 }
@@ -221,19 +221,19 @@
   letter-spacing: calc(0.004em + var(--display-nudge, 0em));
 }
 
-/* small label above a headline */
+/* small label above a headline (15 to 19px, so it stays a label next to the headline) */
 @utility type-eyebrow {
   font-family: var(--font-heading);
-  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  font-size: clamp(0.9375rem, 1.5vw, 1.1875rem);
   line-height: 1.19;
   font-weight: 600;
   letter-spacing: 0.011em;
 }
 
-/* intro paragraph under a headline */
+/* intro paragraph under a headline (17 to 19px) */
 @utility type-lead {
-  font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
-  line-height: 1.38;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.42;
   font-weight: 400;
   letter-spacing: 0.011em;
 }

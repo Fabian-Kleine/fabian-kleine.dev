@@ -571,7 +571,7 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 
 - **Frosted global nav, not black.** apple.com has moved to a light frosted bar; the site's `glass` nav follows the current site. Height is the guide's 44px.
 - **Hero up to 96px.** `type-hero` scales to 96px like Apple's product pages; the guide's 56px is the homepage tile size.
-- **Dark mode.** The guide only documents light mode. The site's dark palette (black canvas, `#161617` bands, `#1d1d1f` cards, `#2997ff` links) is Apple's own dark product-page palette.
+- **Dark mode.** The guide only documents light mode. The site's dark palette (black canvas, `#121214` bands and cards, `#1d1d1f` tiles, `#2997ff` links) is Apple's own dark product-page palette.
 - **Metal lettering and the scroll spotlight.** `text-chrome` / `MetallicText` and `ScrollExpand` break the "no decoration" rule on purpose: they are the site's identity. Use metal only where it is already used (hero tagline, About monogram, awards).
 - **Awards on a black stage.** True black is the guide's "void" color; the awards keep it as an Apple Fitness style stage for the metal logos.
 - **Button blue is `#0071e3`.** That is the fill apple.com uses for its pills today; text links use `#0066cc` (`text-link`) in light mode and `#2997ff` in dark mode.

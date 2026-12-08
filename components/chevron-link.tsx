@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUpRightIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
+
 import { cn } from "@/lib/utils";
 
 type ChevronLinkProps = {
@@ -14,10 +14,10 @@ type ChevronLinkProps = {
 /** Apple's "Learn more >" text link */
 export function ChevronLink({ href, children, external, className }: ChevronLinkProps) {
     const classes = cn("group/chevron inline-flex items-center gap-0.5 text-link hover:underline underline-offset-4", className);
+    const Icon = external ? ArrowUpRightIcon : CaretRightIcon;
     const icon = (
-        <HugeiconsIcon
-            icon={external ? ArrowUpRight01Icon : ArrowRight01Icon}
-            strokeWidth={2}
+        <Icon
+            weight="bold"
             className="size-[0.95em] transition-transform group-hover/chevron:translate-x-0.5"
         />
     );

@@ -167,7 +167,7 @@
       "contact": "Kontakt aufnehmen"
     },
     "spotlight": {
-      "eyebrow": "Neuestes Projekt"
+      "eyebrow": "{newest, select, true {Neuestes Projekt} other {Im Fokus}}"
     },
     "numbers": {
       "eyebrow": "Auf einen Blick",
@@ -179,14 +179,15 @@
       "live": "{live} von {total} Projekten sind gerade live."
     },
     "projects": {
-      "eyebrow": "Projekte",
-      "title": "Gebaut, um benutzt zu werden.",
-      "lead": "Eine Auswahl dessen, was ich entworfen, gebaut und veröffentlicht habe. Jedes Projekt löst ein echtes Problem, meistens mein eigenes.",
+      "title": "Ausgewählte Projekte",
       "moreTitle": "Und noch mehr.",
       "moreText": "{count} weitere Projekte, von kleinen Tools bis zu frühen Experimenten.",
       "moreCta": "Alle Projekte ansehen",
-      "previous": "Vorheriges Projekt",
-      "next": "Nächstes Projekt"
+      "nav": "Projekt auswählen",
+      "show": "{title} anzeigen",
+      "play": "Abspielen",
+      "pause": "Pausieren",
+      "replay": "Erneut abspielen"
     },
     "stack": {
       "eyebrow": "Technische Daten",

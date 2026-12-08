@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { GithubIcon, Location01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import { EnvelopeSimpleIcon, GithubLogoIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -35,6 +35,8 @@ export default async function Home() {
     const latest = projects[0];
     // projects without a write-up (no `slug` in their metadata) link to their demo or source instead
     const latestHref = latest.slug ? `/projects/${latest.slug}` : latest.demo ?? latest.github;
+    const [spotlight] = await getProjects([config.projects.spotlightProjectSlug]);
+    const spotlightEyebrow = t("spotlight.eyebrow", { newest: String(spotlight.title === latest.title) });
     const live = projects.filter((p) => p.demo).length;
     const openSource = projects.filter((p) => p.github).length;
 
@@ -83,14 +85,14 @@ export default async function Home() {
             </section>
 
             {/* ================= SPOTLIGHT ================= */}
-            {/* the newest project grows from a framed picture to full bleed while scrolling (Apple product film) */}
-            <section aria-label={t("spotlight.eyebrow")}>
+            {/* config.projects.spotlightProjectSlug grows from a framed picture to full bleed while scrolling (Apple product film) */}
+            <section aria-label={spotlightEyebrow}>
                 <ScrollExpand
                     className="hidden md:block"
                     useWindowScroll
-                    src={latest.img}
-                    alt={latest.title}
-                    title={latest.title}
+                    src={spotlight.img}
+                    alt={spotlight.title}
+                    title={spotlight.title}
                     startWidth={68}
                     startHeight={66}
                     startRadius={28}
@@ -100,19 +102,19 @@ export default async function Home() {
                     overlayScrim={0.7}
                 >
                     <div className="dark mt-auto mb-[2%] flex max-w-2xl flex-col items-center gap-3 rounded-tile bg-black/55 px-10 py-8 text-foreground ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
-                        <p className="type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
-                        <h2 className="type-headline">{latest.title}</h2>
-                        <p className="type-lead text-pretty first-letter:uppercase">{latest.description}</p>
-                        <SpotlightLinks project={latest} className="mt-3" />
+                        <p className="type-eyebrow text-muted-foreground">{spotlightEyebrow}</p>
+                        <h2 className="type-headline">{spotlight.title}</h2>
+                        <p className="type-lead text-pretty first-letter:uppercase">{spotlight.description}</p>
+                        <SpotlightLinks project={spotlight} className="mt-3" />
                     </div>
                 </ScrollExpand>
                 {/* phones get a plain framed picture, a portrait crop of a screenshot would hide most of it */}
                 <div className={cn(container, "flex flex-col items-center gap-4 pb-[clamp(4.5rem,11vw,8rem)] text-center md:hidden")}>
-                    <Image src={latest.img} alt={latest.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-card object-cover shadow-product ring-1 ring-foreground/10" />
-                    <p className="mt-4 type-eyebrow text-muted-foreground">{t("spotlight.eyebrow")}</p>
-                    <h2 className="type-title">{latest.title}</h2>
-                    <p className="text-[17px] text-muted-foreground text-pretty first-letter:uppercase">{latest.description}</p>
-                    <SpotlightLinks project={latest} />
+                    <Image src={spotlight.img} alt={spotlight.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-card object-cover shadow-product ring-1 ring-foreground/10" />
+                    <p className="mt-4 type-eyebrow text-muted-foreground">{spotlightEyebrow}</p>
+                    <h2 className="type-title">{spotlight.title}</h2>
+                    <p className="text-[17px] text-muted-foreground text-pretty first-letter:uppercase">{spotlight.description}</p>
+                    <SpotlightLinks project={spotlight} />
                 </div>
             </section>
 
@@ -133,7 +135,7 @@ export default async function Home() {
             </Section>
 
             {/* ================= PROJECTS ================= */}
-            <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} lead={t("projects.lead")} surface className="overflow-x-clip">
+            <Section id="projects" title={t("projects.title")} action={<ChevronLink href="/projects">{t("projects.moreCta")}</ChevronLink>} className="overflow-x-clip">
                 <ProjectGallery projects={featured} more={archived} />
             </Section>
 
@@ -206,13 +208,13 @@ export default async function Home() {
                         <div data-reveal className="mt-9 flex flex-wrap items-center justify-center gap-3">
                             <ContactDialog>
                                 <Button size="xl">
-                                    <HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} data-icon="inline-start" />
+                                    <EnvelopeSimpleIcon data-icon="inline-start" />
                                     {t("contact.message")}
                                 </Button>
                             </ContactDialog>
                             <Button asChild size="xl" variant="outline-primary">
                                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                                    <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} data-icon="inline-start" />
+                                    <GithubLogoIcon data-icon="inline-start" />
                                     {t("contact.github")}
                                 </a>
                             </Button>
@@ -224,7 +226,7 @@ export default async function Home() {
                         <EuropeMap label={t("contact.mapLabel")} className="absolute inset-0 size-full scale-125" />
                         <figcaption className="glass absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/8">
                             <span className="flex size-9 flex-none items-center justify-center rounded-full bg-foreground text-background">
-                                <HugeiconsIcon icon={Location01Icon} strokeWidth={1.75} className="size-4.5" />
+                                <MapPinIcon className="size-4.5" />
                             </span>
                             <span className="flex flex-col text-left">
                                 <span className="text-[15px] font-semibold">{t("contact.location")}</span>

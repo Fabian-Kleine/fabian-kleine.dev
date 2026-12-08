@@ -2,8 +2,8 @@
 
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react/ssr";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -19,8 +19,8 @@ export function ThemeToggle({ className }: { className?: string }) {
             className={cn("text-foreground/80 hover:text-foreground", className)}
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
-            <HugeiconsIcon icon={Sun03Icon} strokeWidth={1.75} className="dark:hidden" />
-            <HugeiconsIcon icon={Moon02Icon} strokeWidth={1.75} className="hidden dark:block" />
+            <SunIcon className="dark:hidden" />
+            <MoonIcon className="hidden dark:block" />
             <span className="sr-only">{t("theme")}</span>
         </Button>
     );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Menu02Icon } from "@hugeicons/core-free-icons";
+import { ListIcon } from "@phosphor-icons/react/ssr";
+
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import ContactDialog from "@/components/contact-dialog";
@@ -40,7 +40,7 @@ export default async function Navbar() {
                     <Sheet>
                         <SheetTrigger asChild>
                             <Button variant="ghost" size="icon-sm" className="text-foreground/80 md:hidden">
-                                <HugeiconsIcon icon={Menu02Icon} strokeWidth={1.75} />
+                                <ListIcon />
                                 <span className="sr-only">{t("toggle")}</span>
                             </Button>
                         </SheetTrigger>

@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, CheckmarkCircle02Icon, GithubIcon, InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { ArrowUpRightIcon, CaretLeftIcon, CaretRightIcon, CheckCircleIcon, GithubLogoIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+
 import ImageVideo from "@/components/blog/image-video";
 import { TypographyH2, TypographyH3, TypographyH4 } from "@/components/blog/typography";
 import { ChevronLink } from "@/components/chevron-link";
@@ -59,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <div className={cn(container, "flex h-13 items-center justify-between gap-4")}>
                     <div className="flex min-w-0 items-center gap-3">
                         <Link href="/projects" className="flex items-center text-muted-foreground hover:text-foreground" aria-label={t("back")}>
-                            <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} className="size-5" />
+                            <CaretLeftIcon weight="bold" className="size-5" />
                         </Link>
                         <span className="truncate text-[21px] font-semibold tracking-[0.011em]">{metadata.title}</span>
                     </div>
@@ -76,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {fallback && (
                 <div className={cn(container, "pt-6")}>
                     <p role="note" aria-label={t("languageLabel")} className="flex items-center justify-center gap-2 rounded-card bg-surface px-4 py-3 text-center text-sm text-muted-foreground">
-                        <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} className="size-4 flex-none" />
+                        <InfoIcon className="size-4 flex-none" />
                         {t("languageFallback", { language: project.locale })}
                     </p>
                 </div>
@@ -95,7 +95,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                                 <Button asChild size="xl">
                                     <a href={metadata.demo} target="_blank" rel="noopener noreferrer">
                                         {t("liveDemo")}
-                                        <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={2} data-icon="inline-end" />
+                                        <ArrowUpRightIcon weight="bold" data-icon="inline-end" />
                                     </a>
                                 </Button>
                             )}
@@ -105,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                                 ) : (
                                     <Button asChild size="xl">
                                         <a href={metadata.github} target="_blank" rel="noopener noreferrer">
-                                            <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} data-icon="inline-start" />
+                                            <GithubLogoIcon data-icon="inline-start" />
                                             {t("viewCode")}
                                         </a>
                                     </Button>
@@ -131,7 +131,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     <ul lang={project.locale} className="grid gap-4 sm:grid-cols-2">
                         {metadata.bullets.map((bullet, i) => (
                             <li key={bullet} data-reveal data-reveal-delay={(i % 2) * 90} className="flex gap-4 rounded-card bg-card p-6 ring-1 ring-foreground/5 sm:p-7 sm:last:odd:col-span-2">
-                                <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={1.75} className="mt-0.5 size-6 flex-none text-foreground" />
+                                <CheckCircleIcon className="mt-0.5 size-6 flex-none text-foreground" />
                                 <span className="text-[17px] leading-[1.47] first-letter:uppercase">{bullet}</span>
                             </li>
                         ))}
@@ -181,7 +181,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                             <span className="type-title">{nextProject.title}</span>
                         </span>
                         <span className="flex size-11 flex-none items-center justify-center rounded-full bg-background text-foreground transition-transform group-hover/next:translate-x-1">
-                            <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="size-5" />
+                            <CaretRightIcon weight="bold" className="size-5" />
                         </span>
                     </Link>
                 </div>

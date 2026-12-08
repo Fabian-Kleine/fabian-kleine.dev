@@ -5,8 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
@@ -130,7 +130,7 @@ function AwardDialog({ award, visual, children }: { award: AwardDetails; visual:
                                         {cert.validUntil && <span className="text-xs text-muted-foreground">{t("validUntil", { date: cert.validUntil })}</span>}
                                         <span className="mt-auto flex items-center gap-0.5 pt-1 text-xs text-link">
                                             {cert.issuer}
-                                            <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={2} className="size-3" />
+                                            <ArrowUpRightIcon weight="bold" className="size-3" />
                                         </span>
                                     </span>
                                 </a>

@@ -1,7 +1,13 @@
+import type { Showcase } from "@/lib/devices";
+
 interface Config {
     projects: {
         projectsSlugs: string[];
+        /** the project in the scroll-expanding spotlight under the hero; it may also be a featured project */
+        spotlightProjectSlug: string;
         featuredProjectsSlugs: string[];
+        /** device mockup and caption position of each featured project in the homepage gallery */
+        showcase: Record<string, Showcase>;
     }
     techStack: {
         techStackMarquee1Icons: Tech[];
@@ -71,11 +77,17 @@ export const config: Config = {
             "portfolio-legacy",
             "r6-creative-hub"
         ],
+        spotlightProjectSlug: "r6-creative-hub",
         featuredProjectsSlugs: [
             "home-dashboard",
             "favorlist",
             "vue-vs-react"
-        ]
+        ],
+        showcase: {
+            "home-dashboard": { device: "ipad-pro", layout: "top" },
+            favorlist: { device: "macbook-pro", layout: "side" },
+            "vue-vs-react": { device: "ipad-mini", layout: "bottom" },
+        },
     },
     techStack: {
         techStackMarquee1Icons: [

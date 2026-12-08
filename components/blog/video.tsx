@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { PauseIcon, PlayIcon, ReloadIcon } from "@hugeicons/core-free-icons";
+import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+
 import { Button } from "@/components/ui/button";
 import { MediaFrame } from "@/components/blog/media-frame";
 import { isExternalUrl, setConsent, useExternalMedia } from "@/lib/consent";
@@ -116,7 +116,7 @@ function VideoPlayer({ title, video, width, className }: VideoProps) {
                                 strokeDashoffset={RING * (1 - progress)}
                             />
                         </svg>
-                        <HugeiconsIcon icon={playing ? PauseIcon : ended ? ReloadIcon : PlayIcon} strokeWidth={2} className="size-4 fill-current" />
+                        {playing ? <PauseIcon weight="fill" className="size-4" /> : ended ? <ArrowCounterClockwiseIcon weight="bold" className="size-4" /> : <PlayIcon weight="fill" className="size-4" />}
                         <span className="sr-only">{label}</span>
                     </button>
                 )}

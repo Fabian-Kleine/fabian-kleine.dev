@@ -1,0 +1,59 @@
+/**
+ * Device mockups in public/devices for the homepage gallery. `screen` is the transparent display
+ * area in image pixels; the content sits underneath it. Where the bezel does not cover the corners
+ * (the iPhones, whose screen corners reach past the body's outline), `radius` rounds the content off.
+ */
+export type Device = {
+    src: string;
+    width: number;
+    height: number;
+    screen: { x: number; y: number; width: number; height: number; radius?: number };
+};
+
+export const devices = {
+    "ipad-pro": {
+        src: "/devices/ipad-pro-13-space-black.png",
+        width: 3000,
+        height: 2300,
+        screen: { x: 124, y: 116, width: 2752, height: 2066 },
+    },
+    "macbook-pro": {
+        src: "/devices/macbook-pro-14-space-black.png",
+        width: 3860,
+        height: 2540,
+        screen: { x: 416, y: 276, width: 3026, height: 1988 },
+    },
+    "ipad-mini": {
+        src: "/devices/ipad-mini-starlight.png",
+        width: 2576,
+        height: 1772,
+        screen: { x: 131, y: 131, width: 2314, height: 1510 },
+    },
+    // landscape phones for the gallery's closing slide
+    "iphone-pro": {
+        src: "/devices/iphone-17-pro-cosmic-orange.png",
+        width: 2760,
+        height: 1350,
+        screen: { x: 68, y: 72, width: 2622, height: 1206, radius: 190 },
+    },
+    iphone: {
+        src: "/devices/iphone-17-mist-blue.png",
+        width: 2760,
+        height: 1350,
+        screen: { x: 68, y: 72, width: 2622, height: 1206, radius: 190 },
+    },
+} satisfies Record<string, Device>;
+
+export type DeviceName = keyof typeof devices;
+
+/** where the caption sits: above the device, beside it (md and up, above on phones) or below it */
+export type ShowcaseLayout = "top" | "side" | "bottom";
+
+export type Showcase = { device: DeviceName; layout: ShowcaseLayout };
+
+/** used in turn for featured projects without an entry in `config.projects.showcase` */
+export const defaultShowcases: Showcase[] = [
+    { device: "ipad-pro", layout: "top" },
+    { device: "macbook-pro", layout: "side" },
+    { device: "ipad-mini", layout: "bottom" },
+];

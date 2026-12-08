@@ -5,20 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { create } from "zustand";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-    Award01Icon,
-    ComputerIcon,
-    Folder01Icon,
-    GithubIcon,
-    Home01Icon,
-    LanguageSquareIcon,
-    Mail01Icon,
-    Moon02Icon,
-    Search01Icon,
-    Sun03Icon,
-    UserIcon,
-} from "@hugeicons/core-free-icons";
+import { DesktopIcon, EnvelopeSimpleIcon, FolderIcon, GithubLogoIcon, HouseIcon, MagnifyingGlassIcon, MedalIcon, MoonIcon, SunIcon, TranslateIcon, UserIcon } from "@phosphor-icons/react/ssr";
+
 import {
     Command,
     CommandDialog,
@@ -48,7 +36,7 @@ export function CommandMenuTrigger({ className }: { className?: string }) {
 
     return (
         <Button variant="ghost" size="icon-sm" className={cn("text-foreground/80 hover:text-foreground", className)} onClick={() => setOpen(true)}>
-            <HugeiconsIcon icon={Search01Icon} strokeWidth={1.75} />
+            <MagnifyingGlassIcon />
             <span className="sr-only">{t("open")}</span>
         </Button>
     );
@@ -88,10 +76,10 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
     };
 
     const pages = [
-        { label: t("home"), href: "/", icon: Home01Icon },
-        { label: t("projects"), href: "/projects", icon: Folder01Icon },
+        { label: t("home"), href: "/", icon: HouseIcon },
+        { label: t("projects"), href: "/projects", icon: FolderIcon },
         { label: t("about"), href: "/#about", icon: UserIcon },
-        { label: t("awards"), href: "/#awards", icon: Award01Icon },
+        { label: t("awards"), href: "/#awards", icon: MedalIcon },
     ];
 
     return (
@@ -104,7 +92,7 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
                         <CommandGroup heading={t("pages")}>
                             {pages.map((page) => (
                                 <CommandItem key={page.href} value={page.label} onSelect={() => run(() => router.push(page.href))}>
-                                    <HugeiconsIcon icon={page.icon} strokeWidth={1.75} />
+                                    <page.icon />
                                     {page.label}
                                 </CommandItem>
                             ))}
@@ -117,7 +105,7 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
                                     value={`${project.title} ${project.description}`}
                                     onSelect={() => run(() => openProject(project))}
                                 >
-                                    <HugeiconsIcon icon={Folder01Icon} strokeWidth={1.75} />
+                                    <FolderIcon />
                                     <span className="truncate">{project.title}</span>
                                 </CommandItem>
                             ))}
@@ -125,26 +113,26 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
                         <CommandSeparator />
                         <CommandGroup heading={t("actions")}>
                             <CommandItem value={t("contact")} onSelect={() => run(() => setContactOpen(true))}>
-                                <HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} />
+                                <EnvelopeSimpleIcon />
                                 {t("contact")}
                             </CommandItem>
                             <CommandItem value="GitHub" onSelect={() => run(() => window.open(GITHUB_URL, "_blank", "noopener,noreferrer"))}>
-                                <HugeiconsIcon icon={GithubIcon} strokeWidth={1.75} />
+                                <GithubLogoIcon />
                                 GitHub
                             </CommandItem>
                         </CommandGroup>
                         <CommandSeparator />
                         <CommandGroup heading={t("appearance")}>
                             <CommandItem value={t("light")} onSelect={() => run(() => setTheme("light"))}>
-                                <HugeiconsIcon icon={Sun03Icon} strokeWidth={1.75} />
+                                <SunIcon />
                                 {t("light")}
                             </CommandItem>
                             <CommandItem value={t("dark")} onSelect={() => run(() => setTheme("dark"))}>
-                                <HugeiconsIcon icon={Moon02Icon} strokeWidth={1.75} />
+                                <MoonIcon />
                                 {t("dark")}
                             </CommandItem>
                             <CommandItem value={t("system")} onSelect={() => run(() => setTheme("system"))}>
-                                <HugeiconsIcon icon={ComputerIcon} strokeWidth={1.75} />
+                                <DesktopIcon />
                                 {t("system")}
                             </CommandItem>
                         </CommandGroup>
@@ -157,7 +145,7 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
                                     data-checked={l === locale}
                                     onSelect={() => run(() => startTransition(() => setLocale(l)))}
                                 >
-                                    <HugeiconsIcon icon={LanguageSquareIcon} strokeWidth={1.75} />
+                                    <TranslateIcon />
                                     <span lang={l}>{tl(l)}</span>
                                 </CommandItem>
                             ))}

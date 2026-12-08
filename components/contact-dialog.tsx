@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 import { create } from "zustand";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { CheckmarkCircle02Icon, Loading03Icon, Mail01Icon, Message01Icon, SentIcon, TextIcon, UserIcon } from "@hugeicons/core-free-icons";
+import { ChatTextIcon, CheckCircleIcon, CircleNotchIcon, EnvelopeSimpleIcon, PaperPlaneTiltIcon, TextTIcon, UserIcon } from "@phosphor-icons/react/ssr";
+
 import {
     Dialog,
     DialogClose,
@@ -160,7 +160,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
 
                 {completed ? (
                     <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
-                        <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={1.5} className="size-12 text-success" />
+                        <CheckCircleIcon className="size-12 text-success" />
                         <p className="max-w-xs text-[15px]">{t("success")}</p>
                     </div>
                 ) : (
@@ -179,7 +179,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         aria-invalid={!!store.nameError}
                                         aria-describedby={store.nameError ? "contact-name-error" : undefined}
                                     />
-                                    <InputGroupAddon><HugeiconsIcon icon={UserIcon} strokeWidth={1.75} /></InputGroupAddon>
+                                    <InputGroupAddon><UserIcon /></InputGroupAddon>
                                 </InputGroup>
                                 <FieldError id="contact-name-error">{store.nameError}</FieldError>
                             </Field>
@@ -197,7 +197,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         aria-invalid={!!store.emailError}
                                         aria-describedby={store.emailError ? "contact-email-error" : undefined}
                                     />
-                                    <InputGroupAddon><HugeiconsIcon icon={Mail01Icon} strokeWidth={1.75} /></InputGroupAddon>
+                                    <InputGroupAddon><EnvelopeSimpleIcon /></InputGroupAddon>
                                 </InputGroup>
                                 <FieldError id="contact-email-error">{store.emailError}</FieldError>
                             </Field>
@@ -213,7 +213,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                         aria-invalid={!!store.subjectError}
                                         aria-describedby={store.subjectError ? "contact-subject-error" : undefined}
                                     />
-                                    <InputGroupAddon><HugeiconsIcon icon={TextIcon} strokeWidth={1.75} /></InputGroupAddon>
+                                    <InputGroupAddon><TextTIcon /></InputGroupAddon>
                                 </InputGroup>
                                 <FieldError id="contact-subject-error">{store.subjectError}</FieldError>
                             </Field>
@@ -232,7 +232,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                                     />
                                     {/* pinned to the first line instead of centered on the textarea */}
                                     <InputGroupAddon className="self-start pt-3">
-                                        <HugeiconsIcon icon={Message01Icon} strokeWidth={1.75} />
+                                        <ChatTextIcon />
                                     </InputGroupAddon>
                                 </InputGroup>
                                 <FieldError id="contact-message-error">{store.messageError}</FieldError>
@@ -269,7 +269,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
                         </DialogClose>
                     ) : (
                         <Button type="submit" form="contact-form" size="lg" disabled={isLoading}>
-                            <HugeiconsIcon icon={isLoading ? Loading03Icon : SentIcon} strokeWidth={1.75} data-icon="inline-start" className={isLoading ? "animate-spin" : undefined} />
+                            {isLoading ? <CircleNotchIcon data-icon="inline-start" className="animate-spin" /> : <PaperPlaneTiltIcon data-icon="inline-start" />}
                             {isLoading ? t("sending") : t("send")}
                         </Button>
                     )}
