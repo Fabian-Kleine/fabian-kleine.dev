@@ -41,7 +41,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     const projects = await getProjects();
 
     return (
-        <html lang={locale} suppressHydrationWarning className={inter.variable}>
+        // data-scroll-behavior: lets Next switch off the CSS smooth scrolling while it resets the scroll on navigation
+        <html lang={locale} suppressHydrationWarning className={inter.variable} data-scroll-behavior="smooth">
             <head>
                 <script dangerouslySetInnerHTML={{ __html: revealScript + fontScript }} />
             </head>
