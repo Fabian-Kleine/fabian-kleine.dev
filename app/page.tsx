@@ -188,12 +188,10 @@ export default async function Home() {
                 </div>
             </Section>
 
-            {/* ================= AWARDS (always on a dark stage, like Apple Fitness) ================= */}
-            <div className="dark bg-background text-foreground">
-                <Section id="awards" eyebrow={t("awards.eyebrow")} title={t("awards.title")} lead={t("awards.lead")} center>
-                    <Awards awards={awards} />
-                </Section>
-            </div>
+            {/* ================= AWARDS (a card grid in one surface panel, like Apple's "reasons to buy") ================= */}
+            <Section id="awards" eyebrow={t("awards.eyebrow")} title={t("awards.title")} lead={t("awards.lead")} panel>
+                <Awards awards={awards} />
+            </Section>
 
             {/* ================= CONTACT ================= */}
             <section id="contact" aria-labelledby="contact-title" className="scroll-mt-11 py-[clamp(4.5rem,11vw,8rem)]">

@@ -59,7 +59,7 @@ MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for sy
 
 ### Theming
 
-Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section always renders dark by putting the `dark` class on its wrapper. Path alias `@/*` maps to the repo root.
+Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section is a grid of cards inside one rounded surface panel (`<Section panel>`); on md and up a card expands over the whole grid (a clip-path morph in [components/home/awards.tsx](components/home/awards.tsx), the card's own metal logo moves into the panel), on phones it opens a bottom drawer. Path alias `@/*` maps to the repo root.
 
 ### Motion
 

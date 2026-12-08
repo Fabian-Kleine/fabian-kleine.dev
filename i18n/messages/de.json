@@ -248,6 +248,7 @@
   },
   "Awards": {
     "open": "Details zu {name} anzeigen",
+    "close": "Details schließen",
     "certifications": "Zertifikate",
     "validUntil": "Gültig bis {date}",
     "usedIn": "Eingesetzt in",

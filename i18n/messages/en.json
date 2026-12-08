@@ -248,6 +248,7 @@
   },
   "Awards": {
     "open": "Show details for {name}",
+    "close": "Close details",
     "certifications": "Certifications",
     "validUntil": "Valid until {date}",
     "usedIn": "Used in",
