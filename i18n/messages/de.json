@@ -253,6 +253,14 @@
     "validUntil": "Gültig bis {date}",
     "usedIn": "Eingesetzt in",
     "partners": "Passt gut zu",
+    "cards": {
+      "certificates": "{count, plural, one {# offizielles Zertifikat} other {# offizielle Zertifikate}} der {issuer}",
+      "device": "<logo></logo> in {count, plural, one {# Projekt} other {# Projekten}}, etwa {project}"
+    },
+    "taglines": {
+      "react": "Schnelle, barrierearme Oberflächen, vom Entwurf bis zur fertigen App.",
+      "postgresql": "Typsichere Daten vom Schema bis zur Abfrage, mit Drizzle und Prisma."
+    },
     "items": {
       "shopware": {
         "unit": "Commerce-Spezialist",

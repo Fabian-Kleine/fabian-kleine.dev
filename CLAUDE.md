@@ -32,7 +32,7 @@ Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **Ty
 
 Projects are MDX files in [projects/](projects/), one folder per language (`projects/en/<slug>.mdx`, `projects/de/<slug>.mdx`), with frontmatter (img, title, description, bullets, demo, github, tech stack). Which projects appear on the site and in which sections is controlled entirely by [config.ts](config.ts): `projectsSlugs` lists all projects, `featuredProjectsSlugs` controls the homepage gallery (an Apple "Highlights" carousel on the shadcn `carousel`, the other projects form its closing slide, where two landscape iPhones show two of them picked at random per request), and `showcase` sets each featured project's device mockup and caption position (`top`, `side`, `bottom`). The mockups and their measured screen areas are in [lib/devices.ts](lib/devices.ts); the PNGs live in `public/devices/`. A `slug` in a project's metadata marks it as having a write-up; only those link to their detail page, the others link to their demo or source.
 
-`config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates and the awards (shown as liquid metal brand logos; the About section has a metal "FK" monogram).
+`config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates and the awards (each award's `card` picks its card style in the homepage grid: certificates, a device mockup with a project screenshot, a portrait phone (the Galaxy) showing the top of an app (status bar, brand logo, switches in the brand color) under a line from `Awards.taglines`, a gradient stat figure, the brand logo over a line from `Awards.taglines`, or an App Store style wall of app tiles in brand-color gradients or flat brand colors with tinted shadows, plus white tiles for the techs in the card's `white` list (colors from `lib/brand-logos.ts`, else read from the downloaded SVGs); the About section has a metal "FK" monogram).
 
 ### Key Directories
 
@@ -59,7 +59,7 @@ MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for sy
 
 ### Theming
 
-Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section is a grid of cards inside one rounded surface panel (`<Section panel>`); on md and up a card expands over the whole grid (a clip-path morph in [components/home/awards.tsx](components/home/awards.tsx), the card's own metal logo moves into the panel), on phones it opens a bottom drawer. Path alias `@/*` maps to the repo root.
+Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the nav or the Cmd/Ctrl+K menu. The awards section is a grid of cards inside one rounded surface panel (`<Section panel>`); on md and up a card expands over the whole grid (a clip-path morph in [components/home/awards.tsx](components/home/awards.tsx)), on phones it opens a bottom drawer. Path alias `@/*` maps to the repo root.
 
 ### Motion
 
@@ -69,7 +69,7 @@ Two React Bits components (registry `@react-bits` in `components.json`) live in 
 
 ### Icons
 
-Phosphor for UI icons (`weight="bold"` for chevrons and small controls, `weight="fill"` for media play/pause, regular otherwise). Brand/tech icons are SimpleIcons SVGs self-hosted in `public/icons/tech/` (GDPR: no third-party requests without consent). After adding a tech slug in `config.ts` or project frontmatter, run `pnpm icons` to download it. Black-only brands are listed in [lib/mono-icons.json](lib/mono-icons.json); they are fetched in black and inverted in dark mode by `TechIcon`.
+Phosphor for UI icons (`weight="bold"` for chevrons and small controls, `weight="fill"` for media play/pause, regular otherwise). Brand/tech logos are Logoforge components installed with `npx shadcn@latest add @logoforge/<slug>` into [components/logos/](components/logos/) and registered in [lib/brand-logos.ts](lib/brand-logos.ts), keyed by the SimpleIcons slug used in `config.ts` and frontmatter (with brand color and whether a mono variant exists). `TechIcon` renders them with `mode="auto"`, so dark variants follow the theme; never recolor, shade or invert a Logoforge mark. Logos with SVG gradients or masks have a local addition (marked in the file) that suffixes their ids with `useId`, since copies on one page, or the hidden copy in `auto` mode, would otherwise share ids; reapply it after reinstalling such a logo. Brands Logoforge lacks (Shopware, PrimeVue, Cheerio, EJS, Rainmeter) fall back to SimpleIcons SVGs self-hosted in `public/icons/tech/` (GDPR: no third-party requests without consent). After adding a tech slug, add its Logoforge component if one exists, and run `pnpm icons` either way. Black-only fallback brands are listed in [lib/mono-icons.json](lib/mono-icons.json); `TechIcon` inverts only those in dark mode.
 
 ### Consent
 

@@ -1,20 +1,21 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
-import { ArrowUpRightIcon, PlusIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, BatteryFullIcon, CellSignalFullIcon, PlusIcon, WifiHighIcon, XIcon } from "@phosphor-icons/react/ssr";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { Separator } from "@/components/ui/separator";
-import MetallicPaint from "@/components/react-bits/metallic-paint";
+import { DeviceFrame } from "@/components/home/device-frame";
 import { TechIcon } from "@/components/tech-icon";
-import type { AwardDetails } from "@/lib/awards";
+import type { AppIcon, AwardDetails } from "@/lib/awards";
+import { brandColor, brandLogos } from "@/lib/brand-logos";
+import { devices } from "@/lib/devices";
 import { cn, getSimpleIconsUrl } from "@/lib/utils";
 
 const desktopQuery = "(min-width: 48rem)";
@@ -32,7 +33,7 @@ function useDesktop() {
 
 /** room for the fixed nav when scrolling the panel into view */
 const NAV_OFFSET = 60;
-/** how long the card takes to grow into the panel and back (ms); the card fade delays in `Awards` are timed against it */
+/** how long the card takes to grow into the panel and back (ms); the card fade delays in `AwardCard` are timed against it */
 const MORPH_DURATION = 500;
 
 /** the clip-path that shows only the `card` part of the `panel`, with the panel's rounded corners */
@@ -43,24 +44,9 @@ function clipTo(card: DOMRect, panel: DOMRect, radius: string) {
 /**
  * Grows the panel out of the card (or shrinks it back): the panel is clipped to the card's box and the clip opens up,
  * so its content never stretches; the section's height follows. The panel is opaque and sits above every other card,
- * so nothing shows through or overlaps it. `logo` is the card's logo frame, already placed in the panel's logo slot
- * (see `Awards`): it flies there from the card and back. Resolves when done.
+ * so nothing shows through or overlaps it. Resolves when done.
  */
-function morph({
-    stage,
-    panel,
-    card,
-    logo,
-    collapsedHeight,
-    opening,
-}: {
-    stage: HTMLElement;
-    panel: HTMLElement;
-    card: HTMLElement;
-    logo?: HTMLElement | null;
-    collapsedHeight: number;
-    opening: boolean;
-}) {
+function morph({ stage, panel, card, collapsedHeight, opening }: { stage: HTMLElement; panel: HTMLElement; card: HTMLElement; collapsedHeight: number; opening: boolean }) {
     const easing = getComputedStyle(stage).getPropertyValue("--ease-apple").trim() || "ease";
     const radius = getComputedStyle(panel).borderTopLeftRadius;
     const panelBox = panel.getBoundingClientRect();
@@ -73,9 +59,7 @@ function morph({
         stage.animate(order([{ height: `${collapsedHeight}px` }, { height: `${panel.offsetHeight}px` }]), timing),
     ];
 
-    if (logo?.style.transform) animations.push(logo.animate(order([{ transform: "none" }, { transform: logo.style.transform }]), timing));
-
-    // the text arrives once the panel has room for it, and leaves before it shrinks
+    // the content arrives once the panel has room for it, and leaves before it shrinks
     for (const el of panel.querySelectorAll("[data-award-fade]")) {
         animations.push(
             el.animate([{ opacity: opening ? 0 : 1 }, { opacity: opening ? 1 : 0 }], opening ? { duration: 300, delay: 180, easing, fill: "backwards" } : { duration: 150, easing, fill: "forwards" }),
@@ -104,30 +88,6 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
     const inDrawer = awards.find((award) => award.id === lastId);
     const panelOpen = !!open && isDesktop;
 
-    // while the panel is open, the opened card's own logo sits in the panel's logo slot: one live WebGL canvas, nothing swapped
-    useLayoutEffect(() => {
-        const logo = lastId ? logoOf(cardRefs.current.get(lastId)) : null;
-        const slot = panelRef.current?.querySelector<HTMLElement>("[data-award-logo-slot]");
-        const stage = stageRef.current;
-        if (!panelOpen || !logo || !slot || !stage) return;
-
-        const place = () => {
-            // a resize mid-morph waits; the morph animates to the position measured when it started
-            if (busy.current) return;
-            logo.style.transform = "none";
-            const from = logo.getBoundingClientRect();
-            const to = slot.getBoundingClientRect();
-            logo.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
-        };
-        place();
-        const observer = new ResizeObserver(place);
-        observer.observe(stage);
-        return () => {
-            observer.disconnect();
-            logo.style.transform = "";
-        };
-    }, [panelOpen, lastId]);
-
     function show(id: string) {
         if (busy.current) return;
         if (!isDesktop) {
@@ -147,7 +107,7 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
         const panel = panelRef.current;
         if (panel && !reducedMotion()) {
             busy.current = true;
-            morph({ stage, panel, card, logo: logoOf(card), collapsedHeight, opening: true }).then(() => (busy.current = false));
+            morph({ stage, panel, card, collapsedHeight, opening: true }).then(() => (busy.current = false));
         }
         titleRef.current?.focus({ preventScroll: true });
         const top = stage.getBoundingClientRect().top;
@@ -170,7 +130,7 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
                 setOpenId(null);
                 setClosing(false);
             });
-            // the closing frames hold their end state until the panel is gone (and the logo is back in its card)
+            // the closing frames hold their end state until the panel is gone
             animations.forEach((animation) => animation.cancel());
             busy.current = false;
             card?.focus({ preventScroll: true });
@@ -183,7 +143,7 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
         }
         busy.current = true;
         flushSync(() => setClosing(true));
-        morph({ stage, panel, card, logo: logoOf(card), collapsedHeight: gridRef.current.offsetHeight, opening: false }).then(done);
+        morph({ stage, panel, card, collapsedHeight: gridRef.current.offsetHeight, opening: false }).then(done);
     }
 
     // five cards fill a three column grid (and a two column one on phones) when the first one spans two columns
@@ -195,7 +155,7 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
             {/* the panel and the grid share one cell, so the panel covers the grid exactly and the stage grows with whichever is taller */}
             <div ref={stageRef} className="grid">
                 {panelOpen && <AwardPanel award={open} ref={panelRef} titleRef={titleRef} onClose={hide} />}
-                {/* stays mounted under the panel: the cards keep their reveal state and WebGL canvases, and the panel closes onto them */}
+                {/* stays mounted under the panel: the cards keep their reveal state, and the panel closes onto them */}
                 <ul ref={gridRef} inert={panelOpen} className="grid grid-cols-2 gap-3 self-start [grid-area:1/1] md:grid-cols-3 md:gap-5">
                     {awards.map((award, i) => {
                         const lifted = panelOpen && award.id === lastId;
@@ -207,7 +167,7 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
                                 className={cn(
                                     i === 0 && wideOnPhone && "col-span-2",
                                     i === 0 && (wideOnDesktop ? "md:col-span-2" : "md:col-span-1"),
-                                    // the opened card stays above the panel: its logo becomes the panel's, the rest of it fades
+                                    // the opened card stays above the panel and fades, so its content hands over to the panel's
                                     lifted && "pointer-events-none relative z-20",
                                 )}
                             >
@@ -232,8 +192,8 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
                 <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[90svh]">
                     {inDrawer && (
                         <div className="overflow-y-auto px-2 pb-6">
-                            <DrawerHeader className="items-center gap-0 pt-2 text-center">
-                                <MetalLogo icon={inDrawer.tech} followTheme className="mb-2 size-28" />
+                            <DrawerHeader className="items-center gap-0 pt-4 text-center">
+                                <TechIcon name="" icon={inDrawer.tech} size={56} className="mb-4 size-14" />
                                 <p className="text-sm font-semibold text-muted-foreground">{inDrawer.unit}</p>
                                 <DrawerTitle className="text-[28px] leading-tight font-semibold">{inDrawer.name}</DrawerTitle>
                                 <DrawerDescription className="mt-2 text-[15px] text-pretty">{inDrawer.summary}</DrawerDescription>
@@ -250,14 +210,9 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
     );
 }
 
-/** the card's logo frame, which moves into the open panel */
-function logoOf(card: HTMLElement | undefined) {
-    return card?.querySelector<HTMLElement>("[data-award-logo-frame]");
-}
-
 /**
  * `covered`: the panel is open over the grid, so the card is hidden; `lifted`: it is the opened card, which stays above
- * the panel with only its logo visible; `closing`: the panel is shrinking back, the card reappears as it lands.
+ * the panel while it fades; `closing`: the panel is shrinking back, the card reappears as it lands.
  */
 function AwardCard({
     award,
@@ -275,11 +230,6 @@ function AwardCard({
     onOpen: () => void;
 }) {
     const t = useTranslations("Awards");
-    // still until hovered or focused, so five WebGL canvases cost one frame each; the opened award's logo keeps moving
-    const [active, setActive] = useState(false);
-    // on the way back the neighbors appear as the panel uncovers them, the opened card as the panel lands on it
-    const fade = cn("transition-[opacity,background-color] duration-300 ease-(--ease-apple) motion-reduce:transition-none", closing && (lifted ? "delay-250 duration-250" : "delay-100"));
-    const lose = covered && lifted && "opacity-0";
 
     return (
         <button
@@ -287,32 +237,259 @@ function AwardCard({
             type="button"
             aria-label={t("open", { name: award.name })}
             onClick={onOpen}
-            onPointerEnter={() => setActive(true)}
-            onPointerLeave={() => setActive(false)}
-            onFocus={() => setActive(true)}
-            onBlur={() => setActive(false)}
             className={cn(
-                "group/award relative flex h-full min-h-64 w-full flex-col items-center gap-2 rounded-tile bg-card px-4 pt-7 pb-14 text-center outline-none focus-visible:focus-ring md:min-h-80 md:px-8 md:pt-10",
-                fade,
-                covered && (lifted ? "bg-transparent" : "opacity-0"),
+                "group/award @container relative flex h-full min-h-72 w-full flex-col items-center overflow-hidden rounded-tile bg-card text-center outline-none focus-visible:focus-ring md:min-h-80",
+                "transition-opacity duration-300 ease-(--ease-apple) motion-reduce:transition-none",
+                covered && "opacity-0",
+                // on the way back the neighbors appear as the panel uncovers them, the opened card as the panel lands on it
+                closing && (lifted ? "delay-250 duration-250" : "delay-100"),
             )}
         >
-            <span className={cn("flex flex-col gap-0.5", fade, lose)}>
-                <span className="text-[17px] font-semibold md:text-[21px]">{award.name}</span>
-                <span className="text-sm text-muted-foreground md:text-[17px]">{award.caption}</span>
-            </span>
-            <span className="flex w-full flex-1 items-center justify-center">
-                {/* the hover glow (dark mode only) is sized by the logo, not the card, so it stays inside wide cards too */}
-                <span data-award-logo-frame className="relative size-28 origin-top-left md:size-40">
-                    <span aria-hidden="true" className="absolute inset-[18%] hidden rounded-full bg-white/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover/award:opacity-100 dark:block" />
-                    <MetalLogo icon={award.tech} paused={!active && !lifted} followTheme className="relative size-full transition-transform duration-500 ease-(--ease-apple) group-hover/award:scale-105" />
-                </span>
-            </span>
-            <span aria-hidden="true" className={cn("absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-chip group-hover/award:bg-chip-hover md:right-5 md:bottom-5", fade, lose)}>
+            <CardFace award={award} />
+            <span aria-hidden="true" className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-chip backdrop-blur-md transition-colors group-hover/award:bg-chip-hover md:right-5 md:bottom-5">
                 <PlusIcon weight="bold" className="size-4" />
             </span>
         </button>
     );
+}
+
+/** gray semibold copy at the top of a picture card, like Apple's */
+const headline = "relative px-6 pt-8 text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:px-10 md:pt-10 md:text-[21px]";
+/** pictures lean in a little on hover */
+const lean = "transition-transform duration-700 ease-(--ease-apple) group-hover/award:scale-[1.03] motion-reduce:transition-none";
+const gradients = { indigo: "text-gradient-indigo", meadow: "text-gradient-meadow" } as const;
+
+/** what a card shows, by its style in config.ts: a picture with a headline, a big gradient figure, a feature line or an icon wall */
+function CardFace({ award }: { award: AwardDetails }) {
+    const t = useTranslations("Awards.cards");
+    const { card } = award;
+
+    switch (card.kind) {
+        case "certificates":
+            return (
+                <>
+                    <p className={headline}>{t("certificates", { count: award.certificates.length, issuer: award.certificateIssuer ?? "" })}</p>
+                    {/* the badges cascade down and off the card's bottom edge */}
+                    <span aria-hidden="true" className={cn("relative mt-6 w-full flex-1 origin-bottom", lean)}>
+                        {award.certificates.map((cert, i) => (
+                            <Image
+                                key={cert.file}
+                                src={`/certificats/${cert.file}.png`}
+                                alt=""
+                                width={500}
+                                height={220}
+                                sizes="(max-width: 768px) 60vw, 340px"
+                                className="absolute w-[44%] rounded-control shadow-product"
+                                style={{ left: `${18 + i * 12}%`, top: `${i * 25}%` }}
+                            />
+                        ))}
+                    </span>
+                </>
+            );
+
+        case "device":
+            return (
+                <>
+                    <p className={headline}>
+                        {t.rich("device", {
+                            // the logo stands in for the name
+                            logo: () => <TechIcon name={award.name} icon={award.tech} size={24} className="inline-block size-[1.2em] align-[-0.25em]" />,
+                            count: award.projectCount,
+                            project: award.screenshot?.title ?? "",
+                        })}
+                    </p>
+                    {/* the device runs off the card's right and bottom edges, like Apple's product shots */}
+                    <span aria-hidden="true" className="relative mt-6 w-full flex-1">
+                        {award.screenshot && (
+                            <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 70vw, 460px" className={cn("absolute top-0 left-[16%] w-[125%] origin-top-left", lean)}>
+                                <Image src={award.screenshot.src} alt="" fill sizes="(max-width: 768px) 70vw, 460px" className="object-cover object-top" />
+                            </DeviceFrame>
+                        )}
+                    </span>
+                </>
+            );
+
+        case "phone":
+            return (
+                <>
+                    <p className={headline}>{award.tagline}</p>
+                    {/* the phone stands in the middle and runs off the card's bottom edge */}
+                    <span aria-hidden="true" className="relative mt-6 w-full flex-1">
+                        <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 200px" className={cn("absolute top-0 left-1/2 w-[52%] max-w-60 -translate-x-1/2 origin-top", lean)}>
+                            <PhoneScreen tech={award.tech} />
+                        </DeviceFrame>
+                    </span>
+                </>
+            );
+
+        case "stat":
+            return (
+                <span className="flex w-full flex-1 flex-col items-center justify-center gap-1 px-6 py-10">
+                    {card.icon && <TechIcon name="" icon={award.tech} size={56} className="mb-3 size-12 md:size-14" />}
+                    <span className="text-[17px] font-semibold text-muted-foreground md:text-[21px]">{award.name}</span>
+                    {/* sized by the card's width, so long words fit narrow cards */}
+                    <span className="font-heading text-[clamp(2rem,16cqi,3.25rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance hyphens-auto">
+                        <span className={gradients[card.gradient]}>{award.caption}</span>
+                    </span>
+                    <span className="mt-1 text-[15px] font-semibold text-muted-foreground md:text-[17px]">{award.unit}</span>
+                </span>
+            );
+
+        case "feature":
+            return (
+                <span className="flex w-full flex-1 flex-col items-center justify-center gap-6 px-8 pt-10 pb-14">
+                    <TechIcon name="" icon={award.tech} size={80} className={cn("size-16 md:size-20", lean)} />
+                    <p className="text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:text-[21px]">{award.tagline}</p>
+                </span>
+            );
+
+        case "apps":
+            return (
+                <>
+                    {/* columns of app icons hang from the card's top, longest in the middle, pointing at the award's own icon; */}
+                    {/* size containment keeps the columns from making the card taller, so they run off its top edge instead */}
+                    <span aria-hidden="true" className="flex w-full flex-1 items-end justify-center gap-3 pb-4 [contain:size]">
+                        {wallColumns(award.wall ?? []).map((column, c) => (
+                            <span key={c} className="flex shrink-0 flex-col gap-3" style={{ marginBottom: `${Math.abs(c - WALL_MIDDLE) * 0.8 + (c % 2) * 0.4}rem` }}>
+                                {column.map((app, i) => (
+                                    <AppTile key={i} app={app} className="size-10" />
+                                ))}
+                            </span>
+                        ))}
+                    </span>
+                    {award.app && (
+                        <span className="mb-8 flex flex-col items-center gap-2 md:mb-9">
+                            <AppTile app={award.app} large className={cn("size-16 md:size-18", lean)} />
+                            <span className="text-[17px] font-semibold md:text-[19px]">{award.name}</span>
+                        </span>
+                    )}
+                </>
+            );
+    }
+}
+
+const WALL_COLUMNS = 9;
+const WALL_MIDDLE = (WALL_COLUMNS - 1) / 2;
+/** icons per column, enough to reach past the card's top edge */
+const WALL_DEPTH = 5;
+
+/** where the white tiles go, as [column, row from the bottom]: apart from each other, all in view */
+const WHITE_SPOTS = [
+    [2, 1],
+    [6, 0],
+    [4, 2],
+    [7, 2],
+    [1, 3],
+] as const;
+
+/**
+ * the wall's columns, from the left: the colored tiles fill it from the bottom row up and from the middle out, so the first
+ * ones are in view; the white tiles take the WHITE_SPOTS, once each
+ */
+function wallColumns(wall: AppIcon[]) {
+    const columns: AppIcon[][] = Array.from({ length: WALL_COLUMNS }, () => []);
+    const colored = wall.filter((app) => app.finish !== "white");
+    const white = wall.filter((app) => app.finish === "white");
+    if (colored.length === 0) return columns;
+    const middleOut = [...columns.keys()].sort((a, b) => Math.abs(a - WALL_MIDDLE) - Math.abs(b - WALL_MIDDLE) || a - b);
+    let next = 0;
+    for (let row = 0; row < WALL_DEPTH; row++) {
+        for (const c of middleOut) {
+            const spot = WHITE_SPOTS.findIndex(([column, r]) => column === c && r === row);
+            columns[c].unshift(white[spot] ?? colored[next++ % colored.length]);
+        }
+    }
+    return columns;
+}
+
+/** the phone's screen: the top of an app built with the tech, its logo as the header and its brand color on the controls */
+function PhoneScreen({ tech }: { tech: string }) {
+    const accent = brandColor(tech) ?? "black";
+
+    return (
+        <span className="@container absolute inset-0 flex flex-col bg-white px-[8cqi] text-black">
+            {/* the status bar, either side of the camera */}
+            <span className="flex h-[13cqi] shrink-0 items-center justify-between px-[4cqi] text-[5.5cqi] font-semibold">
+                9:41
+                <span className="flex items-center gap-[1.5cqi]">
+                    <CellSignalFullIcon weight="fill" className="size-[5.5cqi]" />
+                    <WifiHighIcon weight="bold" className="size-[5.5cqi]" />
+                    <BatteryFullIcon weight="fill" className="size-[7cqi]" />
+                </span>
+            </span>
+            <TechIcon name="" icon={tech} size={96} className="mx-auto mt-[6cqi] h-auto w-[30%]" />
+            {/* a heading and a line of text */}
+            <span className="mx-auto mt-[7cqi] h-[4.5cqi] w-[56%] shrink-0 rounded-full bg-black/85" />
+            <span className="mx-auto mt-[3cqi] h-[3cqi] w-[74%] shrink-0 rounded-full bg-black/10" />
+            {/* settings rows with switches */}
+            <span className="mt-[7cqi] flex flex-col gap-[3cqi]">
+                {[true, false, true, false].map((on, i) => (
+                    <span key={i} className="flex items-center gap-[4cqi] rounded-[5cqi] bg-black/[0.04] p-[3.5cqi]">
+                        <span className="size-[8cqi] shrink-0 rounded-[2.5cqi]" style={{ backgroundColor: i % 2 ? "rgb(0 0 0 / 0.1)" : accent }} />
+                        <span className="h-[3cqi] flex-1 rounded-full bg-black/15" />
+                        <span className="relative h-[7cqi] w-[12cqi] shrink-0 rounded-full" style={{ backgroundColor: on ? accent : "rgb(0 0 0 / 0.12)" }}>
+                            <span className={cn("absolute top-[0.8cqi] size-[5.4cqi] rounded-full bg-white ring-1 ring-black/5", on ? "left-[5.8cqi]" : "left-[0.8cqi]")} />
+                        </span>
+                    </span>
+                ))}
+            </span>
+        </span>
+    );
+}
+
+/**
+ * A tech as an app icon. Colored tiles are a gradient of its brand color (or one flat color) with a glow of the same color
+ * under them, and the logo on top in its Logoforge one-color variant, white (black on light brand colors). White tiles have
+ * a hairline border, a neutral shadow and the logo in its own colors (its light version, also in dark mode). Logos without a
+ * one-color variant keep their own colors; brands missing on Logoforge use their SimpleIcons shape. The logo itself is never
+ * recolored beyond that, nor shaded.
+ */
+function AppTile({ app, large, className }: { app: AppIcon; large?: boolean; className?: string }) {
+    const logo = brandLogos[app.icon.toLowerCase()];
+    const white = app.finish === "white";
+    const ink = app.light ? "text-black/85" : "text-white";
+    const glow = white ? "rgb(0 0 0 / 0.16)" : `color-mix(in oklch, ${app.color} ${large ? 75 : 70}%, transparent)`;
+    const tile: React.CSSProperties = {
+        background:
+            app.finish === "gradient"
+                ? `linear-gradient(160deg, color-mix(in oklch, ${app.color} 60%, white) 0%, ${app.color} 55%, color-mix(in oklch, ${app.color} 75%, black) 100%)`
+                : white
+                  ? "white"
+                  : app.color,
+        boxShadow: [large ? `0 14px 30px -10px ${glow}` : `0 6px 14px -5px ${glow}`, app.finish === "gradient" && "inset 0 1px 0 rgb(255 255 255 / 0.3)"]
+            .filter(Boolean)
+            .join(", "),
+    };
+
+    return (
+        <span className={cn("relative block shrink-0 rounded-[22.5%]", white && "border border-black/10", className)} style={tile}>
+            {white && logo ? (
+                <logo.Logo title="" {...(logo.themed && { mode: "light" as const })} className="absolute top-[20%] left-[20%] size-[60%]" />
+            ) : white ? (
+                <span className="absolute inset-[22%]" style={{ backgroundColor: app.color, ...maskStyle(getSimpleIconsUrl(app.icon)) }} />
+            ) : logo?.mono ? (
+                <logo.Logo variant="mono" title="" className={cn("absolute top-[22%] left-[22%] size-[56%]", ink)} />
+            ) : logo ? (
+                <logo.Logo title="" className="absolute top-[20%] left-[20%] size-[60%]" />
+            ) : (
+                <span className={cn("absolute inset-[22%]", app.light ? "bg-black/85" : "bg-white")} style={maskStyle(getSimpleIconsUrl(app.icon))} />
+            )}
+        </span>
+    );
+}
+
+/** paints an element in the shape of a SimpleIcons SVG (the fallback for brands missing on Logoforge) */
+function maskStyle(src: string): React.CSSProperties {
+    return {
+        maskImage: `url(${src})`,
+        WebkitMaskImage: `url(${src})`,
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskPosition: "center",
+        WebkitMaskPosition: "center",
+    };
 }
 
 /** the opened award, covering the whole grid; Escape or the close button folds it back into its card */
@@ -334,9 +511,8 @@ function AwardPanel({ award, ref, titleRef, onClose }: { award: AwardDetails; re
 
             <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
                 <div className="flex flex-col items-start gap-6">
-                    {/* the opened card's logo is placed here (see `Awards`) */}
-                    <span data-award-logo-slot aria-hidden="true" className="-ml-4 block size-36" />
                     <div data-award-fade className="flex flex-col gap-1">
+                        <TechIcon name="" icon={award.tech} size={56} className="mb-5 size-14" />
                         <p className="text-sm font-semibold text-muted-foreground">{award.unit}</p>
                         <h3 ref={titleRef} id={titleId} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{award.name}</h3>
                         <p className="mt-2 max-w-prose text-[17px] text-muted-foreground text-pretty">{award.summary}</p>
@@ -442,27 +618,4 @@ function AwardFacts({ award, wide }: { award: AwardDetails; wide?: boolean }) {
             </div>
         </div>
     );
-}
-
-/** the brand logo in liquid metal; a CSS chrome silhouette until the shader is ready or without WebGL2 */
-/** `followTheme` renders it for the page's theme (light mode means a white background) */
-function MetalLogo({ icon, paused, followTheme, className }: { icon: string; paused?: boolean; followTheme?: boolean; className?: string }) {
-    const [ready, setReady] = useState(false);
-    const { resolvedTheme } = useTheme();
-    const src = getSimpleIconsUrl(icon);
-
-    return (
-        <span aria-hidden="true" className={cn("relative block", className)}>
-            <LogoMask src={src} className={cn("absolute inset-[22%] [background:var(--chrome)] transition-opacity duration-700", ready && "opacity-0")} />
-            <span className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")}>
-                <MetallicPaint imageSrc={src} scale={0.62} lightMode={followTheme && resolvedTheme === "light"} paused={paused} intro={false} mouseTilt={0.4} onReady={() => setReady(true)} />
-            </span>
-        </span>
-    );
-}
-
-/** a logo painted with any background through its SVG as mask */
-function LogoMask({ src, className }: { src: string; className?: string }) {
-    const mask = { maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, maskSize: "contain", WebkitMaskSize: "contain", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat", maskPosition: "center", WebkitMaskPosition: "center" };
-    return <span aria-hidden="true" className={cn("block", className)} style={mask} />;
 }

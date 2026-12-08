@@ -1,4 +1,4 @@
-import type { Showcase } from "@/lib/devices";
+import type { DeviceName, Showcase } from "@/lib/devices";
 
 interface Config {
     projects: {
@@ -60,7 +60,24 @@ export interface Award {
     excludePartners?: string[];
     /** listed under "works well with" on top of the techs found in its projects */
     extraPartners?: { name: string; icon: string }[];
+    /** how its card in the homepage grid looks */
+    card: AwardCardStyle;
 }
+
+/** the award cards mix styles like Apple's "reasons to buy" grids: pictures, devices and big figures */
+export type AwardCardStyle =
+    /** a headline and the certificates of `certificateIssuer`, cascading off the card's bottom edge */
+    | { kind: "certificates" }
+    /** a headline and a project's screenshot (a slug from `projectsSlugs`) in a device mockup running off the card's edge */
+    | { kind: "device"; device: DeviceName; project: string }
+    /** a line from `Awards.taglines.<id>` above a phone running off the card's bottom edge, the brand logo on its blank screen */
+    | { kind: "phone"; device: DeviceName }
+    /** the project count as a big gradient figure; `icon` puts the brand icon above it */
+    | { kind: "stat"; gradient: "indigo" | "meadow"; icon?: boolean }
+    /** the brand icon above a line from `Awards.taglines.<id>` in the messages */
+    | { kind: "feature" }
+    /** like the App Store's icon wall: the techs it works with hang from the top as app icons, its own icon below; the techs in `white` (its own included) get white tiles with their logo in color, spread over the wall */
+    | { kind: "apps"; white?: string[] };
 
 export const config: Config = {
     projects: {
@@ -164,6 +181,7 @@ export const config: Config = {
             name: "Shopware",
             tech: "shopware",
             certificateIssuer: "Shopware AG",
+            card: { kind: "certificates" },
             extraPartners: [
                 { name: "Vue.js", icon: "vue.js" },
                 { name: "PHP", icon: "php" },
@@ -177,6 +195,7 @@ export const config: Config = {
             name: "Next.js",
             tech: "next.js",
             excludeProjects: ["mywishlists"],
+            card: { kind: "device", device: "ipad-pro", project: "favorlist" },
             extraPartners: [
                 { name: "TypeScript", icon: "typescript" },
                 { name: "Vercel", icon: "vercel" },
@@ -187,6 +206,7 @@ export const config: Config = {
             id: "react",
             name: "React",
             tech: "react",
+            card: { kind: "phone", device: "galaxy" },
             excludePartners: ["vue.js"],
             extraPartners: [
                 { name: "Expo", icon: "expo" },
@@ -198,6 +218,7 @@ export const config: Config = {
             id: "postgresql",
             name: "PostgreSQL",
             tech: "postgresql",
+            card: { kind: "feature" },
             excludePartners: ["shadcnui", "tailwindcss"],
             extraPartners: [
                 { name: "Prisma", icon: "prisma" },
@@ -207,6 +228,7 @@ export const config: Config = {
             id: "tailwindcss",
             name: "Tailwind CSS",
             tech: "tailwindcss",
+            card: { kind: "apps", white: ["tailwindcss", "react", "next.js", "vue.js"] },
             excludePartners: ["postgresql", "drizzle", "supabase", "node.js", "express", "cheerio", "axios", "reactrouter"],
         },
     ],

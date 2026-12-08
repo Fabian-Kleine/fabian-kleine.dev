@@ -29,6 +29,13 @@ export const devices = {
         height: 1772,
         screen: { x: 131, y: 131, width: 2314, height: 1510 },
     },
+    // portrait phone for the award cards; the screen was cut out of the original render, the punch-hole camera stays
+    galaxy: {
+        src: "/devices/galaxy-s25-plus-navy.png",
+        width: 1326,
+        height: 2664,
+        screen: { x: 83, y: 85, width: 1152, height: 2489, radius: 120 },
+    },
     // landscape phones for the gallery's closing slide
     "iphone-pro": {
         src: "/devices/iphone-17-pro-cosmic-orange.png",

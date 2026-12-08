@@ -99,6 +99,9 @@
   /* brushed graphite with a pale reflection band, for chrome lettering on white */
   --chrome: linear-gradient(180deg, #5b5b60 0%, #1d1d1f 34%, #2c2c2e 49%, #9a9aa0 53%, #3a3a3c 66%, #1d1d1f 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.5 0.07 55 / 0.35) 47%, oklch(0.52 0.06 220 / 0.4) 51%, oklch(0.48 0.07 300 / 0.3) 55%, transparent 60%);
+  /* Apple's gradient figures (award stat cards): iPad's indigo and iPhone's lavender to green */
+  --gradient-indigo: linear-gradient(90deg, oklch(0.4 0.2 281) 0%, oklch(0.5 0.24 275) 45%, oklch(0.68 0.16 262) 100%);
+  --gradient-meadow: linear-gradient(90deg, oklch(0.64 0.13 300) 0%, oklch(0.58 0.06 225) 55%, oklch(0.6 0.14 145) 100%);
   --destructive: oklch(0.575 0.236 29.2);
   --border: oklch(0.865 0.007 286.3);
   --input: oklch(0.865 0.007 286.3);
@@ -144,6 +147,8 @@
   /* polished silver with a dark horizon line, like Apple's "PRO" lettering */
   --chrome: linear-gradient(180deg, #ffffff 0%, #d8d8dd 30%, #8e8e93 48%, #4a4a4f 52%, #b9b9be 64%, #f5f5f7 86%, #9a9aa0 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.85 0.1 55 / 0.45) 47%, oklch(0.88 0.07 220 / 0.5) 51%, oklch(0.8 0.1 300 / 0.4) 55%, transparent 60%);
+  --gradient-indigo: linear-gradient(90deg, oklch(0.62 0.19 285) 0%, oklch(0.68 0.18 275) 45%, oklch(0.8 0.11 258) 100%);
+  --gradient-meadow: linear-gradient(90deg, oklch(0.76 0.12 300) 0%, oklch(0.74 0.06 225) 55%, oklch(0.78 0.15 145) 100%);
   --destructive: oklch(0.663 0.224 28.3);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
@@ -254,6 +259,24 @@
   background-size: 300% 100%, 100% 100%;
   background-position: 37.5% 0, 0 0;
   background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple's gradient figure, only on the award stat cards; each line gets the full gradient. Put it on an inline span */
+@utility text-gradient-indigo {
+  background-image: var(--gradient-indigo);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-meadow {
+  background-image: var(--gradient-meadow);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   -webkit-background-clip: text;

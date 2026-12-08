@@ -253,6 +253,14 @@
     "validUntil": "Valid until {date}",
     "usedIn": "Used in",
     "partners": "Works well with",
+    "cards": {
+      "certificates": "{count, plural, one {# official certification} other {# official certifications}} from {issuer}",
+      "device": "<logo></logo> in {count, plural, one {# project} other {# projects}}, like {project}"
+    },
+    "taglines": {
+      "react": "Fast, accessible interfaces, from the first sketch to the finished app.",
+      "postgresql": "Type safe data from schema to query, with Drizzle and Prisma."
+    },
     "items": {
       "shopware": {
         "unit": "Commerce Specialist",

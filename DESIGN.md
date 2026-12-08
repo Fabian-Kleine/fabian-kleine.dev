@@ -572,7 +572,9 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 - **Frosted global nav, not black.** apple.com has moved to a light frosted bar; the site's `glass` nav follows the current site. Height is the guide's 44px.
 - **Hero up to 96px.** `type-hero` scales to 96px like Apple's product pages; the guide's 56px is the homepage tile size.
 - **Dark mode.** The guide only documents light mode. The site's dark palette (black canvas, `#121214` bands and cards, `#1d1d1f` tiles, `#2997ff` links) is Apple's own dark product-page palette.
-- **Metal lettering and the scroll spotlight.** `text-chrome` / `MetallicText` and `ScrollExpand` break the "no decoration" rule on purpose: they are the site's identity. Use metal only where it is already used (hero tagline, About monogram, awards).
+- **Metal lettering and the scroll spotlight.** `text-chrome` / `MetallicText` and `ScrollExpand` break the "no decoration" rule on purpose: they are the site's identity. Use metal only where it is already used (hero tagline, About monogram).
+- **Gradient figures on the award cards.** The stat cards in the awards grid set their big figure in Apple's own product-page gradients (`text-gradient-indigo`, `text-gradient-meadow`), as apple.com does in its "reasons to buy" grids. Nowhere else.
+- **App tiles on the awards wall.** The App Store style wall in the awards grid gives each app tile a brand-color gradient (or one flat brand color) and a soft shadow tinted in that color, like real app icons; a few hero techs get white tiles with a hairline border and a neutral shadow. The brand mark on the tile stays untouched (Logoforge mono or color variant); gradients and shadows go on the tile only. Nowhere else.
 - **Button blue is `#0071e3`.** That is the fill apple.com uses for its pills today; text links use `#0066cc` (`text-link`) in light mode and `#2997ff` in dark mode.
 - **Hover states exist.** The guide documents only default and pressed states; the site keeps subtle hovers for mouse users.
 - **Footer at 12px.** The footer uses fine print throughout, as apple.com does, rather than the 17px dense-link columns.
@@ -599,7 +601,7 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 ### Rules the code follows
 
 - Blue means clickable. Non-interactive accents (level dots, progress, timeline, icons in lists, map pin) use `foreground` or `muted-foreground`.
-- No decorative gradients behind heroes. Gradients are allowed only as functional masks or image scrims.
-- One shadow (`shadow-product`), on imagery only. Floating panels get `glass` and a hairline ring instead. The one functional exception is the image comparison handle, which keeps a small shadow so it stays visible over any image.
+- No decorative gradients behind heroes. Gradients are allowed only as functional masks or image scrims, and as the award cards' gradient figures and app tiles.
+- One shadow (`shadow-product`), on imagery only. Floating panels get `glass` and a hairline ring instead. The one functional exception is the image comparison handle, which keeps a small shadow so it stays visible over any image. The award wall's app tiles are the one decorative exception (see above).
 - No weight 500 (`font-medium`). Use 400 or 600.
 - Light and dark sections alternate instead of border lines between sections.
