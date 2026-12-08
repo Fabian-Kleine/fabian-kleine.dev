@@ -254,7 +254,11 @@
     "usedIn": "Used in",
     "partners": "Works well with",
     "cards": {
-      "certificates": "{count, plural, one {# official certification} other {# official certifications}} from {issuer}",
+      "certificates": "{count, plural, one {# official certification.} other {# official certifications.}} <accent>Issued by {issuer}.</accent>",
+      "pass": {
+        "validUntil": "Valid until",
+        "issuer": "Issued by"
+      },
       "device": "<logo></logo> in {count, plural, one {# project} other {# projects}}, like {project}"
     },
     "taglines": {

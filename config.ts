@@ -66,8 +66,8 @@ export interface Award {
 
 /** the award cards mix styles like Apple's "reasons to buy" grids: pictures, devices and big figures */
 export type AwardCardStyle =
-    /** a headline and the certificates of `certificateIssuer`, cascading off the card's bottom edge */
-    | { kind: "certificates" }
+    /** a big headline on the left, and on the right a phone running off the card's bottom edge with the Wallet app open, the certificates of `certificateIssuer` stacked in it as passes in the brand color */
+    | { kind: "certificates"; device: DeviceName }
     /** a headline and a project's screenshot (a slug from `projectsSlugs`) in a device mockup running off the card's edge */
     | { kind: "device"; device: DeviceName; project: string }
     /** a line from `Awards.taglines.<id>` above a phone running off the card's bottom edge, the brand logo on its blank screen */
@@ -181,7 +181,7 @@ export const config: Config = {
             name: "Shopware",
             tech: "shopware",
             certificateIssuer: "Shopware AG",
-            card: { kind: "certificates" },
+            card: { kind: "certificates", device: "iphone-portrait" },
             extraPartners: [
                 { name: "Vue.js", icon: "vue.js" },
                 { name: "PHP", icon: "php" },

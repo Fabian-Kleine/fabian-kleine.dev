@@ -36,6 +36,13 @@ export const devices = {
         height: 2664,
         screen: { x: 83, y: 85, width: 1152, height: 2489, radius: 120 },
     },
+    // the mist blue iPhone turned upright (rotated losslessly), for the certificates award card
+    "iphone-portrait": {
+        src: "/devices/iphone-17-mist-blue-portrait.png",
+        width: 1350,
+        height: 2760,
+        screen: { x: 72, y: 68, width: 1206, height: 2622, radius: 190 },
+    },
     // landscape phones for the gallery's closing slide
     "iphone-pro": {
         src: "/devices/iphone-17-pro-cosmic-orange.png",

@@ -254,7 +254,11 @@
     "usedIn": "Eingesetzt in",
     "partners": "Passt gut zu",
     "cards": {
-      "certificates": "{count, plural, one {# offizielles Zertifikat} other {# offizielle Zertifikate}} der {issuer}",
+      "certificates": "{count, plural, one {# offizielles Zertifikat.} other {# offizielle Zertifikate.}} <accent>Ausgestellt von der {issuer}.</accent>",
+      "pass": {
+        "validUntil": "Gültig bis",
+        "issuer": "Ausgestellt von"
+      },
       "device": "<logo></logo> in {count, plural, one {# Projekt} other {# Projekten}}, etwa {project}"
     },
     "taglines": {

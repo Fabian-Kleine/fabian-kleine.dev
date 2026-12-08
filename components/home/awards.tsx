@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ArrowUpRightIcon, BatteryFullIcon, CellSignalFullIcon, PlusIcon, WifiHighIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, BatteryFullIcon, CellSignalFullIcon, DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, WifiHighIcon, XIcon } from "@phosphor-icons/react/ssr";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -267,24 +267,24 @@ function CardFace({ award }: { award: AwardDetails }) {
     switch (card.kind) {
         case "certificates":
             return (
-                <>
-                    <p className={headline}>{t("certificates", { count: award.certificates.length, issuer: award.certificateIssuer ?? "" })}</p>
-                    {/* the badges cascade down and off the card's bottom edge */}
-                    <span aria-hidden="true" className={cn("relative mt-6 w-full flex-1 origin-bottom", lean)}>
-                        {award.certificates.map((cert, i) => (
-                            <Image
-                                key={cert.file}
-                                src={`/certificats/${cert.file}.png`}
-                                alt=""
-                                width={500}
-                                height={220}
-                                sizes="(max-width: 768px) 60vw, 340px"
-                                className="absolute w-[44%] rounded-control shadow-product"
-                                style={{ left: `${18 + i * 12}%`, top: `${i * 25}%` }}
-                            />
-                        ))}
+                <span className="flex w-full flex-1" style={{ "--brand": award.color } as React.CSSProperties}>
+                    {/* a big headline on the left, like Apple's Wallet card, its second sentence in the brand color (darkened on white to stay legible) */}
+                    <span className="flex min-w-0 flex-1 items-center py-10 pr-2 pl-6 text-left md:pl-10">
+                        <span className="font-heading text-[clamp(1.375rem,5cqi,2.5rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance">
+                            {t.rich("certificates", {
+                                count: award.certificates.length,
+                                issuer: award.certificateIssuer ?? "",
+                                accent: (chunks) => <span className="text-[color-mix(in_oklch,var(--brand)_78%,black)] dark:text-(--brand)">{chunks}</span>,
+                            })}
+                        </span>
                     </span>
-                </>
+                    {/* on the right a phone with the Wallet app open, running off the card's bottom edge */}
+                    <span aria-hidden="true" className="relative w-[42%] shrink-0">
+                        <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 260px" className={cn("absolute top-8 left-[2%] w-[80%] max-w-64 origin-top md:top-10", lean)}>
+                            <WalletScreen award={award} />
+                        </DeviceFrame>
+                    </span>
+                </span>
             );
 
         case "device":
@@ -354,7 +354,18 @@ function CardFace({ award }: { award: AwardDetails }) {
                     {/* size containment keeps the columns from making the card taller, so they run off its top edge instead */}
                     <span aria-hidden="true" className="flex w-full flex-1 items-end justify-center gap-3 pb-4 [contain:size]">
                         {wallColumns(award.wall ?? []).map((column, c) => (
-                            <span key={c} className="flex shrink-0 flex-col gap-3" style={{ marginBottom: `${Math.abs(c - WALL_MIDDLE) * 0.8 + (c % 2) * 0.4}rem` }}>
+                            <span
+                                key={c}
+                                className="flex shrink-0 flex-col gap-3 transition-transform duration-700 ease-(--ease-apple) group-hover/award:translate-x-(--drift-x) group-hover/award:translate-y-(--drift-y) motion-reduce:transition-none"
+                                style={
+                                    {
+                                        marginBottom: `${Math.abs(c - WALL_MIDDLE) * 0.8 + (c % 2) * 0.4}rem`,
+                                        // on hover the columns make room for the growing icon: out from the middle, up by uneven amounts
+                                        "--drift-x": `${(c - WALL_MIDDLE) * 0.15}rem`,
+                                        "--drift-y": `${-(0.3 + ((c * 3) % 4) * 0.15)}rem`,
+                                    } as React.CSSProperties
+                                }
+                            >
                                 {column.map((app, i) => (
                                     <AppTile key={i} app={app} className="size-10" />
                                 ))}
@@ -370,6 +381,116 @@ function CardFace({ award }: { award: AwardDetails }) {
                 </>
             );
     }
+}
+
+/** how far each pass in the stack sits below the one behind it, in the screen's width: enough to show its top row */
+const PASS_STEP = 13;
+
+/** the Wallet app: its title and buttons, then the certificates as a stack of passes, the front one whole */
+function WalletScreen({ award }: { award: AwardDetails }) {
+    return (
+        // the container is the bare screen, so the units inside are its width (padding on it would be in the card's units)
+        <span className="@container absolute inset-0 bg-neutral-100 text-black">
+            <span className="flex h-full flex-col px-[4cqi]">
+                {/* the status bar, either side of the Dynamic Island, across the screen's full width */}
+                <StatusBar island className="-mx-[4cqi] h-[16cqi]" />
+                <span className="mt-[2cqi] flex items-center justify-between pl-[1cqi]">
+                    <span className="text-[8.5cqi] font-bold tracking-tight">Wallet</span>
+                    <span className="flex items-center gap-[2cqi]">
+                        <span className="flex size-[10cqi] items-center justify-center rounded-full bg-white">
+                            <PlusIcon weight="bold" className="size-[5cqi]" />
+                        </span>
+                        <span className="flex h-[10cqi] items-center gap-[4cqi] rounded-full bg-white px-[3cqi]">
+                            <MagnifyingGlassIcon weight="bold" className="size-[5cqi]" />
+                            <DotsThreeIcon weight="bold" className="size-[5cqi]" />
+                        </span>
+                    </span>
+                </span>
+                <span className="relative mt-[4cqi]">
+                    {award.certificates.map((cert, i) => (
+                        <CertificatePass key={cert.file} cert={cert} tech={award.tech} color={award.color} index={i} count={award.certificates.length} />
+                    ))}
+                </span>
+            </span>
+        </span>
+    );
+}
+
+/**
+ * A certificate as an Apple Wallet pass in the brand's color, drawn rather than a picture so it stays sharp at any size.
+ * The passes behind show their top row (the brand mark and the certificate's title), the front one also its fields. They
+ * get lighter towards the front and spread out on hover.
+ */
+function CertificatePass({ cert, tech, color, index, count }: { cert: AwardDetails["certificates"][number]; tech: string; color: string; index: number; count: number }) {
+    const t = useTranslations("Awards.cards.pass");
+    const depth = count - 1 - index;
+    // "Shopware 6 Certified Backend Developer" → "Backend Developer"
+    const title = cert.name.includes(" Certified ") ? cert.name.split(" Certified ")[1] : cert.name;
+    const base = `color-mix(in oklch, ${color} ${100 - depth * 14}%, black)`;
+
+    return (
+        <span
+            className="absolute inset-x-0 flex aspect-[1.586] flex-col rounded-[4.5cqi] px-[4cqi] pb-[4cqi] text-white transition-transform duration-700 ease-(--ease-apple) group-hover/award:translate-y-[calc(var(--index)*2.5cqi)] motion-reduce:transition-none"
+            style={
+                {
+                    top: `${index * PASS_STEP}cqi`,
+                    "--index": index,
+                    background: `linear-gradient(160deg, color-mix(in oklch, ${base} 78%, white), ${base} 60%, color-mix(in oklch, ${base} 82%, black))`,
+                    boxShadow: "0 -1.5cqi 4cqi -2.5cqi rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.25)",
+                } as React.CSSProperties
+            }
+        >
+            {/* exactly the strip that shows behind the next pass (PASS_STEP) */}
+            <span className="flex h-[13cqi] shrink-0 items-center gap-[2.5cqi]">
+                <span className="size-[5.5cqi] shrink-0 bg-white" style={maskStyle(getSimpleIconsUrl(tech))} />
+                <span className="truncate text-[4.2cqi] font-semibold">{title}</span>
+            </span>
+            <span className="mt-auto flex gap-[7cqi] text-left">
+                {cert.validUntil && <PassField label={t("validUntil")} value={cert.validUntil} />}
+                <PassField label={t("issuer")} value={cert.issuer} />
+            </span>
+        </span>
+    );
+}
+
+function PassField({ label, value }: { label: string; value: string }) {
+    return (
+        <span className="flex flex-col">
+            <span className="text-[2.8cqi] font-semibold tracking-wide text-white/70 uppercase">{label}</span>
+            <span className="text-[4.4cqi] font-semibold">{value}</span>
+        </span>
+    );
+}
+
+/**
+ * a phone's status bar in screen-width units, for the drawn app screens: the time and icons at its ends, or with `island`
+ * each centered beside the iPhone's Dynamic Island (which spans the middle 31% of the screen), like iOS
+ */
+function StatusBar({ island, className }: { island?: boolean; className?: string }) {
+    const icons = (
+        <span className="flex items-center gap-[1.5cqi]">
+            <CellSignalFullIcon weight="fill" className="size-[5.5cqi]" />
+            <WifiHighIcon weight="bold" className="size-[5.5cqi]" />
+            <BatteryFullIcon weight="fill" className="size-[7cqi]" />
+        </span>
+    );
+
+    return (
+        <span className={cn("flex shrink-0 items-center text-[5.5cqi] font-semibold", !island && "justify-between", className)}>
+            {island ? (
+                <>
+                    <span className="flex flex-1 justify-center">9:41</span>
+                    <span className="w-[31cqi] shrink-0" />
+                    <span className="flex flex-1 justify-center">{icons}</span>
+                </>
+            ) : (
+                <>
+                    9:41
+                    {icons}
+                </>
+            )}
+        </span>
+    );
 }
 
 const WALL_COLUMNS = 9;
@@ -413,14 +534,7 @@ function PhoneScreen({ tech }: { tech: string }) {
     return (
         <span className="@container absolute inset-0 flex flex-col bg-white px-[8cqi] text-black">
             {/* the status bar, either side of the camera */}
-            <span className="flex h-[13cqi] shrink-0 items-center justify-between px-[4cqi] text-[5.5cqi] font-semibold">
-                9:41
-                <span className="flex items-center gap-[1.5cqi]">
-                    <CellSignalFullIcon weight="fill" className="size-[5.5cqi]" />
-                    <WifiHighIcon weight="bold" className="size-[5.5cqi]" />
-                    <BatteryFullIcon weight="fill" className="size-[7cqi]" />
-                </span>
-            </span>
+            <StatusBar className="h-[13cqi] px-[4cqi]" />
             <TechIcon name="" icon={tech} size={96} className="mx-auto mt-[6cqi] h-auto w-[30%]" />
             {/* a heading and a line of text */}
             <span className="mx-auto mt-[7cqi] h-[4.5cqi] w-[56%] shrink-0 rounded-full bg-black/85" />

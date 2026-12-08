@@ -20,6 +20,8 @@ export interface AwardDetails extends Award {
     projects: { title: string; slug?: string }[];
     /** portfolio projects built with this tech */
     projectCount: number;
+    /** its brand color, for the passes of a "certificates" card */
+    color: string;
     /** the project a "device" card shows */
     screenshot?: { src: string; title: string };
     /** the line of a "feature" card */
@@ -42,16 +44,20 @@ export interface AppIcon {
 }
 
 /** the brand color from Logoforge, or from the tech's downloaded SimpleIcons SVG for brands missing there */
-function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon["finish"] = "gradient"): AppIcon {
-    let color = brandColor(icon) ?? "#000000";
-    if (!brandColor(icon)) {
-        try {
-            const svg = readFileSync(path.join(process.cwd(), "public", getSimpleIconsUrl(icon)), "utf8");
-            color = svg.match(/fill="(#[0-9a-f]{6})"/i)?.[1] ?? color;
-        } catch {
-            // not downloaded yet (`pnpm icons`): a black tile
-        }
+function techColor(icon: string): string {
+    const color = brandColor(icon);
+    if (color) return color;
+    try {
+        const svg = readFileSync(path.join(process.cwd(), "public", getSimpleIconsUrl(icon)), "utf8");
+        return svg.match(/fill="(#[0-9a-f]{6})"/i)?.[1] ?? "#000000";
+    } catch {
+        // not downloaded yet (`pnpm icons`): black
+        return "#000000";
     }
+}
+
+function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon["finish"] = "gradient"): AppIcon {
+    const color = techColor(icon);
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255);
     return { name, icon, color, light: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6, finish };
 }
@@ -96,6 +102,7 @@ export async function getAwards(): Promise<AwardDetails[]> {
             partners,
             projects: [...work, ...projects],
             projectCount: projects.length,
+            color: techColor(award.tech),
             screenshot,
             tagline: taglines[id],
             ...apps,
