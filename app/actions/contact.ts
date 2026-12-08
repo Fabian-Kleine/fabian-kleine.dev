@@ -1,10 +1,10 @@
 "use server";
 
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 import { z } from "zod";
+import { getLocale, getTranslations } from "next-intl/server";
 import { contactFromTemplate, contactToTemplate } from "@/lib/mail-templates";
-
-const CONTACT_INBOX = "contact@fabian-kleine.dev";
+import { mailLogo } from "@/lib/mail-logo";
 
 const contactSchema = z.object({
     name: z.string().trim().min(1).max(200),
@@ -17,6 +17,8 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactResult = { success: true } | { success: false; error: string };
 
+const isProduction = process.env.NODE_ENV === "production";
+
 function createTransport() {
     const { MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASS } = process.env;
 
@@ -25,18 +27,28 @@ function createTransport() {
     }
 
     const port = parseInt(MAIL_PORT, 10);
+    const secure = port === 465;
 
     return nodemailer.createTransport({
         host: MAIL_HOST,
         port,
-        secure: port === 465,
+        secure,
+        // On STARTTLS ports (e.g. 587) refuse to send if the upgrade fails
+        requireTLS: !secure,
         auth: {
             user: MAIL_USER,
             pass: MAIL_PASS,
         },
-        tls: {
-            rejectUnauthorized: false,
-        },
+    });
+}
+
+function logMail(mail: SendMailOptions) {
+    console.info("[contact] Not in production, email not sent:", {
+        from: mail.from,
+        to: mail.to,
+        replyTo: mail.replyTo,
+        subject: mail.subject,
+        html: mail.html,
     });
 }
 
@@ -47,6 +59,44 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
         return { success: false, error: "Please fill in all fields correctly." };
     }
 
+    const data = parsed.data;
+    const from = process.env.MAIL_USER;
+    const contactInbox = process.env.CONTACT_INBOX;
+
+    if (!contactInbox) {
+        console.error("Contact form: CONTACT_INBOX is not set");
+        return { success: false, error: "Server configuration error. Please try again later." };
+    }
+
+    // Both mails use the language the visitor sees the site in
+    const locale = await getLocale();
+    const t = await getTranslations("Mail");
+
+    const notification: SendMailOptions = {
+        from,
+        to: contactInbox,
+        replyTo: data.email,
+        subject: t("notification.subject", { name: data.name, subject: data.subject }),
+        html: contactToTemplate(data, { locale, t }),
+        attachments: [mailLogo],
+    };
+
+    const confirmation: SendMailOptions = {
+        from,
+        to: data.email,
+        // The sender address (no-reply) is not monitored, so route replies to the contact inbox
+        replyTo: contactInbox,
+        subject: t("confirmation.subject"),
+        html: contactFromTemplate(data, { locale, t }),
+        attachments: [mailLogo],
+    };
+
+    if (!isProduction) {
+        logMail(notification);
+        logMail(confirmation);
+        return { success: true };
+    }
+
     const transporter = createTransport();
 
     if (!transporter) {
@@ -54,24 +104,9 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
         return { success: false, error: "Server configuration error. Please try again later." };
     }
 
-    const data = parsed.data;
-    const from = process.env.MAIL_USER;
-
     try {
-        await transporter.sendMail({
-            from,
-            to: CONTACT_INBOX,
-            replyTo: data.email,
-            subject: `New contact request from ${data.name}: ${data.subject}`,
-            html: contactToTemplate(data),
-        });
-
-        await transporter.sendMail({
-            from,
-            to: data.email,
-            subject: "Thank you for your message!",
-            html: contactFromTemplate(data),
-        });
+        await transporter.sendMail(notification);
+        await transporter.sendMail(confirmation);
 
         return { success: true };
     } catch (error) {

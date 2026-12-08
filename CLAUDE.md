@@ -47,7 +47,7 @@ Style `radix-maia` (preset `bdKQpaHD`) with Hugeicons (`@hugeicons/react` + `@hu
 
 ### Contact Form
 
-`app/actions/contact.ts` is a server action that validates the form and sends two emails over SMTP with nodemailer (a notification to the contact inbox and a confirmation to the sender). It needs `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER` and `MAIL_PASS`. The HTML templates live in `lib/mail-templates.ts`. The dialog state is managed by Zustand in `components/contact-dialog.tsx`.
+`app/actions/contact.ts` is a server action that validates the form and sends two emails over SMTP with nodemailer (a notification to the contact inbox and a confirmation to the sender). It needs `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS` and `CONTACT_INBOX` (the address that receives contact requests). `MAIL_USER` is the sender address and `MAIL_PASS` its SMTP password or token. Outside `NODE_ENV=production` emails are only logged to the console, never sent. The HTML templates live in `lib/mail-templates.ts`; their text and both subjects live in the messages under `Mail`, in the visitor's locale. The dialog state is managed by Zustand in `components/contact-dialog.tsx`.
 
 ### MDX Setup
 
