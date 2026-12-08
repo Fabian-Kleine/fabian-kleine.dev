@@ -61,7 +61,8 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
 
     const data = parsed.data;
     const from = process.env.MAIL_USER;
-    const contactInbox = process.env.CONTACT_INBOX;
+    // Outside production the mails are only logged, so a placeholder inbox is enough there
+    const contactInbox = process.env.CONTACT_INBOX || (isProduction ? undefined : "contact@example.com");
 
     if (!contactInbox) {
         console.error("Contact form: CONTACT_INBOX is not set");
