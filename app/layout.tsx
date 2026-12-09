@@ -10,6 +10,7 @@ import AnalyticsWrapper from "@/components/analytics";
 import { ConsentBanner } from "@/components/consent-banner";
 import { CommandMenu } from "@/components/command-menu";
 import { RevealOnView } from "@/components/reveal-on-view";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { getProjects } from "@/lib/projects";
 
 // fallback for everything that isn't an Apple device (those get SF Pro through the system font stack)
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                         <Navbar />
                         <main className="min-h-screen">{children}</main>
                         <Footer />
+                        <ScrollToTop />
                         <ConsentBanner />
                         <CommandMenu projects={projects.map(({ title, route, description }) => ({ title, route, description }))} />
                         <RevealOnView />

@@ -12,7 +12,8 @@
     "awards": "Awards",
     "contact": "Contact",
     "toggle": "Open menu",
-    "theme": "Toggle dark mode"
+    "theme": "Toggle dark mode",
+    "toTop": "Back to top"
   },
   "Search": {
     "open": "Search",
