@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { CaretRightIcon } from "@phosphor-icons/react/ssr";
 import ImageVideo from "@/components/blog/image-video";
 import { ChevronLink } from "@/components/chevron-link";
 import { DeviceFrame } from "@/components/home/device-frame";
@@ -7,7 +8,7 @@ import { StatusDot } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { devices } from "@/lib/devices";
+import { devices, type DeviceName } from "@/lib/devices";
 import { projectStatus } from "@/lib/project-status";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/projects";
@@ -15,14 +16,18 @@ import type { ProjectMetaData } from "@/types";
 
 /** white card, black tile (dark palette inside) or the pale blue tint */
 type Tone = "light" | "dark" | "tint";
-/** screenshot inset and running off the bottom, cropped into the bottom right corner, or on a MacBook's screen */
+/** screenshot inset and running off the bottom, cropped into the bottom right corner, or on a device's screen */
 type Media = "inset" | "corner" | "device";
+/** the mockups a tile can show its screenshot on; the iPads stand centered and run off the bottom edge */
+type TileDevice = Extract<DeviceName, "macbook-pro" | "ipad-mini" | "ipad-pro">;
 
 export type BentoCell = {
     /** columns of the 12-column grid from lg up */
     span: 4 | 5 | 6 | 7 | 12;
     tone: Tone;
     media: Media;
+    /** for `media: "device"`, default the MacBook */
+    device?: TileDevice;
     /** bigger type and a pill for the first action */
     hero?: boolean;
 };
@@ -34,7 +39,8 @@ const rows: BentoCell[][] = [
     ],
     [
         { span: 4, tone: "light", media: "corner" },
-        { span: 4, tone: "dark", media: "corner" },
+        // starlight iPad on black, where its light bezel stands out
+        { span: 4, tone: "dark", media: "device", device: "ipad-mini" },
         { span: 4, tone: "light", media: "corner" },
     ],
     [
@@ -44,7 +50,8 @@ const rows: BentoCell[][] = [
     [
         { span: 4, tone: "light", media: "corner" },
         { span: 4, tone: "dark", media: "corner" },
-        { span: 4, tone: "light", media: "corner" },
+        // space black iPad on white, never on a black tile where it would disappear
+        { span: 4, tone: "light", media: "device", device: "ipad-pro" },
     ],
 ];
 
@@ -101,7 +108,7 @@ type ProjectTileProps = {
 
 /**
  * A tile of the projects bento: copy and links top left, the screenshot running off the tile's bottom edge.
- * The whole tile links to the project's detail page; "Learn more" shows only when there is no demo or source to link.
+ * The whole tile links to the project's detail page, which the corner chip makes visible; demo and source links sit above that.
  */
 export function ProjectTile({ project, cell, delay }: ProjectTileProps) {
     const t = useTranslations("Project");
@@ -110,18 +117,18 @@ export function ProjectTile({ project, cell, delay }: ProjectTileProps) {
     const wide = cell.span === 12;
 
     const links = [
-        !project.demo && !project.github && { href, label: t("learnMore"), external: false },
-        project.demo && { href: project.demo, label: t("liveDemo"), external: true },
-        project.github && { href: project.github, label: t("sourceCode"), external: true },
+        project.demo && { href: project.demo, label: t("liveDemo") },
+        project.github && { href: project.github, label: t("sourceCode") },
     ].filter((link) => !!link);
     const [first, ...rest] = links;
 
     return (
         <article
+            data-tile
             data-reveal
             data-reveal-delay={delay || undefined}
             className={cn(
-                "group/tile relative flex flex-col overflow-hidden rounded-tile ring-1",
+                "relative flex flex-col overflow-hidden rounded-tile ring-1",
                 cell.hero ? "min-h-[clamp(34rem,60vw,42.5rem)]" : "min-h-120",
                 wide && "lg:min-h-96 lg:flex-row",
                 spans[cell.span],
@@ -141,7 +148,7 @@ export function ProjectTile({ project, cell, delay }: ProjectTileProps) {
                 </p>
                 <h3 className={cn("text-balance", cell.hero || wide ? "type-headline" : "type-title")}>
                     {/* the whole tile is clickable through this link's ::after */}
-                    <Link href={href} className="after:absolute after:inset-0 after:rounded-tile focus-visible:outline-none after:focus-visible:focus-ring">
+                    <Link href={href} data-tile-link className="after:absolute after:inset-0 after:rounded-tile focus-visible:outline-none after:focus-visible:focus-ring">
                         {project.title}
                     </Link>
                 </h3>
@@ -151,7 +158,7 @@ export function ProjectTile({ project, cell, delay }: ProjectTileProps) {
                 {!!project.techs?.length && (
                     // above the stretched title link, like the links below, so the icons get the pointer for their tooltips
                     <TooltipProvider delayDuration={150}>
-                        <ul className="relative z-1 flex flex-wrap gap-2.5 self-start pt-1">
+                        <ul data-tile-own className="relative z-1 flex flex-wrap gap-2.5 self-start pt-1">
                             {project.techs.slice(0, 6).map((tech) => (
                                 <li key={tech.icon} className="flex">
                                     <Tooltip>
@@ -170,30 +177,61 @@ export function ProjectTile({ project, cell, delay }: ProjectTileProps) {
                         </ul>
                     </TooltipProvider>
                 )}
-                {/* above the stretched title link so these stay clickable on their own */}
-                <div className={cn("relative z-1 flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[17px]", cell.hero && "pt-4")}>
-                    {cell.hero && first ? (
-                        <>
-                            <Button asChild size="xl">
-                                {first.external ? (
+                {/* above the stretched title link so these stay clickable on their own; hovering them leaves the corner chip closed */}
+                {!!links.length && (
+                    <div data-tile-own className={cn("relative z-1 flex flex-wrap items-center gap-x-6 gap-y-2 self-start pt-2 text-[17px]", cell.hero && "pt-4")}>
+                        {cell.hero ? (
+                            <>
+                                <Button asChild size="xl">
                                     <a href={first.href} target="_blank" rel="noopener noreferrer">{first.label}</a>
-                                ) : (
-                                    <Link href={first.href}>{first.label}</Link>
-                                )}
-                            </Button>
-                            {rest.map((link) => <ChevronLink key={link.href} href={link.href} external={link.external}>{link.label}</ChevronLink>)}
-                        </>
-                    ) : links.map((link) => <ChevronLink key={link.href} href={link.href} external={link.external}>{link.label}</ChevronLink>)}
-                </div>
+                                </Button>
+                                {rest.map((link) => <ChevronLink key={link.href} href={link.href} external>{link.label}</ChevronLink>)}
+                            </>
+                        ) : links.map((link) => <ChevronLink key={link.href} href={link.href} external>{link.label}</ChevronLink>)}
+                    </div>
+                )}
             </div>
-            <TileMedia project={project} media={cell.media} hero={cell.hero} wide={wide} />
+            <TileMedia project={project} media={cell.media} device={cell.device} hero={cell.hero} wide={wide} />
+            <MoreChip label={t("learnMore")} />
         </article>
     );
 }
 
-const lift = "transition-transform duration-700 ease-(--ease-apple) group-hover/tile:-translate-y-1.5";
+const lift = "transition-transform duration-700 ease-(--ease-apple) tile-active:-translate-y-1.5";
 
-function TileMedia({ project, media, hero, wide }: { project: ProjectMetaData; media: Media; hero?: boolean; wide: boolean }) {
+/** overshoots its size a little and settles, like the back to top button */
+const spring = "ease-[cubic-bezier(0.34,1.56,0.64,1)]";
+
+/**
+ * Apple's corner chip on bento cards, the tile's sign that it is a link: a round chevron at rest,
+ * springing open into a blue "Learn more" pill while the tile is hovered or its link has focus.
+ * Decorative, the title link carries the name and takes the click.
+ */
+function MoreChip({ label }: { label: string }) {
+    return (
+        <span
+            aria-hidden="true"
+            className={cn(
+                "pointer-events-none absolute right-5 bottom-5 flex h-11 items-center rounded-full bg-chip text-foreground ring-1 ring-foreground/10 backdrop-blur-md sm:right-6 sm:bottom-6",
+                "transition-colors duration-300 ease-apple tile-active:bg-primary tile-active:text-primary-foreground tile-active:ring-transparent motion-reduce:transition-none",
+            )}
+        >
+            {/* the label's column grows from nothing, so the pill widens to the left of the chevron */}
+            <span className={cn("grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-500 tile-active:grid-cols-[1fr] tile-active:opacity-100 motion-reduce:transition-none", spring)}>
+                <span className="overflow-hidden">
+                    <span className="block pl-5 text-sm font-semibold whitespace-nowrap">{label}</span>
+                </span>
+            </span>
+            <span className="grid size-11 place-items-center">
+                <CaretRightIcon weight="bold" className="size-4" />
+            </span>
+        </span>
+    );
+}
+
+type TileMediaProps = { project: ProjectMetaData; media: Media; device?: TileDevice; hero?: boolean; wide: boolean };
+
+function TileMedia({ project, media, device = "macbook-pro", hero, wide }: TileMediaProps) {
     const screenshot = (className?: string) => (
         <ImageVideo title={project.title} img={project.img} video={project.video} className={cn("aspect-auto h-full object-top", className)} />
     );
@@ -201,8 +239,9 @@ function TileMedia({ project, media, hero, wide }: { project: ProjectMetaData; m
     return (
         <div
             aria-hidden="true"
+            // clicks pass through to the title link's stretched ::after, which this would otherwise cover
             className={cn(
-                "relative flex-1",
+                "pointer-events-none relative flex-1",
                 hero ? "mt-10 min-h-72" : "mt-8 min-h-52",
                 wide && "lg:mt-12",
             )}
@@ -220,9 +259,14 @@ function TileMedia({ project, media, hero, wide }: { project: ProjectMetaData; m
             )}
             {media === "device" && (
                 <DeviceFrame
-                    device={devices["macbook-pro"]}
-                    sizes="(min-width: 1024px) 760px, 100vw"
-                    className={cn("absolute top-0 left-1/2 w-[min(46rem,112%)] -translate-x-1/2", lift)}
+                    device={devices[device]}
+                    sizes={device === "macbook-pro" ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"}
+                    className={cn(
+                        "absolute top-0 left-1/2 -translate-x-1/2",
+                        // the MacBook is wider than its tile; an iPad stays inside the sides, centered, and runs off the bottom edge
+                        device === "macbook-pro" ? "w-[min(46rem,112%)]" : "w-[min(26rem,86%)]",
+                        lift,
+                    )}
                 >
                     {screenshot("object-cover")}
                 </DeviceFrame>

@@ -6,6 +6,17 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* a clickable tile ([data-tile]) is pointed at: hovered outside its own links ([data-tile-own]), or its stretched link ([data-tile-link]) has keyboard focus */
+@custom-variant tile-active {
+  @media (hover: hover) {
+    :where([data-tile]:hover:not(:has([data-tile-own]:hover))) & {
+      @slot;
+    }
+  }
+  :where([data-tile]:has([data-tile-link]:focus-visible)) & {
+    @slot;
+  }
+}
 
 @theme inline {
   /* SF Pro on Apple devices, Inter (self-hosted by next/font) everywhere else */
