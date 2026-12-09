@@ -6,6 +6,8 @@ import {
     CaretDownIcon,
     CaretUpIcon,
     CircleNotchIcon,
+    CursorTextIcon,
+    DatabaseIcon,
     ImageIcon,
     MapPinAreaIcon,
     PlayIcon,
@@ -29,7 +31,11 @@ import { devices } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 import type { FeatureIcon, FeatureShot, ProjectFeature, Themed } from "@/types";
 
-const icons: Record<FeatureIcon, typeof MapPinAreaIcon> = { "map-pin-area": MapPinAreaIcon };
+const icons: Record<FeatureIcon, typeof MapPinAreaIcon> = {
+    "map-pin-area": MapPinAreaIcon,
+    "cursor-text": CursorTextIcon,
+    database: DatabaseIcon,
+};
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

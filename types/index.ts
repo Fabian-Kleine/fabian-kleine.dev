@@ -4,7 +4,7 @@ import type { DeviceName } from "@/lib/devices";
 export type Themed = string | { light: string; dark: string };
 
 /** icons the feature viewer can show in place of a screenshot, by Phosphor name */
-export type FeatureIcon = "map-pin-area";
+export type FeatureIcon = "map-pin-area" | "cursor-text" | "database";
 
 /**
  * What the feature viewer shows for a feature: an icon with a caption, a looping video, or a screenshot,

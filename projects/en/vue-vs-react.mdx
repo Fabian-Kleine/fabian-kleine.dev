@@ -8,6 +8,31 @@ export const metadata = {
         "Drag and Drop",
         "Saving to Local Storage",
     ],
+    featuresStart: { img: "/projects/vue-vs-react/features/start.webp", device: "macbook-pro" },
+    features: [
+        {
+            title: "Add, edit, delete",
+            text: "Add a task with a title and a description to any column. The pencil and the bin on each card edit or delete it.",
+            img: "/projects/vue-vs-react/features/crud.webp",
+        },
+        {
+            title: "Drag and drop",
+            text: "Pick up a card and drop it into another column. React uses @hello-pangea/dnd, the Vue version a drag and drop of my own.",
+            img: "/projects/vue-vs-react/features/drag.webp",
+        },
+        {
+            title: "Saved in your browser",
+            text: "The board lives in local storage, so your tasks are still there after a reload.",
+            icon: "database",
+            caption: "Local storage",
+        },
+        {
+            title: "Built twice",
+            text: "The same board in Vue. A button in the corner switches between the two versions.",
+            img: "/projects/vue-vs-react/features/vue.webp",
+            device: "ipad-mini",
+        },
+    ],
     techs: [{ name: "Vue", icon: "vue.js" }, { name: "React", icon: "react" }, { name: "Vite", icon: "vite" }, { name: "Tailwind CSS", icon: "tailwindcss" }],
     demo: "https://projects.fabian-kleine.dev/kanban-board/react/",
     github: "https://github.com/Fabian-Kleine/vue-vs-react",
