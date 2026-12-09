@@ -325,6 +325,31 @@
     animation: hero-in 1.2s var(--ease-apple) both;
     animation-delay: calc(var(--hero-delay, 0) * 1ms);
   }
+
+  /* the project write-up's sticky heading moving to the next section (components/project/story-heading.tsx),
+     --dir is 1 when scrolling down and -1 when scrolling up */
+  .story-heading-in {
+    animation: story-heading-in 0.6s var(--ease-apple) 0.1s both;
+  }
+  .story-heading-out {
+    animation: story-heading-out 0.35s var(--ease-apple) both;
+  }
+}
+
+@keyframes story-heading-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--dir, 1) * 0.5em);
+    filter: blur(6px);
+  }
+}
+
+@keyframes story-heading-out {
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--dir, 1) * -0.5em);
+    filter: blur(6px);
+  }
 }
 
 @keyframes hero-in {

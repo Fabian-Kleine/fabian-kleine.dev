@@ -65,6 +65,8 @@ Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the 
 
 Two React Bits components (registry `@react-bits` in `components.json`) live in [components/react-bits/](components/react-bits/), with local edits marked `local addition`. `MetallicPaint` (WebGL2 liquid metal) is used through [components/metallic-text.tsx](components/metallic-text.tsx), which keeps the real text in the DOM and falls back to `text-chrome` without WebGL2; it draws one line only. `ScrollExpand` drives the homepage spotlight on md and up (the project set by `config.projects.spotlightProjectSlug`, which may also be featured; its eyebrow reads "Newest project" only when it is the newest); phones get a plain image.
 
+On project pages the write-up shares the tech specs' columns on large screens: its heading ([StoryHeading](components/project/story-heading.tsx)) sits sticky on the left and swaps to the name of the top-level section being read (the article's `h2`s, i.e. `#` in the MDX), while screen readers keep the fixed title.
+
 `[data-reveal]` elements fade up when scrolled into view ([components/reveal-on-view.tsx](components/reveal-on-view.tsx)); `data-reveal-delay` staggers them. Hero elements use the `hero-in` class. Both respect `prefers-reduced-motion`.
 
 ### Icons

@@ -8,6 +8,7 @@ import ImageVideo from "@/components/blog/image-video";
 import { TypographyH2, TypographyH3, TypographyH4 } from "@/components/blog/typography";
 import { ChevronLink } from "@/components/chevron-link";
 import { FeatureViewer } from "@/components/project/feature-viewer";
+import { StoryHeading } from "@/components/project/story-heading";
 import { container } from "@/components/section";
 import { StatusBadge } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
@@ -16,6 +17,10 @@ import { config } from "@/config";
 import { projectStatus } from "@/lib/project-status";
 import { getProjects, loadProject } from "@/lib/projects";
 import { cn, shortUrl } from "@/lib/utils";
+
+// on large screens the tech specs and the write-up share these columns: labels and the story heading
+// on the left, values and the text on the right, which keeps the text at a readable measure
+const storyColumns = "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-12";
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -157,7 +162,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     <h2 id="specs-title" data-reveal className="mb-8 type-headline">{t("specs")}</h2>
                     <dl data-reveal className="border-t">
                         {specs.map((row) => (
-                            <div key={row.label} className="grid gap-2 border-b py-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6">
+                            <div key={row.label} className={cn("grid gap-2 border-b py-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6", storyColumns)}>
                                 <dt className="text-[17px] font-semibold">{row.label}</dt>
                                 <dd className="text-[17px]">{row.value}</dd>
                             </div>
@@ -169,15 +174,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {/* ================= STORY ================= */}
             {/* hidden for projects without a write-up below their metadata */}
             <section aria-labelledby="story-title" className="pb-[clamp(4.5rem,11vw,8rem)] has-[.story:empty]:hidden">
-                <div className="mx-auto max-w-[44rem] px-5 sm:px-6">
-                    <header className="mb-4 flex flex-col gap-3 border-t pt-[clamp(3rem,7vw,5rem)]">
-                        <p className="type-eyebrow text-muted-foreground">{t("storyEyebrow")}</p>
-                        <h2 id="story-title" className="type-headline">{t("storyTitle")}</h2>
-                    </header>
-                    <article lang={project.locale} className="story">
-                        {/* the page already has its h1, so write-up headings move one level down */}
-                        <Post components={{ h1: TypographyH2, h2: TypographyH3, h3: TypographyH4 }} />
-                    </article>
+                <div className={container}>
+                    <div className={cn("grid border-t pt-[clamp(3rem,7vw,5rem)]", storyColumns)}>
+                        {/* beside the text on large screens, where it stays in view while the write-up scrolls */}
+                        <header className="mb-4 flex flex-col gap-3 lg:sticky lg:top-32 lg:mb-0 lg:self-start">
+                            <p className="type-eyebrow text-muted-foreground">{t("storyEyebrow")}</p>
+                            <StoryHeading id="story-title" title={t("storyTitle")} article="story" />
+                        </header>
+                        <article id="story" lang={project.locale} className="story min-w-0">
+                            {/* the page already has its h1, so write-up headings move one level down */}
+                            <Post components={{ h1: TypographyH2, h2: TypographyH3, h3: TypographyH4 }} />
+                        </article>
+                    </div>
                 </div>
             </section>
 
