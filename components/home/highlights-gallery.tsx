@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { DeviceFrame } from "@/components/home/device-frame";
+import { INTRO_COMPLETE_MS, playControlsIntro } from "@/components/home/highlights-intro";
 import { isExternalUrl, useExternalMedia } from "@/lib/consent";
 import type { Device, ShowcaseLayout } from "@/lib/devices";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,11 @@ const STILL_MS = 6000;
 const CAPTION_FADE = 2.5;
 
 type Status = "playing" | "paused" | "ended";
+/** the controls' entry: hidden until the gallery is half in view, then played once */
+type Intro = "idle" | "running" | "done";
+
+/** the controls' glass, centered so it grows from the middle */
+const glass = "absolute top-1/2 left-1/2 size-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-chip backdrop-blur-sm backdrop-saturate-150";
 
 export type HighlightSlide = {
     id: string;
@@ -47,11 +53,18 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
     const [status, setStatus] = useState<Status>("playing");
     const [progress, setProgress] = useState(0);
     const [inView, setInView] = useState(false);
+    const [intro, setIntro] = useState<Intro>("idle");
     const [failed, setFailed] = useState<Record<number, boolean>>({});
     const externalMedia = useExternalMedia();
     const rootRef = useRef<HTMLDivElement>(null);
     const videos = useRef<(HTMLVideoElement | null)[]>([]);
     const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const controlsRef = useRef<HTMLDivElement>(null);
+    const blobRef = useRef<HTMLSpanElement>(null);
+    const pillRef = useRef<HTMLDivElement>(null);
+    const pillBgRef = useRef<HTMLSpanElement>(null);
+    const playRef = useRef<HTMLDivElement>(null);
+    const playBgRef = useRef<HTMLSpanElement>(null);
     // time spent on a still slide, kept across pauses
     const elapsed = useRef(0);
     const last = slides.length - 1;
@@ -126,6 +139,40 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
         return () => observer.disconnect();
     }, []);
 
+    // the controls make their entry once, when half the gallery is in view
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.intersectionRatio < 0.5) return;
+                observer.disconnect();
+                setIntro("running");
+            },
+            { threshold: 0.5 },
+        );
+        observer.observe(root);
+        return () => observer.disconnect();
+    }, []);
+
+    // before paint, so the controls never show at full size first; reduced motion only fades them in
+    useLayoutEffect(() => {
+        if (intro !== "running") return;
+        const elements = {
+            controls: controlsRef.current,
+            blob: blobRef.current,
+            pill: pillRef.current,
+            pillBg: pillBgRef.current,
+            play: playRef.current,
+            playBg: playBgRef.current,
+        };
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) elements.controls?.animate({ opacity: [0, 1] }, { duration: 250, easing: "linear" });
+        else if (Object.values(elements).every(Boolean)) playControlsIntro(elements as { [K in keyof typeof elements]: HTMLElement });
+        const timer = setTimeout(() => setIntro("done"), reduce ? 250 : INTRO_COMPLETE_MS);
+        return () => clearTimeout(timer);
+    }, [intro]);
+
     // drive the active slide: play its video (or time the still) and move on when it is done
     useEffect(() => {
         videos.current.forEach((video, i) => {
@@ -135,7 +182,8 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
         });
 
         const video = playable(index) ? videos.current[index] : null;
-        if (status !== "playing" || !inView || !slides[index]?.media) {
+        // the first slide starts once the controls have made their entry
+        if (status !== "playing" || !inView || intro !== "done" || !slides[index]?.media) {
             video?.pause();
             return;
         }
@@ -175,7 +223,7 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
             cancelAnimationFrame(frame);
             video?.removeEventListener("ended", advance);
         };
-    }, [api, index, last, status, inView, slides, playable]);
+    }, [api, index, last, status, inView, intro, slides, playable]);
 
     const replay = () => {
         elapsed.current = 0;
@@ -294,8 +342,19 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
 
             {/* the controls stick to the bottom of the viewport from 120px below the cards' top edge down to their resting place */}
             <div className="pointer-events-none absolute inset-x-0 top-30 bottom-0 z-20 flex flex-col justify-end">
-                <div className="pointer-events-auto sticky bottom-8 flex items-center justify-center gap-3.5 self-center">
-                    <div role="group" aria-label={labels.nav} className="flex h-11 items-center rounded-full bg-chip px-3 backdrop-blur-sm backdrop-saturate-150">
+                <div
+                    ref={controlsRef}
+                    className={cn("pointer-events-auto sticky bottom-8 flex items-center justify-center gap-3.5 self-center", intro === "idle" && "invisible opacity-0")}
+                >
+                    {/* the intro's solid landing capsule, over the glass and under the content */}
+                    <span
+                        ref={blobRef}
+                        aria-hidden
+                        className="absolute top-1/2 left-1/2 z-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-chip-solid opacity-0"
+                    />
+                    {/* each control's glass sits on its own layer, so the shapes can morph while the content fades in on top */}
+                    <div ref={pillRef} role="group" aria-label={labels.nav} className="relative flex h-11 items-center px-3">
+                        <span ref={pillBgRef} aria-hidden className={glass} />
                         {slides.map((slide, i) => {
                             const active = i === index;
                             return (
@@ -305,7 +364,7 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
                                     aria-label={slide.dotLabel}
                                     aria-current={active ? "true" : undefined}
                                     onClick={() => api?.scrollTo(i)}
-                                    className="group/dot flex h-11 items-center rounded-full px-1.5 outline-none focus-visible:focus-ring"
+                                    className="group/dot relative z-10 flex h-11 items-center rounded-full px-1.5 outline-none focus-visible:focus-ring"
                                 >
                                     <span
                                         className={cn(
@@ -319,9 +378,19 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
                             );
                         })}
                     </div>
-                    <Button variant="chip" size="icon-xl" onClick={toggle} aria-label={control.label} className="backdrop-blur-sm backdrop-saturate-150">
-                        <control.icon weight={control.weight} />
-                    </Button>
+                    {/* the whole circle gives when pressed, not just the icon */}
+                    <div ref={playRef} className="group/play relative size-11 transition-transform duration-200 has-[button:active]:scale-95">
+                        <span ref={playBgRef} aria-hidden className={cn(glass, "transition-colors group-hover/play:bg-chip-hover")} />
+                        <Button
+                            variant="chip"
+                            size="icon-xl"
+                            onClick={toggle}
+                            aria-label={control.label}
+                            className="relative z-10 bg-transparent backdrop-blur-none hover:bg-transparent active:scale-100"
+                        >
+                            <control.icon weight={control.weight} />
+                        </Button>
+                    </div>
                 </div>
             </div>
         </Carousel>
