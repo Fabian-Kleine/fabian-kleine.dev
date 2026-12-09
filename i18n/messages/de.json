@@ -146,7 +146,15 @@
     "demo": "Live-Demo",
     "source": "Quellcode",
     "builtWith": "Gebaut mit",
-    "next": "Nächstes Projekt"
+    "next": "Nächstes Projekt",
+    "features": "Funktionen",
+    "featureClose": "Funktion schließen",
+    "featurePrevious": "Vorherige Funktion",
+    "featureNext": "Nächste Funktion",
+    "featureSoon": "Screenshot folgt in Kürze",
+    "featurePlay": "Video abspielen",
+    "featureReplay": "Video erneut abspielen",
+    "featureLoading": "Video wird geladen"
   },
   "Projects": {
     "eyebrow": "Projekte",

@@ -146,7 +146,15 @@
     "demo": "Live demo",
     "source": "Source",
     "builtWith": "Built with",
-    "next": "Next project"
+    "next": "Next project",
+    "features": "Features",
+    "featureClose": "Close feature",
+    "featurePrevious": "Previous feature",
+    "featureNext": "Next feature",
+    "featureSoon": "Screenshot coming soon",
+    "featurePlay": "Play video",
+    "featureReplay": "Replay video",
+    "featureLoading": "Video loading"
   },
   "Projects": {
     "eyebrow": "Projects",

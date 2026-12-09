@@ -7,6 +7,7 @@ import { ArrowUpRightIcon, CaretLeftIcon, CaretRightIcon, CheckCircleIcon, Githu
 import ImageVideo from "@/components/blog/image-video";
 import { TypographyH2, TypographyH3, TypographyH4 } from "@/components/blog/typography";
 import { ChevronLink } from "@/components/chevron-link";
+import { FeatureViewer } from "@/components/project/feature-viewer";
 import { container } from "@/components/section";
 import { StatusBadge } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
@@ -128,14 +129,25 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                         <p className="type-eyebrow text-muted-foreground">{t("highlightsEyebrow")}</p>
                         <h2 id="highlights-title" className="type-headline">{t("highlightsTitle")}</h2>
                     </header>
-                    <ul lang={project.locale} className="grid gap-4 sm:grid-cols-2">
-                        {metadata.bullets.map((bullet, i) => (
-                            <li key={bullet} data-reveal data-reveal-delay={(i % 2) * 90} className="flex gap-4 rounded-card bg-card p-6 ring-1 ring-foreground/5 sm:p-7 sm:last:odd:col-span-2">
-                                <CheckCircleIcon className="mt-0.5 size-6 flex-none text-foreground" />
-                                <span className="text-[17px] leading-[1.47] first-letter:uppercase">{bullet}</span>
-                            </li>
-                        ))}
-                    </ul>
+                    {metadata.features?.length ? (
+                        <div lang={project.locale}>
+                            <FeatureViewer
+                                start={metadata.featuresStart ?? { img: metadata.img }}
+                                title={metadata.title}
+                                features={metadata.features}
+                                labels={{ group: t("features"), close: t("featureClose"), previous: t("featurePrevious"), next: t("featureNext"), soon: t("featureSoon"), play: t("featurePlay"), replay: t("featureReplay"), loading: t("featureLoading") }}
+                            />
+                        </div>
+                    ) : (
+                        <ul lang={project.locale} className="grid gap-4 sm:grid-cols-2">
+                            {metadata.bullets.map((bullet, i) => (
+                                <li key={bullet} data-reveal data-reveal-delay={(i % 2) * 90} className="flex gap-4 rounded-card bg-card p-6 ring-1 ring-foreground/5 sm:p-7 sm:last:odd:col-span-2">
+                                    <CheckCircleIcon className="mt-0.5 size-6 flex-none text-foreground" />
+                                    <span className="text-[17px] leading-[1.47] first-letter:uppercase">{bullet}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </section>
 
