@@ -22,13 +22,16 @@ export async function loadProject(slug: string, locale: Locale) {
     return null;
 }
 
-export async function getProjects(slugs: string[] = config.projects.projectsSlugs) {
+/** a project's metadata plus `route`, its file name and the slug of its detail page (every project has one) */
+export type Project = ProjectMetaData & { route: string };
+
+export async function getProjects(slugs: string[] = config.projects.projectsSlugs): Promise<Project[]> {
     const locale = await getLocale();
     return Promise.all(
         slugs.map(async (slug) => {
             const project = await loadProject(slug, locale);
             if (!project) throw new Error(`Project "${slug}" from config.ts has no MDX file in projects/`);
-            return project.metadata;
+            return { ...project.metadata, route: slug };
         })
     );
 }

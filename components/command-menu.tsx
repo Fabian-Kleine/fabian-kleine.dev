@@ -43,7 +43,7 @@ export function CommandMenuTrigger({ className }: { className?: string }) {
 }
 
 /** Spotlight style quick navigation: pages, projects, contact, theme and language. Opens with Cmd/Ctrl+K */
-export function CommandMenu({ projects }: { projects: { title: string; slug?: string; description: string; demo?: string; github?: string }[] }) {
+export function CommandMenu({ projects }: { projects: { title: string; route: string; description: string }[] }) {
     const t = useTranslations("Search");
     const tl = useTranslations("LocaleSwitcher");
     const router = useRouter();
@@ -67,12 +67,6 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
     const run = (action: () => void) => {
         setOpen(false);
         action();
-    };
-
-    // projects without a write-up open their demo or source instead
-    const openProject = (project: { slug?: string; demo?: string; github?: string }) => {
-        if (project.slug) router.push(`/projects/${project.slug}`);
-        else if (project.demo ?? project.github) window.open(project.demo ?? project.github, "_blank", "noopener,noreferrer");
     };
 
     const pages = [
@@ -103,7 +97,7 @@ export function CommandMenu({ projects }: { projects: { title: string; slug?: st
                                 <CommandItem
                                     key={project.title}
                                     value={`${project.title} ${project.description}`}
-                                    onSelect={() => run(() => openProject(project))}
+                                    onSelect={() => run(() => router.push(`/projects/${project.route}`))}
                                 >
                                     <FolderIcon />
                                     <span className="truncate">{project.title}</span>

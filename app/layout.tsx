@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                         <main className="min-h-screen">{children}</main>
                         <Footer />
                         <ConsentBanner />
-                        <CommandMenu projects={projects.map(({ title, slug, description, demo, github }) => ({ title, slug, description, demo, github }))} />
+                        <CommandMenu projects={projects.map(({ title, route, description }) => ({ title, route, description }))} />
                         <RevealOnView />
                     </NextIntlClientProvider>
                 </ThemeProvider>

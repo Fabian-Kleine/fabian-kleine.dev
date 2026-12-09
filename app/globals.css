@@ -19,6 +19,7 @@
   --color-link: var(--link);
   --color-success: var(--success);
   --color-tile: var(--tile);
+  --color-tint: var(--tint);
   --color-chip: var(--chip);
   --color-chip-hover: var(--chip-hover);
   --color-chip-solid: var(--chip-solid);
@@ -99,6 +100,9 @@
   --chip-hover: rgb(223 223 227 / 0.7);
   /* the chip without its translucency, for the Highlights controls' intro */
   --chip-solid: rgb(210 210 215);
+  /* pale blue of the projects bento's tinted tiles, with its own darker muted text for contrast */
+  --tint: oklch(0.93 0.035 255);
+  --tint-muted: oklch(0.44 0.05 258);
   /* brushed graphite with a pale reflection band, for chrome lettering on white */
   --chrome: linear-gradient(180deg, #5b5b60 0%, #1d1d1f 34%, #2c2c2e 49%, #9a9aa0 53%, #3a3a3c 66%, #1d1d1f 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.5 0.07 55 / 0.35) 47%, oklch(0.52 0.06 220 / 0.4) 51%, oklch(0.48 0.07 300 / 0.3) 55%, transparent 60%);
@@ -148,6 +152,8 @@
   --chip: rgb(66 66 69 / 0.72);
   --chip-hover: rgb(80 80 84 / 0.76);
   --chip-solid: rgb(66 66 69);
+  --tint: oklch(0.27 0.045 258);
+  --tint-muted: oklch(0.76 0.035 258);
   /* polished silver with a dark horizon line, like Apple's "PRO" lettering */
   --chrome: linear-gradient(180deg, #ffffff 0%, #d8d8dd 30%, #8e8e93 48%, #4a4a4f 52%, #b9b9be 64%, #f5f5f7 86%, #9a9aa0 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.85 0.1 55 / 0.45) 47%, oklch(0.88 0.07 220 / 0.5) 51%, oklch(0.8 0.1 300 / 0.4) 55%, transparent 60%);
@@ -286,6 +292,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* the tinted tile of the projects bento: pale blue (navy in dark mode), secondary text tinted to match */
+@utility tone-tint {
+  background-color: var(--tint);
+  --muted-foreground: var(--tint-muted);
 }
 
 /* keyboard focus: 2px solid focus blue, offset from the control (use with focus-visible:) */

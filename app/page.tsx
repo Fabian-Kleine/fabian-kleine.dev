@@ -21,9 +21,8 @@ import ScrollExpand from "@/components/react-bits/scroll-expand";
 import { config, type Tech } from "@/config";
 import { getAwards } from "@/lib/awards";
 import { GITHUB_URL } from "@/lib/nav";
-import { getAllTech, getProjects } from "@/lib/projects";
+import { getAllTech, getProjects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
-import type { ProjectMetaData } from "@/types";
 
 export default async function Home() {
     const t = await getTranslations("Home");
@@ -33,8 +32,6 @@ export default async function Home() {
     const allTech = getAllTech();
     const awards = await getAwards();
     const latest = projects[0];
-    // projects without a write-up (no `slug` in their metadata) link to their demo or source instead
-    const latestHref = latest.slug ? `/projects/${latest.slug}` : latest.demo ?? latest.github;
     const [spotlight] = await getProjects([config.projects.spotlightProjectSlug]);
     const spotlightEyebrow = t("spotlight.eyebrow", { newest: String(spotlight.title === latest.title) });
     const live = projects.filter((p) => p.demo).length;
@@ -55,12 +52,10 @@ export default async function Home() {
     return (
         <>
             {/* ================= RIBBON ================= */}
-            {latestHref && (
-                <p className="bg-surface px-5 py-3 text-center text-sm">
-                    {t("ribbon.latest", { title: latest.title })}{" "}
-                    <ChevronLink href={latestHref} external={!latest.slug}>{t("ribbon.cta")}</ChevronLink>
-                </p>
-            )}
+            <p className="bg-surface px-5 py-3 text-center text-sm">
+                {t("ribbon.latest", { title: latest.title })}{" "}
+                <ChevronLink href={`/projects/${latest.route}`}>{t("ribbon.cta")}</ChevronLink>
+            </p>
 
             {/* ================= HERO ================= */}
             <section aria-labelledby="hero-title" className="pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(3.5rem,8vw,5.5rem)] md:pb-0">
@@ -254,12 +249,12 @@ function StackRow({ tech, label, aria }: { tech: Tech; label: string; aria: stri
     );
 }
 
-/** the spotlight's "Learn more" links: write-up first, then demo and source */
-async function SpotlightLinks({ project, className }: { project: ProjectMetaData; className?: string }) {
+/** the spotlight's links: detail page first, then demo and source */
+async function SpotlightLinks({ project, className }: { project: Project; className?: string }) {
     const t = await getTranslations("Project");
     return (
         <div className={cn("flex flex-wrap justify-center gap-x-6 gap-y-1 text-[17px]", className)}>
-            {project.slug && <ChevronLink href={`/projects/${project.slug}`}>{t("learnMore")}</ChevronLink>}
+            <ChevronLink href={`/projects/${project.route}`}>{t("learnMore")}</ChevronLink>
             {project.demo && <ChevronLink href={project.demo} external>{t("liveDemo")}</ChevronLink>}
             {project.github && <ChevronLink href={project.github} external>{t("sourceCode")}</ChevronLink>}
         </div>

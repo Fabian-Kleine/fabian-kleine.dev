@@ -7,7 +7,7 @@ import { HighlightsGallery, type HighlightSlide } from "@/components/home/highli
 import { config } from "@/config";
 import { defaultShowcases, devices, type ShowcaseLayout } from "@/lib/devices";
 import { cn } from "@/lib/utils";
-import type { ProjectMetaData } from "@/types";
+import type { Project } from "@/lib/projects";
 
 /** "Learn more." style sentence: capitalized, with a closing period */
 const sentence = (text: string) => {
@@ -61,7 +61,7 @@ const align: Record<ShowcaseLayout, { text: string; links: string }> = {
  * slide. `projects` come in the order of `config.projects.featuredProjectsSlugs`, which also keys the
  * device and layout of each one in `config.projects.showcase`.
  */
-export async function ProjectGallery({ projects, more }: { projects: ProjectMetaData[]; more: ProjectMetaData[] }) {
+export async function ProjectGallery({ projects, more }: { projects: Project[]; more: Project[] }) {
     const t = await getTranslations("Home.projects");
     const tp = await getTranslations("Project");
 
@@ -80,9 +80,8 @@ export async function ProjectGallery({ projects, more }: { projects: ProjectMeta
                         <h3 className="inline">{project.title}.</h3>{" "}
                         <span className="text-muted-foreground">{sentence(project.description)}</span>
                     </div>
-                    {/* projects without a write-up link to their demo or source only */}
                     <div className={cn("flex flex-wrap gap-x-6 gap-y-1 text-[17px]", links)}>
-                        {project.slug && <ChevronLink href={`/projects/${project.slug}`}>{tp("learnMore")}</ChevronLink>}
+                        <ChevronLink href={`/projects/${project.route}`}>{tp("learnMore")}</ChevronLink>
                         {project.demo && <ChevronLink href={project.demo} external>{tp("liveDemo")}</ChevronLink>}
                         {project.github && <ChevronLink href={project.github} external>{tp("sourceCode")}</ChevronLink>}
                     </div>
@@ -109,9 +108,7 @@ export async function ProjectGallery({ projects, more }: { projects: ProjectMeta
                 <ul>
                     {pickRandom(more, phones.length).map((project, i) => {
                         const { device, flip, phone, text } = phones[i];
-                        // projects without a write-up open their demo or source instead
-                        const href = project.slug ? `/projects/${project.slug}` : project.demo ?? project.github;
-                        const external = !!href && !project.slug && { target: "_blank", rel: "noopener noreferrer" };
+                        const href = `/projects/${project.route}`;
                         const screen = (
                             <DeviceFrame device={device} flip={flip} sizes="(min-width: 768px) 620px, 78vw">
                                 <Image src={project.img} alt="" fill sizes="(min-width: 768px) 620px, 78vw" className="object-cover object-top" />
@@ -119,22 +116,14 @@ export async function ProjectGallery({ projects, more }: { projects: ProjectMeta
                         );
                         return (
                             <li key={project.title}>
-                                {href ? (
-                                    // the title below carries the same link for keyboard and screen readers
-                                    <Link href={href} tabIndex={-1} aria-hidden="true" {...external} className={phone}>
-                                        {screen}
-                                    </Link>
-                                ) : (
-                                    <div className={phone}>{screen}</div>
-                                )}
+                                {/* the title below carries the same link for keyboard and screen readers */}
+                                <Link href={href} tabIndex={-1} aria-hidden="true" className={phone}>
+                                    {screen}
+                                </Link>
                                 <div className={cn("absolute z-20 flex flex-col gap-1", text)}>
-                                    {href ? (
-                                        <Link href={href} {...external} className="text-[15px] leading-[1.25] font-semibold underline-offset-4 outline-none hover:underline focus-visible:focus-ring md:text-[19px]">
-                                            {project.title}
-                                        </Link>
-                                    ) : (
-                                        <span className="text-[15px] leading-[1.25] font-semibold md:text-[19px]">{project.title}</span>
-                                    )}
+                                    <Link href={href} className="text-[15px] leading-[1.25] font-semibold underline-offset-4 outline-none hover:underline focus-visible:focus-ring md:text-[19px]">
+                                        {project.title}
+                                    </Link>
                                     <span className="hidden text-[15px] leading-[1.35] text-muted-foreground text-pretty md:block">{sentence(project.description)}</span>
                                 </div>
                             </li>
