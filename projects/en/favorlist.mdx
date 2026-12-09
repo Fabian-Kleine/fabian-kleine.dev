@@ -10,7 +10,37 @@ export const metadata = {
         "i18n support",
         "Google Sign-In",
     ],
+    featuresStart: { img: "/projects/favorlist/features/start.webp", device: "macbook-pro" },
+    features: [
+        {
+            title: "Items from any shop",
+            text: "Paste a product link from Amazon or any other store. The server reads the page's Open Graph and JSON-LD data and fills in the title, description and image.",
+            img: "/projects/favorlist/features/add-item.webp",
+        },
+        {
+            title: "Claim a gift",
+            text: "Friends open the shared link and tap I'll buy this. Everyone else sees the item is taken, so nobody buys the same gift twice.",
+            img: "/projects/favorlist/features/claim.webp",
+            device: "iphone-portrait",
+        },
+        {
+            title: "Countdown",
+            text: "Give a wishlist a date, like a birthday, and a live countdown shows how long is left to pick a gift.",
+            img: "/projects/favorlist/features/countdown.webp",
+        },
+        {
+            title: "Sign in with Google",
+            text: "Auth.js handles the Google sign-in and keeps the sessions in PostgreSQL through Drizzle.",
+            img: "/projects/favorlist/features/login.webp",
+        },
+        {
+            title: "German and dark mode",
+            text: "next-intl serves the app in English or German, and a toggle switches between the light and the dark theme.",
+            img: "/projects/favorlist/features/dark.webp",
+            device: "macbook-pro",
+        },
+    ],
     techs: [{ name: "Next.js", icon: "next.js" }, { name: "Shadcn UI", icon: "shadcnui" }, { name: "Tailwind CSS", icon: "tailwindcss" }, { name: "Drizzle", icon: "drizzle" }, { name: "PostgreSQL", icon: "postgresql" }],
-    demo: "https://favorlist.vercel.app",
+    demo: "https://favorlist.fabian-kleine.dev/",
     github: "https://github.com/Fabian-Kleine/favorlist",
 }

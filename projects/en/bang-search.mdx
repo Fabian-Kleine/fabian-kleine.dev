@@ -7,6 +7,35 @@ export const metadata = {
         "Calculations in search bar",
         "Search History",
     ],
+    featuresStart: { img: "/projects/bang-search/features/start.webp", device: "macbook-pro" },
+    features: [
+        {
+            title: "!Bangs",
+            text: "Type ! and pick from over 50 shortcuts: !w searches Wikipedia, !yt YouTube, !gh GitHub. The query goes straight to that site.",
+            img: "/projects/bang-search/features/bangs.webp",
+        },
+        {
+            title: "Calculations",
+            text: "Start with = and mathjs works out the answer while you type.",
+            img: "/projects/bang-search/features/calc.webp",
+        },
+        {
+            title: "Search history",
+            text: "Recent searches show up as soon as the field is focused. They are kept in the browser's local storage only.",
+            img: "/projects/bang-search/features/history.webp",
+            device: "iphone-portrait",
+        },
+        {
+            title: "Custom bangs",
+            text: "Add your own shortcuts in the settings, with %s where the query goes, and switch any of them on or off.",
+            img: "/projects/bang-search/features/custom-bangs.webp",
+        },
+        {
+            title: "Sync settings",
+            text: "To move your settings to another device, Sync Data stores them in MongoDB for one hour and gives you an ID to import them with.",
+            img: "/projects/bang-search/features/sync.webp",
+        },
+    ],
     techs: [{ name: "Next.js", icon: "next.js" }, { name: "Shadcn UI", icon: "shadcnui" }, { name: "Tailwind CSS", icon: "tailwindcss" }],
     demo: "https://search.fabian-kleine.dev",
     github: "https://github.com/Fabian-Kleine/bang-search",

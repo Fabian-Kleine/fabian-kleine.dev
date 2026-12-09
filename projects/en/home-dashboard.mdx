@@ -10,6 +10,42 @@ export const metadata = {
         "AI Overview of Weather and Solar Energy",
         "i18n Support",
     ],
+    featuresStart: { img: "/projects/home-dashboard/features/start.webp", device: "macbook-pro" },
+    features: [
+        {
+            title: "Weather",
+            text: "Open-Meteo provides the current conditions and a seven-day forecast, with icons that switch at the real sunrise and sunset. On a phone the sidebar folds into a drawer.",
+            img: "/projects/home-dashboard/features/weather.webp",
+            device: "iphone-portrait",
+        },
+        {
+            title: "Live power flow",
+            text: "The Sungrow inverter reports through the iSolarCloud API. Dots run between the panels, the battery, the house and the grid, refreshed every five minutes together with the weather.",
+            img: "/projects/home-dashboard/features/power-flow.webp",
+        },
+        {
+            title: "Solar statistics",
+            text: "Recharts plots the production of the last twelve months and the output of the east and west roof over the last day.",
+            img: "/projects/home-dashboard/features/statistics.webp",
+        },
+        {
+            title: "AI outlook",
+            text: "A local Ollama model sums up the weather, the solar output and the battery in a few sentences, in English, German or Dutch. The summary is cached for an hour.",
+            img: "/projects/home-dashboard/features/outlook.webp",
+        },
+        {
+            title: "News",
+            text: "The Tagesschau's domestic and foreign feeds, merged, without duplicates and newest first. The backend caches them for 15 minutes.",
+            img: "/projects/home-dashboard/features/news.webp",
+            device: "ipad-pro",
+        },
+        {
+            title: "Day and night",
+            text: "In the auto theme the dashboard turns dark at sunset and light again at sunrise, which suits a screen on the wall.",
+            img: "/projects/home-dashboard/features/night.webp",
+            device: "macbook-pro",
+        },
+    ],
     techs: [{ name: "React", icon: "react" }, {name: "Node.js", icon: "node.js" }, { name: "Express", icon: "express" }, { name: "Vite", icon: "vite" }, { name: "Tailwind CSS", icon: "tailwindcss" }],
     github: "https://github.com/Fabian-Kleine/home-dashboard",
 }
