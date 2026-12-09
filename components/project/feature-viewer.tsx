@@ -251,6 +251,43 @@ export function FeatureViewer({ start, title, features, labels }: FeatureViewerP
         return () => observer.disconnect();
     }, []);
 
+    // once it is out of view it goes back to the start view at once, so a reader coming back finds it as it began
+    const openRef = useRef(open);
+    // where the viewer's bottom edge was before a reset above the window
+    const bottomBefore = useRef<number | null>(null);
+    useEffect(() => {
+        openRef.current = open;
+    }, [open]);
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting || openRef.current === null) return;
+            pillRefs.current.forEach((pill) => pill && stopMorph(pill));
+            before.current = null;
+            // a keyboard user inside goes back to their pill
+            moveFocus.current = root.contains(document.activeElement);
+            lastOpen.current = openRef.current;
+            // closing the card can change the viewer's height; above the window that would move the page
+            const bottom = root.getBoundingClientRect().bottom;
+            if (bottom <= 0) bottomBefore.current = bottom;
+            setVideoStatus(reducedMotion() ? "ready" : "loading");
+            setMotion("none");
+            setOpen(null);
+        });
+        observer.observe(root);
+        return () => observer.disconnect();
+    }, []);
+    // so the page is scrolled back by as far as it moved: scroll anchoring may have done that already (then
+    // nothing moved), or not at all (Safari has none, and the reveals in view can suppress it in Chrome)
+    useLayoutEffect(() => {
+        const bottom = bottomBefore.current;
+        bottomBefore.current = null;
+        if (bottom === null || !rootRef.current) return;
+        const moved = rootRef.current.getBoundingClientRect().bottom - bottom;
+        if (moved) scrollBy({ top: moved, behavior: "instant" });
+    }, [open]);
+
     useLayoutEffect(() => {
         if (intro !== "running") return;
         const reduce = reducedMotion();

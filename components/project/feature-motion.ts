@@ -124,7 +124,7 @@ export function playPillsIntro(circle: HTMLElement, pills: HTMLElement[], labels
  * fades out as it grows, the new one grows in from 5/6 of its size, overshoots a little and settles. Closing,
  * both shrink: the new one comes down from 6/5 of its size, a little too far, and settles.
  */
-export type StageMotion = "slide" | "zoom-in" | "zoom-out";
+export type StageMotion = "slide" | "zoom-in" | "zoom-out" | "none";
 
 /** the theme's --ease-apple; Web Animations cannot read custom properties */
 const EASE_APPLE = "cubic-bezier(0.28, 0.11, 0.32, 1)";
@@ -162,6 +162,8 @@ export function playSlide(el: HTMLElement, shown: boolean, motion: StageMotion, 
     const style = getComputedStyle(el);
     const now = moving ? { matrix: new DOMMatrix(style.transform), opacity: Number(style.opacity) } : null;
     for (const animation of el.getAnimations()) animation.cancel();
+    // a change nobody sees (the viewer resetting out of view) just takes the class's end state
+    if (motion === "none") return;
 
     // a leaving slide stays visible until its animation ends, its class has hidden it already. Both ends are
     // given: with one, the start would be the class's hidden, and the slide would blink out for a frame
