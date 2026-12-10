@@ -201,10 +201,48 @@
       "eyebrow": "Tech specs",
       "title": "The stack.",
       "lead": "{count} technologies I work with, and how well I know each of them.",
-      "primary": "Daily drivers",
-      "secondary": "Toolbox",
-      "level": "{level, select, 1 {Basics} 2 {Familiar} 3 {Proficient} 4 {Advanced} other {Expert}}",
-      "levelAria": "Proficiency {level} of 5"
+      "level": "{level, select, 1 {Basics in} 2 {Familiar with} 3 {Experienced in} other {Fluent in}}",
+      "awardsCta": "Learn more about my skills"
+    },
+    "notes": {
+      "close": "Close",
+      "more": "{topic}: more details",
+      "agents": {
+        "title": "AI agents",
+        "card": "I aim <hl>AI agents</hl> at problems, not at whole projects.",
+        "details": "I don’t hand the design of software over to an agent. I decide the architecture and the design patterns, break the work into concrete problems and aim the agent at each one: a component in a pattern I chose, a refactor I scoped, a bug I narrowed down. The exception is internal tools that are never published: there I use ‘vibe coding’ to get them done faster. Everything I publish, I review change by change, and I own the result."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "card": "<hl>GDPR compliant</hl>: no cookies, nothing from third parties without your OK.",
+        "details": "This site is built to the GDPR and sets no cookies. Visitor statistics come from cookieless Vercel Web Analytics, served from this domain. Project videos hosted elsewhere only load after you allow them, and the privacy policy lists every service involved. I build client projects to the same standard."
+      },
+      "skills": {
+        "title": "Other skills",
+        "card": "<hl>Three languages</hl>, plus video and photo editing.",
+        "items": {
+          "de": {
+            "name": "German",
+            "level": "Native"
+          },
+          "nl": {
+            "name": "Dutch",
+            "level": "Fluent"
+          },
+          "en": {
+            "name": "English",
+            "level": "B2/C1"
+          },
+          "video": {
+            "name": "Video editing",
+            "level": "Moderate"
+          },
+          "photo": {
+            "name": "Photo editing",
+            "level": "Moderate"
+          }
+        }
+      }
     },
     "about": {
       "eyebrow": "About",

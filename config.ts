@@ -9,11 +9,8 @@ interface Config {
         /** device mockup and caption position of each featured project in the homepage gallery */
         showcase: Record<string, Showcase>;
     }
-    techStack: {
-        techStackMarquee1Icons: Tech[];
-        techStackMarquee2Icons: Tech[];
-        techStackCloudIcons: string[];
-    },
+    /** the techs in the homepage stack section, which groups them by `level`; within a level they keep this order */
+    techStack: Tech[];
     certificates: Certificate[];
     /** personal badge shown in the About section */
     awards: Award[];
@@ -29,8 +26,8 @@ interface Config {
     }
 }
 
-/** self-assessed proficiency on the homepage stack tiles: 1 basics, 2 familiar, 3 proficient, 4 advanced, 5 expert */
-export type SkillLevel = 1 | 2 | 3 | 4 | 5;
+/** self-assessed proficiency which groups the homepage stack section: 1 basics, 2 familiar, 3 experienced, 4 fluent */
+export type SkillLevel = 1 | 2 | 3 | 4;
 
 export interface Tech {
     name: string;
@@ -106,55 +103,36 @@ export const config: Config = {
             "vue-vs-react": { device: "ipad-mini", layout: "bottom" },
         },
     },
-    techStack: {
-        techStackMarquee1Icons: [
-            { name: "HTML", icon: "html5", level: 5 },
-            { name: "CSS", icon: "css", level: 5 },
-            { name: "JavaScript", icon: "javascript", level: 5 },
-            { name: "TypeScript", icon: "typescript", level: 4 },
-            { name: "Node.js", icon: "node.js", level: 4 },
-            { name: "Express", icon: "express", level: 4 },
-            { name: "Vue.js", icon: "vue.js", level: 3 },
-            { name: "React", icon: "react", level: 4 },
-            { name: "Next.js", icon: "next.js", level: 4 },
-            { name: "Expo", icon: "expo", level: 2 },
-            { name: "Tailwind CSS", icon: "tailwindcss", level: 5 },
-            { name: "PHP", icon: "php", level: 4 },
-            { name: "MongoDB", icon: "mongodb", level: 3 },
-            { name: "PostgreSQL", icon: "postgresql", level: 3 },
-            { name: "Python", icon: "python", level: 2 },
-        ],
-        techStackMarquee2Icons: [
-            { name: "Shadcn UI", icon: "shadcnui", level: 5 },
-            { name: "Bootstrap", icon: "bootstrap", level: 4 },
-            { name: "Git", icon: "git", level: 4 },
-            { name: "GitHub", icon: "github", level: 4 },
-            { name: "GitLab", icon: "gitlab", level: 3 },
-            { name: "Vite", icon: "vite", level: 3 },
-            { name: "Vercel", icon: "vercel", level: 3 },
-            { name: "Prisma", icon: "prisma", level: 4 },
-            { name: "Drizzle", icon: "drizzle", level: 2 },
-            { name: "Wordpress", icon: "wordpress", level: 2 },
-            { name: "Shopware", icon: "shopware", level: 4 }
-        ],
-        techStackCloudIcons: [
-            'html5',
-            'css',
-            'javascript',
-            'typescript',
-            'node.js',
-            'react',
-            'vue.js',
-            'next.js',
-            'tailwindcss',
-            'php',
-            'mongodb',
-            'prisma',
-            'python',
-            'postgresql',
-            'git'
-        ]
-    },
+    techStack: [
+        { name: "HTML", icon: "html5", level: 4 },
+        { name: "CSS", icon: "css", level: 4 },
+        { name: "JavaScript", icon: "javascript", level: 4 },
+        { name: "TypeScript", icon: "typescript", level: 4 },
+        { name: "Node.js", icon: "node.js", level: 3 },
+        { name: "Express", icon: "express", level: 2 },
+        { name: "Vue.js", icon: "vue.js", level: 2 },
+        { name: "React", icon: "react", level: 3 },
+        { name: "Next.js", icon: "next.js", level: 3 },
+        { name: "Expo", icon: "expo", level: 1 },
+        { name: "Tailwind CSS", icon: "tailwindcss", level: 4 },
+        { name: "PHP", icon: "php", level: 3 },
+        { name: "MongoDB", icon: "mongodb", level: 2 },
+        { name: "PostgreSQL", icon: "postgresql", level: 3 },
+        { name: "Python", icon: "python", level: 1 },
+        { name: "Shadcn UI", icon: "shadcnui", level: 4 },
+        { name: "Bootstrap", icon: "bootstrap", level: 2 },
+        { name: "Git", icon: "git", level: 3 },
+        { name: "GitHub", icon: "github", level: 3 },
+        { name: "GitLab", icon: "gitlab", level: 2 },
+        { name: "Vite", icon: "vite", level: 2 },
+        { name: "Vercel", icon: "vercel", level: 2 },
+        { name: "Prisma", icon: "prisma", level: 3 },
+        { name: "Drizzle", icon: "drizzle", level: 1 },
+        { name: "WordPress", icon: "wordpress", level: 1 },
+        { name: "Shopware", icon: "shopware", level: 3 },
+        { name: "Claude Code", icon: "claude", level: 2 },
+        { name: "Docker", icon: "docker", level: 1 },
+    ],
     certificates: [
         {
             name: "Shopware 6 Certified Backend Developer",

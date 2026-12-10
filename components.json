@@ -24,6 +24,7 @@
   "registries": {
     "@react-bits": "https://reactbits.dev/r/{name}.json",
     "@logoforge": "https://logoforge.terravidhal.me/r/{name}.json",
-    "@glassyui": "https://glassyui.com/r/{name}.json"
+    "@glassyui": "https://glassyui.com/r/{name}.json",
+    "@flagcn": "https://flagcn.dev/r/{name}.json"
   }
 }

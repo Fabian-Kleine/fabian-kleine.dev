@@ -33,6 +33,8 @@ import { VercelLogo } from "@/components/logos/vercel";
 import { ViteLogo } from "@/components/logos/vite";
 import { VueLogo } from "@/components/logos/vue";
 import { WordpressLogo } from "@/components/logos/wordpress";
+import { ClaudeLogo } from "@/components/logos/claude";
+import { DockerLogo } from "@/components/logos/docker";
 
 type LogoComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, "type"> & { variant?: "color" | "mono"; mode?: "auto" | "light" | "dark"; title?: string }>;
 
@@ -46,7 +48,9 @@ export const brandLogos: Record<string, { Logo: LogoComponent; color: string; mo
     "astro": { Logo: AstroLogo as LogoComponent, color: "#bc52ee", mono: true, themed: true },
     "axios": { Logo: AxiosLogo as LogoComponent, color: "#5a29e4", mono: true, themed: true },
     "bootstrap": { Logo: BootstrapLogo as LogoComponent, color: "#7e13f8", mono: true, themed: false },
+    "claude": { Logo: ClaudeLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "css": { Logo: CssLogo as LogoComponent, color: "#663399", mono: true, themed: true },
+    "docker": { Logo: DockerLogo as LogoComponent, color: "#2496ed", mono: true, themed: true },
     "drizzle": { Logo: DrizzleLogo as LogoComponent, color: "#c5f74f", mono: true, themed: true },
     "expo": { Logo: ExpoLogo as LogoComponent, color: "#1c2024", mono: true, themed: true },
     "express": { Logo: ExpressLogo as LogoComponent, color: "#0a0a0a", mono: true, themed: true },

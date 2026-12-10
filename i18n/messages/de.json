@@ -201,10 +201,48 @@
       "eyebrow": "Technische Daten",
       "title": "Der Stack.",
       "lead": "{count} Technologien, mit denen ich arbeite, und wie gut ich sie jeweils kenne.",
-      "primary": "Tagesgeschäft",
-      "secondary": "Werkzeugkiste",
-      "level": "{level, select, 1 {Grundlagen} 2 {Vertraut} 3 {Sicher} 4 {Routiniert} other {Experte}}",
-      "levelAria": "Kenntnisstand {level} von 5"
+      "level": "{level, select, 1 {Grundlagen in} 2 {Vertraut mit} 3 {Erfahren in} other {Versiert in}}",
+      "awardsCta": "Mehr über meine Kenntnisse"
+    },
+    "notes": {
+      "close": "Schließen",
+      "more": "{topic}: mehr erfahren",
+      "agents": {
+        "title": "KI-Agenten",
+        "card": "Ich setze <hl>KI-Agenten</hl> auf Probleme an, nicht auf ganze Projekte.",
+        "details": "Den Entwurf von Software gebe ich nicht an einen Agenten ab. Architektur und Entwurfsmuster lege ich selbst fest, zerlege die Arbeit in konkrete Probleme und setze den Agenten gezielt darauf an: eine Komponente nach einem Muster, das ich gewählt habe, ein Refactoring, das ich abgegrenzt habe, einen Fehler, den ich eingekreist habe. Die Ausnahme sind interne Tools, die nie veröffentlicht werden: Dort nutze ich „Vibe Coding“, um schneller ans Ziel zu kommen. Alles, was ich veröffentliche, prüfe ich Änderung für Änderung, und ich stehe für das Ergebnis ein."
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "card": "<hl>DSGVO-konform</hl>: keine Cookies, nichts von Dritten ohne deine Zustimmung.",
+        "details": "Diese Website ist nach der DSGVO gebaut und setzt keine Cookies. Besucherstatistiken kommen von Vercel Web Analytics, ohne Cookies und über diese Domain ausgeliefert. Projektvideos von anderen Servern laden erst, wenn du sie erlaubst, und die Datenschutzerklärung nennt jeden beteiligten Dienst. Kundenprojekte baue ich nach demselben Maßstab."
+      },
+      "skills": {
+        "title": "Weitere Fähigkeiten",
+        "card": "<hl>Drei Sprachen</hl>, dazu Video- und Bildbearbeitung.",
+        "items": {
+          "de": {
+            "name": "Deutsch",
+            "level": "Muttersprache"
+          },
+          "nl": {
+            "name": "Niederländisch",
+            "level": "Fließend"
+          },
+          "en": {
+            "name": "Englisch",
+            "level": "B2/C1"
+          },
+          "video": {
+            "name": "Videoschnitt",
+            "level": "Solide Grundlagen"
+          },
+          "photo": {
+            "name": "Bildbearbeitung",
+            "level": "Solide Grundlagen"
+          }
+        }
+      }
     },
     "about": {
       "eyebrow": "Über mich",

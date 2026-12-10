@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { EnvelopeSimpleIcon, GithubLogoIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, EnvelopeSimpleIcon, GithubLogoIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,17 +12,21 @@ import { Section, container } from "@/components/section";
 import { StatusDot } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
 import { Awards } from "@/components/home/awards";
+import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
 import { CountUp } from "@/components/home/count-up";
 import { EuropeMap } from "@/components/home/europe-map";
 import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
 import ScrollExpand from "@/components/react-bits/scroll-expand";
-import { config, type Tech } from "@/config";
+import { config } from "@/config";
 import { getAwards } from "@/lib/awards";
 import { GITHUB_URL } from "@/lib/nav";
 import { getAllTech, getProjects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+
+/** heading color of each skill level; none is the action blue, which means clickable */
+const LEVEL_COLORS = { 4: "text-level-4", 3: "text-level-3", 2: "text-level-2", 1: "text-level-1" } as const;
 
 export default async function Home() {
     const t = await getTranslations("Home");
@@ -44,10 +48,11 @@ export default async function Home() {
         { value: openSource, label: t("numbers.openSource") },
     ];
 
-    const stacks = [
-        { title: t("stack.primary"), items: config.techStack.techStackMarquee1Icons },
-        { title: t("stack.secondary"), items: config.techStack.techStackMarquee2Icons },
-    ];
+    /* the stack as one statement per skill level, the strongest first */
+    const stack = config.techStack;
+    const levels = ([4, 3, 2, 1] as const)
+        .map((level) => ({ level, items: stack.filter((tech) => tech.level === level) }))
+        .filter(({ items }) => items.length > 0);
 
     return (
         <>
@@ -132,23 +137,42 @@ export default async function Home() {
                 </div>
             </Section>
 
-            {/* ================= PROJECTS ================= */}
-            <Section id="projects" title={t("projects.title")} action={<ChevronLink href="/projects">{t("projects.moreCta")}</ChevronLink>} className="overflow-x-clip">
-                <ProjectGallery projects={featured} more={archived} />
-            </Section>
-
             {/* ================= STACK ================= */}
-            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })}>
-                <div className="grid gap-5 lg:grid-cols-2">
-                    {stacks.map((stack) => (
-                        <div key={stack.title} data-reveal className="rounded-tile bg-surface p-6 sm:p-8">
-                            <h3 className="mb-2 text-[21px] font-semibold">{stack.title}</h3>
-                            <ul className="divide-y">
-                                {stack.items.map((tech) => <StackRow key={tech.icon} tech={tech} label={t("stack.level", { level: String(tech.level) })} aria={t("stack.levelAria", { level: tech.level })} />)}
+            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center>
+                <div className="flex flex-col gap-10 text-center">
+                    {levels.map(({ level, items }) => (
+                        <div key={level} className="scroll-appear flex flex-col gap-4">
+                            <h3 className={cn("type-title", LEVEL_COLORS[level])}>{t("stack.level", { level: String(level) })}</h3>
+                            <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-7 gap-y-3 text-[17px] font-semibold sm:text-[21px]">
+                                {items.map((tech) => (
+                                    <li key={tech.icon} className="flex items-center gap-2.5">
+                                        <TechIcon name="" icon={tech.icon} size={24} />
+                                        {tech.name}
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     ))}
                 </div>
+                {/* three things worth knowing, as Apple's environment cards */}
+                <div className="mt-[clamp(4rem,9vw,6rem)]">
+                    <Notes />
+                </div>
+                {/* Apple's floating pill: it rides the bottom of the window through the section and comes to rest under the cards;
+                    the awards show where each skill was used */}
+                <div className="pointer-events-none sticky bottom-5 z-30 mt-10 flex justify-center sm:bottom-6">
+                    <Link href="#awards" className="group/pill pointer-events-auto flex items-center gap-4 rounded-full bg-chip py-1.5 pr-1.5 pl-6 text-[17px] font-semibold ring-1 ring-foreground/5 backdrop-blur-sm backdrop-saturate-150 outline-none focus-visible:focus-ring">
+                        {t("stack.awardsCta")}
+                        <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 ease-(--ease-apple) group-hover/pill:translate-x-0.5">
+                            <CaretRightIcon weight="bold" className="size-4" />
+                        </span>
+                    </Link>
+                </div>
+            </Section>
+
+            {/* ================= PROJECTS ================= */}
+            <Section id="projects" title={t("projects.title")} action={<ChevronLink href="/projects">{t("projects.moreCta")}</ChevronLink>} className="overflow-x-clip">
+                <ProjectGallery projects={featured} more={archived} />
             </Section>
 
             {/* ================= ABOUT ================= */}
@@ -233,22 +257,6 @@ export default async function Home() {
                 </div>
             </section>
         </>
-    );
-}
-
-/** one row of the tech specs table: icon, name, level as five dots */
-function StackRow({ tech, label, aria }: { tech: Tech; label: string; aria: string }) {
-    return (
-        <li className="flex items-center gap-4 py-3.5">
-            <TechIcon name="" icon={tech.icon} size={22} />
-            <span className="flex-1 text-[17px]">{tech.name}</span>
-            <span className="hidden text-sm text-muted-foreground sm:inline">{label}</span>
-            <span role="img" aria-label={aria} className="flex gap-1">
-                {[1, 2, 3, 4, 5].map((dot) => (
-                    <span key={dot} className={cn("size-2 rounded-full", dot <= tech.level ? "bg-foreground" : "bg-foreground/12")} />
-                ))}
-            </span>
-        </li>
     );
 }
 

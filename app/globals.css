@@ -32,6 +32,11 @@
   --color-surface: var(--surface);
   --color-link: var(--link);
   --color-success: var(--success);
+  --color-level-4: var(--level-4);
+  --color-level-3: var(--level-3);
+  --color-level-2: var(--level-2);
+  --color-level-1: var(--level-1);
+  --color-turquoise: var(--turquoise);
   --color-tile: var(--tile);
   --color-tint: var(--tint);
   --color-chip: var(--chip);
@@ -107,6 +112,13 @@
   --accent: oklch(0.971 0.003 286.4);
   --accent-foreground: oklch(0.232 0.004 286.1);
   --success: oklch(0.730 0.194 147.4);
+  /* the stack section's skill level headings */
+  --level-4: oklch(0.6 0.18 45);
+  --level-3: oklch(0.51 0.2 281);
+  --level-2: oklch(0.55 0.2 350);
+  --level-1: oklch(0.55 0.13 150);
+  /* the other skills card (icon and key words), next to the level colors */
+  --turquoise: oklch(0.56 0.1 200);
   /* the dark band between light sections (#272729) */
   --tile: oklch(0.273 0.003 286.1);
   /* translucent gray of round controls (rgba(210,210,215,.64)) */
@@ -161,6 +173,11 @@
   --accent: oklch(0.294 0.004 286.2);
   --accent-foreground: oklch(0.971 0.003 286.4);
   --success: oklch(0.756 0.208 147);
+  --level-4: oklch(0.75 0.17 55);
+  --level-3: oklch(0.72 0.14 281);
+  --level-2: oklch(0.72 0.18 350);
+  --level-1: oklch(0.76 0.17 150);
+  --turquoise: oklch(0.8 0.11 195);
   /* a step above the #121214 bands (#1d1d1f), black is the page itself */
   --tile: oklch(0.232 0.004 286.1);
   --chip: rgb(66 66 69 / 0.72);
@@ -359,6 +376,25 @@
   }
   .story-heading-out {
     animation: story-heading-out 0.35s var(--ease-apple) both;
+  }
+}
+
+/* tied to the scroll position like the value statements on apple.com/apple-arcade: each element fades in
+   while its top climbs from 90% to 75% of the window, and back out on the way up. Browsers without
+   scroll-driven animations just show it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-appear {
+      animation: scroll-appear linear both;
+      animation-timeline: view();
+      animation-range: cover 10vh cover 25vh;
+    }
+  }
+}
+
+@keyframes scroll-appear {
+  from {
+    opacity: 0;
   }
 }
 

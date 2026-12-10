@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,65 +11,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { Separator } from "@/components/ui/separator";
+import { NAV_OFFSET, morph, reducedMotion, useDesktop } from "@/components/home/card-morph";
 import { DeviceFrame } from "@/components/home/device-frame";
 import { TechIcon } from "@/components/tech-icon";
 import type { AppIcon, AwardDetails } from "@/lib/awards";
 import { brandColor, brandLogos } from "@/lib/brand-logos";
 import { devices } from "@/lib/devices";
 import { cn, getSimpleIconsUrl } from "@/lib/utils";
-
-const desktopQuery = "(min-width: 48rem)";
-
-function subscribeDesktop(onChange: () => void) {
-    const query = window.matchMedia(desktopQuery);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-}
-
-/** md and up: the card expands over the grid; below: a bottom drawer */
-function useDesktop() {
-    return useSyncExternalStore(subscribeDesktop, () => window.matchMedia(desktopQuery).matches, () => false);
-}
-
-/** room for the fixed nav when scrolling the panel into view */
-const NAV_OFFSET = 60;
-/** how long the card takes to grow into the panel and back (ms); the card fade delays in `AwardCard` are timed against it */
-const MORPH_DURATION = 500;
-
-/** the clip-path that shows only the `card` part of the `panel`, with the panel's rounded corners */
-function clipTo(card: DOMRect, panel: DOMRect, radius: string) {
-    return `inset(${card.top - panel.top}px ${panel.right - card.right}px ${panel.bottom - card.bottom}px ${card.left - panel.left}px round ${radius})`;
-}
-
-/**
- * Grows the panel out of the card (or shrinks it back): the panel is clipped to the card's box and the clip opens up,
- * so its content never stretches; the section's height follows. The panel is opaque and sits above every other card,
- * so nothing shows through or overlaps it. Resolves when done.
- */
-function morph({ stage, panel, card, collapsedHeight, opening }: { stage: HTMLElement; panel: HTMLElement; card: HTMLElement; collapsedHeight: number; opening: boolean }) {
-    const easing = getComputedStyle(stage).getPropertyValue("--ease-apple").trim() || "ease";
-    const radius = getComputedStyle(panel).borderTopLeftRadius;
-    const panelBox = panel.getBoundingClientRect();
-    const timing: KeyframeAnimationOptions = { duration: MORPH_DURATION, easing, fill: opening ? "none" : "forwards" };
-    // closing plays the same frames backwards, with the same easing
-    const order = <T,>(frames: T[]) => (opening ? frames : frames.reverse());
-
-    const animations = [
-        panel.animate(order([{ clipPath: clipTo(card.getBoundingClientRect(), panelBox, radius) }, { clipPath: `inset(0px 0px 0px 0px round ${radius})` }]), timing),
-        stage.animate(order([{ height: `${collapsedHeight}px` }, { height: `${panel.offsetHeight}px` }]), timing),
-    ];
-
-    // the content arrives once the panel has room for it, and leaves before it shrinks
-    for (const el of panel.querySelectorAll("[data-award-fade]")) {
-        animations.push(
-            el.animate([{ opacity: opening ? 0 : 1 }, { opacity: opening ? 1 : 0 }], opening ? { duration: 300, delay: 180, easing, fill: "backwards" } : { duration: 150, easing, fill: "forwards" }),
-        );
-    }
-
-    return Promise.allSettled(animations.map((animation) => animation.finished)).then(() => animations);
-}
-
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** award cards like Apple's "reasons to buy" grid; a card opens its details across the whole grid, or in a drawer on phones */
 export function Awards({ awards }: { awards: AwardDetails[] }) {
@@ -623,23 +571,23 @@ function AwardPanel({ award, ref, titleRef, onClose }: { award: AwardDetails; re
             onKeyDown={(event) => event.key === "Escape" && onClose()}
             className="relative z-10 rounded-tile bg-card p-8 [grid-area:1/1] lg:p-12"
         >
-            <Button data-award-fade variant="chip" size="icon-xl" onClick={onClose} aria-label={t("close")} className="absolute top-5 right-5">
+            <Button data-morph-fade variant="chip" size="icon-xl" onClick={onClose} aria-label={t("close")} className="absolute top-5 right-5">
                 <XIcon weight="bold" />
             </Button>
 
             <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
                 <div className="flex flex-col items-start gap-6">
-                    <div data-award-fade className="flex flex-col gap-1">
+                    <div data-morph-fade className="flex flex-col gap-1">
                         <TechIcon name="" icon={award.tech} size={56} className="mb-5 size-14" />
                         <p className="text-sm font-semibold text-muted-foreground">{award.unit}</p>
                         <h3 ref={titleRef} id={titleId} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{award.name}</h3>
                         <p className="mt-2 max-w-prose text-[17px] text-muted-foreground text-pretty">{award.summary}</p>
                     </div>
-                    <div data-award-fade className="w-full">
+                    <div data-morph-fade className="w-full">
                         <AwardStats award={award} />
                     </div>
                 </div>
-                <div data-award-fade>
+                <div data-morph-fade>
                     <AwardFacts award={award} wide />
                 </div>
             </div>

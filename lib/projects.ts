@@ -40,7 +40,7 @@ export function usesTech(project: ProjectMetaData, icon: string) {
     return project.techs?.some((tech) => tech.icon === icon) ?? false;
 }
 
-/** every tech from the homepage marquees, in display order */
+/** every tech in the homepage stack section, in config order */
 export function getAllTech() {
-    return [...config.techStack.techStackMarquee1Icons, ...config.techStack.techStackMarquee2Icons];
+    return config.techStack;
 }
