@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { CompassIcon, GearSixIcon } from "@phosphor-icons/react/ssr";
+import { CompassIcon, GearSixIcon, TerminalIcon } from "@phosphor-icons/react/ssr";
 
 import { GlassDock, GlassDockItem, GlassDockSeparator } from "@/components/glassyui/glass-dock";
 import { TechIcon } from "@/components/tech-icon";
@@ -91,6 +91,12 @@ export function Dock() {
                 <GlassDockItem label={t("settings")} active={running("settings")} onClick={() => open("settings")}>
                     <AppIcon className="bg-linear-to-b from-system-gray/70 to-system-gray">
                         <GearSixIcon weight="fill" />
+                    </AppIcon>
+                </GlassDockItem>
+                <GlassDockItem label={t("terminal")} active={running("terminal")} onClick={() => open("terminal")}>
+                    {/* black in both themes, as Terminal's icon is */}
+                    <AppIcon className="bg-black bg-linear-to-b from-system-gray/45 to-transparent">
+                        <TerminalIcon weight="bold" />
                     </AppIcon>
                 </GlassDockItem>
                 <GlassDockSeparator />

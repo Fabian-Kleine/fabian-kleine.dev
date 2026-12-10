@@ -2,8 +2,8 @@
 
 import { createContext, useContext } from "react";
 
-export type AppId = "browser" | "settings";
-export const apps: AppId[] = ["browser", "settings"];
+export type AppId = "browser" | "settings" | "terminal";
+export const apps: AppId[] = ["browser", "settings", "terminal"];
 
 export type Frame = { x: number; y: number; width: number; height: number };
 
@@ -14,6 +14,7 @@ export type Frame = { x: number; y: number; width: number; height: number };
 export const windowKinds: Record<AppId, { zoomable: boolean; resize: "both" | "vertical" }> = {
     browser: { zoomable: true, resize: "both" },
     settings: { zoomable: false, resize: "vertical" },
+    terminal: { zoomable: true, resize: "both" },
 };
 
 /** System Settings' fixed width, in px */
@@ -115,7 +116,7 @@ export function useDesktop() {
     return api;
 }
 
-/** where a window opens: the browser large and centred, settings smaller and to the right of it */
+/** where a window opens: the browser large and centred, settings smaller and to the right of it, the terminal lower left */
 export function initialFrame(app: AppId, width: number, height: number): Frame {
     const top = MENU_BAR_HEIGHT + 16;
     // room for the dock at its default size
@@ -124,6 +125,11 @@ export function initialFrame(app: AppId, width: number, height: number): Frame {
         const w = Math.min(1180, width - 96);
         const h = Math.min(820, height - top - bottom);
         return { x: Math.max(16, Math.round((width - w) / 2) - 40), y: top, width: w, height: h };
+    }
+    if (app === "terminal") {
+        const w = Math.min(720, width - 48);
+        const h = Math.min(460, height - top - bottom);
+        return { x: Math.min(64, width - w - 24), y: Math.max(top, height - bottom - h - 24), width: w, height: h };
     }
     const w = Math.min(SETTINGS_WIDTH, width - 48);
     const h = Math.min(520, height - top - bottom);

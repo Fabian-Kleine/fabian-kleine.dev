@@ -11,6 +11,7 @@ import { Browser } from "./browser";
 import { Dock } from "./dock";
 import { MenuBar } from "./menu-bar";
 import { Settings } from "./settings";
+import { Terminal } from "./terminal";
 import { DesktopWindow } from "./window";
 import {
     accents,
@@ -36,7 +37,7 @@ const readViewport = () => `${window.innerWidth}x${window.innerHeight}`;
 const readServerViewport = () => null;
 
 /**
- * A Mac-style desktop over the whole viewport: a menu bar, windows for the browser and System Settings,
+ * A Mac-style desktop over the whole viewport: a menu bar, windows for the browser, System Settings and the terminal,
  * and the dock. Its controls are swiftcn components (themed through app/swiftcn.css, active while
  * [data-swiftcn] is on the page); the dock, switches and sliders are GlassyUI's, themed through data-lg-theme.
  */
@@ -56,8 +57,9 @@ export function Desktop() {
     const [windows, setWindows] = useState<Record<AppId, WindowState>>(() => ({
         browser: { open: true, minimized: false, maximized: false, frame: null },
         settings: { open: false, minimized: false, maximized: false, frame: null },
+        terminal: { open: false, minimized: false, maximized: false, frame: null },
     }));
-    const [order, setOrder] = useState<AppId[]>(["settings", "browser"]);
+    const [order, setOrder] = useState<AppId[]>(["terminal", "settings", "browser"]);
     const [settings, setSettings] = useState<DesktopSettings>(defaultSettings);
     const [pane, setPane] = useState<PaneId>("appearance");
     const browserReload = useRef<(() => void) | null>(null);
@@ -169,7 +171,7 @@ export function Desktop() {
                         ? apps.map((app) =>
                               windows[app].open ? (
                                   <DesktopWindow key={app} app={app} viewport={viewport} zIndex={order.indexOf(app) + 1}>
-                                      {app === "browser" ? <Browser /> : <Settings />}
+                                      {app === "browser" ? <Browser /> : app === "settings" ? <Settings /> : <Terminal />}
                                   </DesktopWindow>
                               ) : null,
                           )

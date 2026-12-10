@@ -374,7 +374,8 @@
     "apps": {
       "browser": "Browser",
       "settings": "Systemeinstellungen",
-      "github": "GitHub"
+      "github": "GitHub",
+      "terminal": "Terminal"
     },
     "window": {
       "close": "Schließen",
@@ -453,6 +454,121 @@
         "swiftcn": "Über swiftcn",
         "glassyui": "GlassyUI"
       }
+    },
+    "terminal": {
+      "input": "Befehl",
+      "lastLogin": "Letzte Anmeldung: {date} auf ttys000",
+      "welcome": "Willkommen bei fksh. Gib help ein, um zu sehen, was ich kann.",
+      "helpIntro": "Befehle:",
+      "helpHidden": "Es gibt auch ein paar versteckte Befehle. Viel Glück.",
+      "help": {
+        "help": "zeigt diese Liste",
+        "whoami": "wer ist das eigentlich",
+        "ls": "listet einen Ordner (-a zeigt versteckte Dateien)",
+        "cd": "wechselt den Ordner",
+        "cat": "gibt eine Datei aus",
+        "open": "öffnet ein Projekt oder eine Seite dieser Website im Browser",
+        "pwd": "zeigt den aktuellen Ordner",
+        "echo": "gibt Text aus",
+        "date": "zeigt Datum und Uhrzeit",
+        "neofetch": "zeigt Systeminfos, mit Stil",
+        "theme": "wechselt zu hell, dunkel oder automatisch",
+        "lang": "wechselt die Sprache (en, de)",
+        "contact": "nimmt Kontakt auf",
+        "history": "listet deine bisherigen Befehle",
+        "clear": "leert den Bildschirm (oder Strg+L)",
+        "exit": "schließt das Terminal"
+      },
+      "whoami": "Webentwickler aus Deutschland. Baut Dinge fürs Web, meist mit React, Next.js und Shopware.",
+      "levels": {
+        "1": "Grundlagen",
+        "2": "Vertraut",
+        "3": "Erfahren",
+        "4": "Fließend"
+      },
+      "files": {
+        "about": [
+          "Hi, ich bin Fabian.",
+          "Ich bin Webentwickler aus Deutschland und mag klare Oberflächen, schnelle Seiten und gut benannte Variablen.",
+          "Mit cat skills.txt siehst du meinen Stack, mit ls projects, was ich gebaut habe."
+        ],
+        "contact": [
+          "GitHub: github.com/Fabian-Kleine",
+          "Am schnellsten erreichst du mich über das Kontaktformular. Gib contact ein, um es zu öffnen."
+        ],
+        "secret": [
+          "Du hast die geheime Datei gefunden.",
+          "Das Geheimnis: Es gibt keins. Aber du liest offenbar zum Spaß Quellcode, also sollten wir reden.",
+          "Gib hire-me ein."
+        ]
+      },
+      "notFound": "{command}: Datei oder Ordner nicht gefunden: {path}",
+      "notDirectory": "{command}: kein Ordner: {path}",
+      "isDirectory": "cat: {path}: ist ein Ordner",
+      "outsideHome": "cd: Außerhalb des Home-Ordners gibt es nichts. Glaub mir.",
+      "cdProject": "{name} ist ein Projekt, kein Ordner. Versuch open {name}.",
+      "catUsage": "Verwendung: cat [Datei]",
+      "catProject": "{name} ist ein Projekt. Mit open {name} siehst du es im Browser.",
+      "openUsage": "Verwendung: open [Projekt | /Pfad]",
+      "openFile": "Hier gibt es keinen Texteditor. Versuch cat {name}.",
+      "opening": "Öffne {path} im Browser…",
+      "themeUsage": "Verwendung: theme [light | dark | auto] (jetzt: {current})",
+      "themeSet": "Darstellung auf {mode} gestellt.",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "langUsage": "Verwendung: lang [en | de] (jetzt: {current})",
+      "langSame": "Die spreche ich schon.",
+      "langSet": "Wechsle die Sprache…",
+      "contact": "Öffne den Kontaktbereich…",
+      "hireMe": "Ausgezeichnete Entscheidung. Öffne den Kontaktbereich…",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "coffeeLevel": "bedenklich hoch",
+      "notCommand": "fksh: Befehl nicht gefunden: {name}",
+      "sudoUsage": "Verwendung: sudo [Befehl]",
+      "sudoPassword": "[sudo] Passwort für {user}: ********",
+      "sudoDenied": "{user} steht nicht in der sudoers-Datei. Dieser Vorfall wird gemeldet.",
+      "sandwich": "Was? Mach es dir doch selbst.",
+      "sandwichSudo": "Okay.",
+      "make": "make: *** Keine Regel für dieses Ziel. Meintest du make me a sandwich?",
+      "rmSteps": [
+        "Lösche /System…",
+        "Lösche /Users/fabian/projects…",
+        "Lösche node_modules (das kann ein paar Jahre dauern)…",
+        "Lösche das letzte Backup…"
+      ],
+      "rmDone": "Nur ein Scherz. Alles ist noch da.",
+      "rmDenied": "rm: Zugriff verweigert. Dieses Portfolio ist schreibgeschützt.",
+      "vim": "Du steckst jetzt in vim fest. Nur ein Scherz, hier gibt es kein vim, also kommst du diesmal sogar wieder raus.",
+      "nano": "nano ist eine gute Wahl, aber hier gibt es nichts zu bearbeiten.",
+      "emacs": "emacs ist ein großartiges Betriebssystem. Nur ein guter Texteditor fehlt.",
+      "sl": "Du hast sl statt ls getippt. Tschu tschu!",
+      "cowDefault": "Muh. Stell Fabian ein.",
+      "fortunes": [
+        "Es gibt 10 Arten von Menschen: die, die Binär verstehen, und die, die es nicht tun.",
+        "Auf meinem Rechner läuft's. Und jetzt auch auf deinem Desktop.",
+        "Ein guter Programmierer schaut auch in der Einbahnstraße in beide Richtungen.",
+        "99 kleine Bugs im Code. Einen gefixt, neu gebaut, 127 kleine Bugs im Code.",
+        "Der beste Code ist gar kein Code.",
+        "Wochen des Programmierens können Stunden der Planung sparen.",
+        "Es gibt zwei schwere Dinge in der Informatik: Cache-Invalidierung, Namensgebung und Off-by-one-Fehler.",
+        "!false. Lustig, weil wahr."
+      ],
+      "teapot": "Fehler 418: Ich bin eine Teekanne.",
+      "brew": "Homebrew hat kein Bier mehr. Versuch brew coffee.",
+      "npmUsage": "{name}: Der einzige Befehl, den je jemand ausführt, ist {name} install.",
+      "npmSteps": [
+        "⠋ löse Abhängigkeiten auf…",
+        "⠙ lade das halbe Internet herunter…",
+        "1337 Pakete hinzugefügt, 1338 Pakete in 42 s geprüft",
+        "0 Sicherheitslücken gefunden (soweit wir wissen)"
+      ],
+      "gitBlame": "Das war ich. Es ist immer ich.",
+      "gitForce": "Nicht an einem Freitag.",
+      "gitCommit": "[main 1a2b3c4] fix: fix the fix of the previous fix",
+      "gitStatus": "Auf Branch main. Nichts zu committen, Arbeitsverzeichnis sauber. Anders als mein Schreibtisch.",
+      "ping": "Verbindung steht. Immer noch schnell.",
+      "hello": "Hallo! Gib help ein, wenn du Hilfe brauchst.",
+      "shutdown": "Netter Versuch. Dieser Desktop läuft, solange du da bist."
     }
   }
 }

@@ -374,7 +374,8 @@
     "apps": {
       "browser": "Browser",
       "settings": "System Settings",
-      "github": "GitHub"
+      "github": "GitHub",
+      "terminal": "Terminal"
     },
     "window": {
       "close": "Close",
@@ -453,6 +454,121 @@
         "swiftcn": "About swiftcn",
         "glassyui": "GlassyUI"
       }
+    },
+    "terminal": {
+      "input": "Command",
+      "lastLogin": "Last login: {date} on ttys000",
+      "welcome": "Welcome to fksh. Type help to see what I can do.",
+      "helpIntro": "Commands:",
+      "helpHidden": "There are a few hidden commands too. Good luck.",
+      "help": {
+        "help": "show this list",
+        "whoami": "who is this, anyway",
+        "ls": "list a folder (-a shows hidden files)",
+        "cd": "change folder",
+        "cat": "print a file",
+        "open": "open a project or a page of this site in the browser",
+        "pwd": "print the current folder",
+        "echo": "print some text",
+        "date": "print the date and time",
+        "neofetch": "show system info, with style",
+        "theme": "switch to light, dark or auto",
+        "lang": "switch the language (en, de)",
+        "contact": "get in touch",
+        "history": "list the commands you typed",
+        "clear": "clear the screen (or Ctrl+L)",
+        "exit": "close the terminal"
+      },
+      "whoami": "Web developer from Germany. Builds things for the web, mostly with React, Next.js and Shopware.",
+      "levels": {
+        "1": "Basics",
+        "2": "Familiar",
+        "3": "Experienced",
+        "4": "Fluent"
+      },
+      "files": {
+        "about": [
+          "Hi, I'm Fabian.",
+          "I'm a web developer from Germany who likes clean interfaces, fast pages and well-named variables.",
+          "Run cat skills.txt for my stack, or ls projects to see what I've built."
+        ],
+        "contact": [
+          "GitHub: github.com/Fabian-Kleine",
+          "The quickest way to reach me is the contact form. Run contact to open it."
+        ],
+        "secret": [
+          "You found the secret file.",
+          "The secret is: there is no secret. But you clearly read source code for fun, so we should talk.",
+          "Run hire-me."
+        ]
+      },
+      "notFound": "{command}: no such file or directory: {path}",
+      "notDirectory": "{command}: not a directory: {path}",
+      "isDirectory": "cat: {path}: Is a directory",
+      "outsideHome": "cd: there is nothing outside the home folder. Trust me.",
+      "cdProject": "{name} is a project, not a folder. Try open {name}.",
+      "catUsage": "usage: cat [file]",
+      "catProject": "{name} is a project. Run open {name} to see it in the browser.",
+      "openUsage": "usage: open [project | /path]",
+      "openFile": "There's no text editor here. Try cat {name}.",
+      "opening": "Opening {path} in the browser…",
+      "themeUsage": "usage: theme [light | dark | auto] (now: {current})",
+      "themeSet": "Theme set to {mode}.",
+      "light": "Light",
+      "dark": "Dark",
+      "langUsage": "usage: lang [en | de] (now: {current})",
+      "langSame": "Already speaking that one.",
+      "langSet": "Switching language…",
+      "contact": "Opening the contact section…",
+      "hireMe": "Excellent decision. Opening the contact section…",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "coffeeLevel": "dangerously high",
+      "notCommand": "fksh: command not found: {name}",
+      "sudoUsage": "usage: sudo [command]",
+      "sudoPassword": "[sudo] password for {user}: ********",
+      "sudoDenied": "{user} is not in the sudoers file. This incident will be reported.",
+      "sandwich": "What? Make it yourself.",
+      "sandwichSudo": "Okay.",
+      "make": "make: *** No rule to make target. Did you mean make me a sandwich?",
+      "rmSteps": [
+        "Deleting /System…",
+        "Deleting /Users/fabian/projects…",
+        "Deleting node_modules (this may take a few years)…",
+        "Deleting the last backup…"
+      ],
+      "rmDone": "Just kidding. Everything is still here.",
+      "rmDenied": "rm: permission denied. This portfolio is read-only.",
+      "vim": "You are now trapped in vim. Just kidding, there is no vim here, so for once you can't get stuck.",
+      "nano": "nano is a fine choice, but there's nothing here to edit.",
+      "emacs": "emacs is a great operating system. It just lacks a decent text editor.",
+      "sl": "You typed sl instead of ls. Choo choo!",
+      "cowDefault": "Moo. Hire Fabian.",
+      "fortunes": [
+        "There are 10 kinds of people: those who understand binary and those who don't.",
+        "It works on my machine. And now it works on your desktop too.",
+        "A good programmer looks both ways before crossing a one-way street.",
+        "99 little bugs in the code. Take one down, patch it around, 127 little bugs in the code.",
+        "The best code is no code at all.",
+        "Weeks of coding can save you hours of planning.",
+        "There are two hard things in computer science: cache invalidation, naming things and off-by-one errors.",
+        "!false. It's funny because it's true."
+      ],
+      "teapot": "Error 418: I'm a teapot.",
+      "brew": "Homebrew is out of beer. Try brew coffee.",
+      "npmUsage": "{name}: the only command anyone ever runs is {name} install.",
+      "npmSteps": [
+        "⠋ resolving dependencies…",
+        "⠙ downloading half of the internet…",
+        "added 1337 packages, and audited 1338 packages in 42s",
+        "found 0 vulnerabilities (that we know of)"
+      ],
+      "gitBlame": "It was me. It's always me.",
+      "gitForce": "Not on a Friday.",
+      "gitCommit": "[main 1a2b3c4] fix: fix the fix of the previous fix",
+      "gitStatus": "On branch main. Nothing to commit, working tree clean. Unlike my desk.",
+      "ping": "Connection is fine. Still fast.",
+      "hello": "Hi there! Type help if you need a hand.",
+      "shutdown": "Nice try. This desktop stays up as long as you do."
     }
   }
 }
