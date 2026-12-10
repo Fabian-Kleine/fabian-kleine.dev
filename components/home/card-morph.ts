@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /*
- * Shared by the expandable card grids (awards, the stack's notes): on md and up a card grows into a panel over its grid,
+ * Shared by the expandable card grids (specialties, the stack's notes): on md and up a card grows into a panel over its grid,
  * on phones it opens a bottom drawer instead. Elements marked `data-morph-fade` in the panel fade in once it has room.
  */
 

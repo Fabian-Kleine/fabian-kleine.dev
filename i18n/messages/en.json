@@ -9,7 +9,7 @@
     "home": "Overview",
     "projects": "Projects",
     "about": "About",
-    "awards": "Awards",
+    "expertise": "Expertise",
     "contact": "Contact",
     "toggle": "Open menu",
     "theme": "Toggle dark mode",
@@ -25,7 +25,7 @@
     "home": "Overview",
     "projects": "All projects",
     "about": "About",
-    "awards": "Awards",
+    "expertise": "Expertise",
     "projectsGroup": "Projects",
     "actions": "Actions",
     "contact": "Send a message",
@@ -193,7 +193,7 @@
       "title": "The stack.",
       "lead": "{count} technologies I work with, and how well I know each of them.",
       "level": "{level, select, 1 {Basics in} 2 {Familiar with} 3 {Experienced in} other {Fluent in}}",
-      "awardsCta": "Learn more about my skills"
+      "expertiseCta": "Learn more about my skills"
     },
     "notes": {
       "close": "Close",
@@ -258,10 +258,10 @@
         }
       ]
     },
-    "awards": {
-      "eyebrow": "Awards",
-      "title": "Earned, not given.",
-      "lead": "One badge for each technology I've put serious time into. Select a badge to see where it's been used.",
+    "expertise": {
+      "eyebrow": "Expertise",
+      "title": "Where I go deep.",
+      "lead": "The technologies I've put serious time into. Select one to see what I've built with it.",
       "certificationsCaption": "{count, plural, one {# certification} other {# certifications}}",
       "projectsCaption": "{count, plural, one {# project} other {# projects}}",
       "certifications": "Certifications",
@@ -303,7 +303,7 @@
       }
     }
   },
-  "Awards": {
+  "Expertise": {
     "open": "Show details for {name}",
     "close": "Close details",
     "certifications": "Certifications",

@@ -9,7 +9,7 @@
     "home": "Übersicht",
     "projects": "Projekte",
     "about": "Über mich",
-    "awards": "Abzeichen",
+    "expertise": "Schwerpunkte",
     "contact": "Kontakt",
     "toggle": "Menü öffnen",
     "theme": "Dunkelmodus umschalten",
@@ -25,7 +25,7 @@
     "home": "Übersicht",
     "projects": "Alle Projekte",
     "about": "Über mich",
-    "awards": "Abzeichen",
+    "expertise": "Schwerpunkte",
     "projectsGroup": "Projekte",
     "actions": "Aktionen",
     "contact": "Nachricht schreiben",
@@ -193,7 +193,7 @@
       "title": "Der Stack.",
       "lead": "{count} Technologien, mit denen ich arbeite, und wie gut ich sie jeweils kenne.",
       "level": "{level, select, 1 {Grundlagen in} 2 {Vertraut mit} 3 {Erfahren in} other {Versiert in}}",
-      "awardsCta": "Mehr über meine Kenntnisse"
+      "expertiseCta": "Mehr über meine Kenntnisse"
     },
     "notes": {
       "close": "Schließen",
@@ -258,10 +258,10 @@
         }
       ]
     },
-    "awards": {
-      "eyebrow": "Abzeichen",
-      "title": "Verdient, nicht geschenkt.",
-      "lead": "Ein Abzeichen für jede Technologie, in die ich richtig Zeit gesteckt habe. Wähle eins aus, um zu sehen, wo es zum Einsatz kam.",
+    "expertise": {
+      "eyebrow": "Schwerpunkte",
+      "title": "Wo ich in die Tiefe gehe.",
+      "lead": "Die Technologien, in die ich richtig Zeit gesteckt habe. Wähle eine aus, um zu sehen, was ich damit gebaut habe.",
       "certificationsCaption": "{count, plural, one {# Zertifikat} other {# Zertifikate}}",
       "projectsCaption": "{count, plural, one {# Projekt} other {# Projekte}}",
       "certifications": "Zertifikate",
@@ -303,7 +303,7 @@
       }
     }
   },
-  "Awards": {
+  "Expertise": {
     "open": "Details zu {name} anzeigen",
     "close": "Details schließen",
     "certifications": "Zertifikate",

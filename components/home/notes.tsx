@@ -51,7 +51,7 @@ function SkillList({ className }: { className?: string }) {
 
 /**
  * Three cards under the stack that set things straight, like the environment cards on Apple's product pages: an icon,
- * one sentence with its key words in color, and a round plus. Like the awards, a card grows into a panel over the
+ * one sentence with its key words in color, and a round plus. Like the specialties, a card grows into a panel over the
  * three on md and up (`card-morph.ts`), and opens a bottom drawer on phones.
  */
 export function Notes() {

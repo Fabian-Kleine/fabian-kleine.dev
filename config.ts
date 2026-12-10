@@ -13,7 +13,7 @@ interface Config {
     techStack: Tech[];
     certificates: Certificate[];
     /** personal badge shown in the About section */
-    awards: Award[];
+    specialties: Specialty[];
     cookies: {
         /** shows the consent banner for externally hosted project videos; when off, they never load */
         cookieConsent: boolean;
@@ -43,35 +43,35 @@ export interface Certificate {
     validUntil?: string;
 }
 
-export interface Award {
-    /** also keys the translated unit and summary under `Awards.items` in i18n/messages/*.json */
+export interface Specialty {
+    /** also keys the translated unit and summary under `Expertise.items` in i18n/messages/*.json */
     id: string;
     name: string;
     /** SimpleIcons slug used to find the projects built with this technology */
     tech: string;
-    /** shows the certificates issued by this issuer inside the award details */
+    /** shows the certificates issued by this issuer inside the specialty details */
     certificateIssuer?: string;
-    /** project slugs left out of this award even though they use its tech */
+    /** project slugs left out of this specialty even though they use its tech */
     excludeProjects?: string[];
     /** SimpleIcons slugs hidden from "works well with" even though its projects use them */
     excludePartners?: string[];
     /** listed under "works well with" on top of the techs found in its projects */
     extraPartners?: { name: string; icon: string }[];
     /** how its card in the homepage grid looks */
-    card: AwardCardStyle;
+    card: SpecialtyCardStyle;
 }
 
-/** the award cards mix styles like Apple's "reasons to buy" grids: pictures, devices and big figures */
-export type AwardCardStyle =
+/** the specialty cards mix styles like Apple's "reasons to buy" grids: pictures, devices and big figures */
+export type SpecialtyCardStyle =
     /** a big headline on the left, and on the right a phone running off the card's bottom edge with the Wallet app open, the certificates of `certificateIssuer` stacked in it as passes in the brand color */
     | { kind: "certificates"; device: DeviceName }
     /** a headline and a project's screenshot (a slug from `projectsSlugs`) in a device mockup running off the card's edge */
     | { kind: "device"; device: DeviceName; project: string }
-    /** a line from `Awards.taglines.<id>` above a phone running off the card's bottom edge, the brand logo on its blank screen */
+    /** a line from `Expertise.taglines.<id>` above a phone running off the card's bottom edge, the brand logo on its blank screen */
     | { kind: "phone"; device: DeviceName }
     /** the project count as a big gradient figure; `icon` puts the brand icon above it */
     | { kind: "stat"; gradient: "indigo" | "meadow"; icon?: boolean }
-    /** the brand icon above a line from `Awards.taglines.<id>` in the messages */
+    /** the brand icon above a line from `Expertise.taglines.<id>` in the messages */
     | { kind: "feature" }
     /** like the App Store's icon wall: the techs it works with hang from the top as app icons, its own icon below; the techs in `white` (its own included) get white tiles with their logo in color, spread over the wall */
     | { kind: "apps"; white?: string[] };
@@ -153,7 +153,7 @@ export const config: Config = {
             validUntil: "April 2027",
         },
     ],
-    awards: [
+    specialties: [
         {
             id: "shopware",
             name: "Shopware",

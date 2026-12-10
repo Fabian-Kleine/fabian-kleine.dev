@@ -15,16 +15,16 @@ import { NAV_OFFSET, morph, reducedMotion, useDesktop } from "@/components/home/
 import { DeviceFrame } from "@/components/home/device-frame";
 import { StatusBar } from "@/components/home/status-bar";
 import { TechIcon } from "@/components/tech-icon";
-import type { AppIcon, AwardDetails } from "@/lib/awards";
+import type { AppIcon, SpecialtyDetails } from "@/lib/expertise";
 import { brandColor, brandLogos } from "@/lib/brand-logos";
 import { devices } from "@/lib/devices";
 import { cn, getSimpleIconsUrl } from "@/lib/utils";
 
-/** award cards like Apple's "reasons to buy" grid; a card opens its details across the whole grid, or in a drawer on phones */
-export function Awards({ awards }: { awards: AwardDetails[] }) {
+/** specialty cards like Apple's "reasons to buy" grid; a card opens its details across the whole grid, or in a drawer on phones */
+export function Expertise({ specialties }: { specialties: SpecialtyDetails[] }) {
     const isDesktop = useDesktop();
     const [openId, setOpenId] = useState<string | null>(null);
-    // the last opened award: the drawer keeps showing it while it slides out, and its card is the one that morphs
+    // the last opened specialty: the drawer keeps showing it while it slides out, and its card is the one that morphs
     const [lastId, setLastId] = useState<string | null>(null);
     const [closing, setClosing] = useState(false);
     const busy = useRef(false);
@@ -33,8 +33,8 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
     const panelRef = useRef<HTMLDivElement>(null);
     const titleRef = useRef<HTMLHeadingElement>(null);
     const cardRefs = useRef(new Map<string, HTMLButtonElement>());
-    const open = awards.find((award) => award.id === openId);
-    const inDrawer = awards.find((award) => award.id === lastId);
+    const open = specialties.find((specialty) => specialty.id === openId);
+    const inDrawer = specialties.find((specialty) => specialty.id === lastId);
     const panelOpen = !!open && isDesktop;
 
     function show(id: string) {
@@ -96,21 +96,21 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
     }
 
     // five cards fill a three column grid (and a two column one on phones) when the first one spans two columns
-    const wideOnPhone = awards.length % 2 === 1;
-    const wideOnDesktop = awards.length % 3 === 2;
+    const wideOnPhone = specialties.length % 2 === 1;
+    const wideOnDesktop = specialties.length % 3 === 2;
 
     return (
         <>
             {/* the panel and the grid share one cell, so the panel covers the grid exactly and the stage grows with whichever is taller */}
             <div ref={stageRef} className="grid">
-                {panelOpen && <AwardPanel award={open} ref={panelRef} titleRef={titleRef} onClose={hide} />}
+                {panelOpen && <SpecialtyPanel specialty={open} ref={panelRef} titleRef={titleRef} onClose={hide} />}
                 {/* stays mounted under the panel: the cards keep their reveal state, and the panel closes onto them */}
                 <ul ref={gridRef} inert={panelOpen} className="grid grid-cols-2 gap-3 self-start [grid-area:1/1] md:grid-cols-3 md:gap-5">
-                    {awards.map((award, i) => {
-                        const lifted = panelOpen && award.id === lastId;
+                    {specialties.map((specialty, i) => {
+                        const lifted = panelOpen && specialty.id === lastId;
                         return (
                             <li
-                                key={award.id}
+                                key={specialty.id}
                                 data-reveal
                                 data-reveal-delay={i * 80}
                                 className={cn(
@@ -120,16 +120,16 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
                                     lifted && "pointer-events-none relative z-20",
                                 )}
                             >
-                                <AwardCard
-                                    award={award}
+                                <SpecialtyCard
+                                    specialty={specialty}
                                     ref={(el) => {
-                                        if (el) cardRefs.current.set(award.id, el);
-                                        else cardRefs.current.delete(award.id);
+                                        if (el) cardRefs.current.set(specialty.id, el);
+                                        else cardRefs.current.delete(specialty.id);
                                     }}
                                     covered={panelOpen && !closing}
                                     lifted={lifted}
                                     closing={closing}
-                                    onOpen={() => show(award.id)}
+                                    onOpen={() => show(specialty.id)}
                                 />
                             </li>
                         );
@@ -148,8 +148,8 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
                                 <DrawerDescription className="mt-2 text-[15px] text-pretty">{inDrawer.summary}</DrawerDescription>
                             </DrawerHeader>
                             <div className="flex flex-col gap-6 px-4">
-                                <AwardStats award={inDrawer} />
-                                <AwardFacts award={inDrawer} />
+                                <SpecialtyStats specialty={inDrawer} />
+                                <SpecialtyFacts specialty={inDrawer} />
                             </div>
                         </div>
                     )}
@@ -163,39 +163,39 @@ export function Awards({ awards }: { awards: AwardDetails[] }) {
  * `covered`: the panel is open over the grid, so the card is hidden; `lifted`: it is the opened card, which stays above
  * the panel while it fades; `closing`: the panel is shrinking back, the card reappears as it lands.
  */
-function AwardCard({
-    award,
+function SpecialtyCard({
+    specialty,
     ref,
     covered,
     lifted,
     closing,
     onOpen,
 }: {
-    award: AwardDetails;
+    specialty: SpecialtyDetails;
     ref: React.Ref<HTMLButtonElement>;
     covered: boolean;
     lifted: boolean;
     closing: boolean;
     onOpen: () => void;
 }) {
-    const t = useTranslations("Awards");
+    const t = useTranslations("Expertise");
 
     return (
         <button
             ref={ref}
             type="button"
-            aria-label={t("open", { name: award.name })}
+            aria-label={t("open", { name: specialty.name })}
             onClick={onOpen}
             className={cn(
-                "group/award @container relative flex h-full min-h-72 w-full flex-col items-center overflow-hidden rounded-tile bg-card text-center outline-none focus-visible:focus-ring md:min-h-80",
+                "group/specialty @container relative flex h-full min-h-72 w-full flex-col items-center overflow-hidden rounded-tile bg-card text-center outline-none focus-visible:focus-ring md:min-h-80",
                 "transition-opacity duration-300 ease-(--ease-apple) motion-reduce:transition-none",
                 covered && "opacity-0",
                 // on the way back the neighbors appear as the panel uncovers them, the opened card as the panel lands on it
                 closing && (lifted ? "delay-250 duration-250" : "delay-100"),
             )}
         >
-            <CardFace award={award} />
-            <span aria-hidden="true" className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-chip backdrop-blur-md transition-colors group-hover/award:bg-chip-hover md:right-5 md:bottom-5">
+            <CardFace specialty={specialty} />
+            <span aria-hidden="true" className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-chip backdrop-blur-md transition-colors group-hover/specialty:bg-chip-hover md:right-5 md:bottom-5">
                 <PlusIcon weight="bold" className="size-4" />
             </span>
         </button>
@@ -205,24 +205,24 @@ function AwardCard({
 /** gray semibold copy at the top of a picture card, like Apple's */
 const headline = "relative px-6 pt-8 text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:px-10 md:pt-10 md:text-[21px]";
 /** pictures lean in a little on hover */
-const lean = "transition-transform duration-700 ease-(--ease-apple) group-hover/award:scale-[1.03] motion-reduce:transition-none";
+const lean = "transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:scale-[1.03] motion-reduce:transition-none";
 const gradients = { indigo: "text-gradient-indigo", meadow: "text-gradient-meadow" } as const;
 
 /** what a card shows, by its style in config.ts: a picture with a headline, a big gradient figure, a feature line or an icon wall */
-function CardFace({ award }: { award: AwardDetails }) {
-    const t = useTranslations("Awards.cards");
-    const { card } = award;
+function CardFace({ specialty }: { specialty: SpecialtyDetails }) {
+    const t = useTranslations("Expertise.cards");
+    const { card } = specialty;
 
     switch (card.kind) {
         case "certificates":
             return (
-                <span className="flex w-full flex-1" style={{ "--brand": award.color } as React.CSSProperties}>
+                <span className="flex w-full flex-1" style={{ "--brand": specialty.color } as React.CSSProperties}>
                     {/* a big headline on the left, like Apple's Wallet card, its second sentence in the brand color (darkened on white to stay legible) */}
                     <span className="flex min-w-0 flex-1 items-center py-10 pr-2 pl-6 text-left md:pl-10">
                         <span className="font-heading text-[clamp(1.375rem,5cqi,2.5rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance">
                             {t.rich("certificates", {
-                                count: award.certificates.length,
-                                issuer: award.certificateIssuer ?? "",
+                                count: specialty.certificates.length,
+                                issuer: specialty.certificateIssuer ?? "",
                                 accent: (chunks) => <span className="text-[color-mix(in_oklch,var(--brand)_78%,black)] dark:text-(--brand)">{chunks}</span>,
                             })}
                         </span>
@@ -230,7 +230,7 @@ function CardFace({ award }: { award: AwardDetails }) {
                     {/* on the right a phone with the Wallet app open, running off the card's bottom edge */}
                     <span aria-hidden="true" className="relative w-[42%] shrink-0">
                         <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 260px" className={cn("absolute top-8 left-[2%] w-[80%] max-w-64 origin-top md:top-10", lean)}>
-                            <WalletScreen award={award} />
+                            <WalletScreen specialty={specialty} />
                         </DeviceFrame>
                     </span>
                 </span>
@@ -244,18 +244,18 @@ function CardFace({ award }: { award: AwardDetails }) {
                             // the logo stands in for the name; its own box keeps it inline, since Logoforge shows the dark copy with `dark:block`
                             logo: () => (
                                 <span className="inline-block size-[1.2em] align-[-0.25em]">
-                                    <TechIcon name={award.name} icon={award.tech} size={24} className="size-full" />
+                                    <TechIcon name={specialty.name} icon={specialty.tech} size={24} className="size-full" />
                                 </span>
                             ),
-                            count: award.projectCount,
-                            project: award.screenshot?.title ?? "",
+                            count: specialty.projectCount,
+                            project: specialty.screenshot?.title ?? "",
                         })}
                     </p>
                     {/* the device runs off the card's right and bottom edges, like Apple's product shots */}
                     <span aria-hidden="true" className="relative mt-6 w-full flex-1">
-                        {award.screenshot && (
+                        {specialty.screenshot && (
                             <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 70vw, 460px" className={cn("absolute top-0 left-[16%] w-[125%] origin-top-left", lean)}>
-                                <Image src={award.screenshot.src} alt="" fill sizes="(max-width: 768px) 70vw, 460px" className="object-cover object-top" />
+                                <Image src={specialty.screenshot.src} alt="" fill sizes="(max-width: 768px) 70vw, 460px" className="object-cover object-top" />
                             </DeviceFrame>
                         )}
                     </span>
@@ -265,11 +265,11 @@ function CardFace({ award }: { award: AwardDetails }) {
         case "phone":
             return (
                 <>
-                    <p className={headline}>{award.tagline}</p>
+                    <p className={headline}>{specialty.tagline}</p>
                     {/* the phone stands in the middle and runs off the card's bottom edge */}
                     <span aria-hidden="true" className="relative mt-6 w-full flex-1">
                         <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 200px" className={cn("absolute top-0 left-1/2 w-[52%] max-w-60 -translate-x-1/2 origin-top", lean)}>
-                            <PhoneScreen tech={award.tech} />
+                            <PhoneScreen tech={specialty.tech} />
                         </DeviceFrame>
                     </span>
                 </>
@@ -278,34 +278,34 @@ function CardFace({ award }: { award: AwardDetails }) {
         case "stat":
             return (
                 <span className="flex w-full flex-1 flex-col items-center justify-center gap-1 px-6 py-10">
-                    {card.icon && <TechIcon name="" icon={award.tech} size={56} className="mb-3 size-12 md:size-14" />}
-                    <span className="text-[17px] font-semibold text-muted-foreground md:text-[21px]">{award.name}</span>
+                    {card.icon && <TechIcon name="" icon={specialty.tech} size={56} className="mb-3 size-12 md:size-14" />}
+                    <span className="text-[17px] font-semibold text-muted-foreground md:text-[21px]">{specialty.name}</span>
                     {/* sized by the card's width, so long words fit narrow cards */}
                     <span className="font-heading text-[clamp(2rem,16cqi,3.25rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance hyphens-auto">
-                        <span className={gradients[card.gradient]}>{award.caption}</span>
+                        <span className={gradients[card.gradient]}>{specialty.caption}</span>
                     </span>
-                    <span className="mt-1 text-[15px] font-semibold text-muted-foreground md:text-[17px]">{award.unit}</span>
+                    <span className="mt-1 text-[15px] font-semibold text-muted-foreground md:text-[17px]">{specialty.unit}</span>
                 </span>
             );
 
         case "feature":
             return (
                 <span className="flex w-full flex-1 flex-col items-center justify-center gap-6 px-8 pt-10 pb-14">
-                    <TechIcon name="" icon={award.tech} size={80} className={cn("size-16 md:size-20", lean)} />
-                    <p className="text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:text-[21px]">{award.tagline}</p>
+                    <TechIcon name="" icon={specialty.tech} size={80} className={cn("size-16 md:size-20", lean)} />
+                    <p className="text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:text-[21px]">{specialty.tagline}</p>
                 </span>
             );
 
         case "apps":
             return (
                 <>
-                    {/* columns of app icons hang from the card's top, longest in the middle, pointing at the award's own icon; */}
+                    {/* columns of app icons hang from the card's top, longest in the middle, pointing at the specialty's own icon; */}
                     {/* size containment keeps the columns from making the card taller, so they run off its top edge instead */}
                     <span aria-hidden="true" className="flex w-full flex-1 items-end justify-center gap-3 pb-4 [contain:size]">
-                        {wallColumns(award.wall ?? []).map((column, c) => (
+                        {wallColumns(specialty.wall ?? []).map((column, c) => (
                             <span
                                 key={c}
-                                className="flex shrink-0 flex-col gap-3 transition-transform duration-700 ease-(--ease-apple) group-hover/award:translate-x-(--drift-x) group-hover/award:translate-y-(--drift-y) motion-reduce:transition-none"
+                                className="flex shrink-0 flex-col gap-3 transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:translate-x-(--drift-x) group-hover/specialty:translate-y-(--drift-y) motion-reduce:transition-none"
                                 style={
                                     {
                                         marginBottom: `${Math.abs(c - WALL_MIDDLE) * 0.8 + (c % 2) * 0.4}rem`,
@@ -321,10 +321,10 @@ function CardFace({ award }: { award: AwardDetails }) {
                             </span>
                         ))}
                     </span>
-                    {award.app && (
+                    {specialty.app && (
                         <span className="mb-8 flex flex-col items-center gap-2 md:mb-9">
-                            <AppTile app={award.app} large className={cn("size-16 md:size-18", lean)} />
-                            <span className="text-[17px] font-semibold md:text-[19px]">{award.name}</span>
+                            <AppTile app={specialty.app} large className={cn("size-16 md:size-18", lean)} />
+                            <span className="text-[17px] font-semibold md:text-[19px]">{specialty.name}</span>
                         </span>
                     )}
                 </>
@@ -336,7 +336,7 @@ function CardFace({ award }: { award: AwardDetails }) {
 const PASS_STEP = 13;
 
 /** the Wallet app: its title and buttons, then the certificates as a stack of passes, the front one whole */
-function WalletScreen({ award }: { award: AwardDetails }) {
+function WalletScreen({ specialty }: { specialty: SpecialtyDetails }) {
     return (
         // the container is the bare screen, so the units inside are its width (padding on it would be in the card's units)
         <span className="@container absolute inset-0 bg-neutral-100 text-black">
@@ -356,8 +356,8 @@ function WalletScreen({ award }: { award: AwardDetails }) {
                     </span>
                 </span>
                 <span className="relative mt-[4cqi]">
-                    {award.certificates.map((cert, i) => (
-                        <CertificatePass key={cert.file} cert={cert} tech={award.tech} color={award.color} index={i} count={award.certificates.length} />
+                    {specialty.certificates.map((cert, i) => (
+                        <CertificatePass key={cert.file} cert={cert} tech={specialty.tech} color={specialty.color} index={i} count={specialty.certificates.length} />
                     ))}
                 </span>
             </span>
@@ -370,8 +370,8 @@ function WalletScreen({ award }: { award: AwardDetails }) {
  * The passes behind show their top row (the brand mark and the certificate's title), the front one also its fields. They
  * get lighter towards the front and spread out on hover.
  */
-function CertificatePass({ cert, tech, color, index, count }: { cert: AwardDetails["certificates"][number]; tech: string; color: string; index: number; count: number }) {
-    const t = useTranslations("Awards.cards.pass");
+function CertificatePass({ cert, tech, color, index, count }: { cert: SpecialtyDetails["certificates"][number]; tech: string; color: string; index: number; count: number }) {
+    const t = useTranslations("Expertise.cards.pass");
     const depth = count - 1 - index;
     // "Shopware 6 Certified Backend Developer" → "Backend Developer"
     const title = cert.name.includes(" Certified ") ? cert.name.split(" Certified ")[1] : cert.name;
@@ -379,7 +379,7 @@ function CertificatePass({ cert, tech, color, index, count }: { cert: AwardDetai
 
     return (
         <span
-            className="absolute inset-x-0 flex aspect-[1.586] flex-col rounded-[4.5cqi] px-[4cqi] pb-[4cqi] text-white transition-transform duration-700 ease-(--ease-apple) group-hover/award:translate-y-[calc(var(--index)*2.5cqi)] motion-reduce:transition-none"
+            className="absolute inset-x-0 flex aspect-[1.586] flex-col rounded-[4.5cqi] px-[4cqi] pb-[4cqi] text-white transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:translate-y-[calc(var(--index)*2.5cqi)] motion-reduce:transition-none"
             style={
                 {
                     top: `${index * PASS_STEP}cqi`,
@@ -528,10 +528,10 @@ function maskStyle(src: string): React.CSSProperties {
     };
 }
 
-/** the opened award, covering the whole grid; Escape or the close button folds it back into its card */
-function AwardPanel({ award, ref, titleRef, onClose }: { award: AwardDetails; ref: React.Ref<HTMLDivElement>; titleRef: React.Ref<HTMLHeadingElement>; onClose: () => void }) {
-    const t = useTranslations("Awards");
-    const titleId = `award-${award.id}-title`;
+/** the opened specialty, covering the whole grid; Escape or the close button folds it back into its card */
+function SpecialtyPanel({ specialty, ref, titleRef, onClose }: { specialty: SpecialtyDetails; ref: React.Ref<HTMLDivElement>; titleRef: React.Ref<HTMLHeadingElement>; onClose: () => void }) {
+    const t = useTranslations("Expertise");
+    const titleId = `specialty-${specialty.id}-title`;
 
     return (
         <div
@@ -548,27 +548,27 @@ function AwardPanel({ award, ref, titleRef, onClose }: { award: AwardDetails; re
             <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
                 <div className="flex flex-col items-start gap-6">
                     <div data-morph-fade className="flex flex-col gap-1">
-                        <TechIcon name="" icon={award.tech} size={56} className="mb-5 size-14" />
-                        <p className="text-sm font-semibold text-muted-foreground">{award.unit}</p>
-                        <h3 ref={titleRef} id={titleId} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{award.name}</h3>
-                        <p className="mt-2 max-w-prose text-[17px] text-muted-foreground text-pretty">{award.summary}</p>
+                        <TechIcon name="" icon={specialty.tech} size={56} className="mb-5 size-14" />
+                        <p className="text-sm font-semibold text-muted-foreground">{specialty.unit}</p>
+                        <h3 ref={titleRef} id={titleId} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{specialty.name}</h3>
+                        <p className="mt-2 max-w-prose text-[17px] text-muted-foreground text-pretty">{specialty.summary}</p>
                     </div>
                     <div data-morph-fade className="w-full">
-                        <AwardStats award={award} />
+                        <SpecialtyStats specialty={specialty} />
                     </div>
                 </div>
                 <div data-morph-fade>
-                    <AwardFacts award={award} wide />
+                    <SpecialtyFacts specialty={specialty} wide />
                 </div>
             </div>
         </div>
     );
 }
 
-function AwardStats({ award, className }: { award: AwardDetails; className?: string }) {
+function SpecialtyStats({ specialty, className }: { specialty: SpecialtyDetails; className?: string }) {
     return (
         <dl className={cn("grid grid-cols-3 gap-2 text-center", className)}>
-            {award.stats.map((stat) => (
+            {specialty.stats.map((stat) => (
                 <div key={stat.label} className="rounded-card bg-surface px-2 py-4">
                     <dd className="font-heading text-3xl font-semibold tabular-nums">{stat.value}</dd>
                     <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
@@ -579,16 +579,16 @@ function AwardStats({ award, className }: { award: AwardDetails; className?: str
 }
 
 /** certificates, the projects that use the technology and the technologies it is paired with */
-function AwardFacts({ award, wide }: { award: AwardDetails; wide?: boolean }) {
-    const t = useTranslations("Awards");
+function SpecialtyFacts({ specialty, wide }: { specialty: SpecialtyDetails; wide?: boolean }) {
+    const t = useTranslations("Expertise");
 
     return (
         <div className="flex flex-col gap-6">
-            {award.certificates.length > 0 && (
+            {specialty.certificates.length > 0 && (
                 <section className="flex flex-col gap-3">
                     <h4 className="text-[17px] font-semibold">{t("certifications")}</h4>
                     <div className={cn("grid gap-3", wide ? "sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3")}>
-                        {award.certificates.map((cert) => (
+                        {specialty.certificates.map((cert) => (
                             <a
                                 key={cert.file}
                                 href={`/certificats/${cert.file}.png`}
@@ -619,14 +619,14 @@ function AwardFacts({ award, wide }: { award: AwardDetails; wide?: boolean }) {
                 </section>
             )}
 
-            {award.certificates.length > 0 && (award.projects.length > 0 || award.partners.length > 0) && <Separator />}
+            {specialty.certificates.length > 0 && (specialty.projects.length > 0 || specialty.partners.length > 0) && <Separator />}
 
             <div className="grid gap-6 sm:grid-cols-2">
-                {award.projects.length > 0 && (
+                {specialty.projects.length > 0 && (
                     <section className="flex flex-col gap-3">
                         <h4 className="text-[17px] font-semibold">{t("usedIn")}</h4>
                         <ul className="flex flex-col gap-2 text-[15px]">
-                            {award.projects.map((project) => (
+                            {specialty.projects.map((project) => (
                                 <li key={project.title}>
                                     {project.slug ? (
                                         <Link href={`/projects/${project.slug}`} className="text-link hover:underline">{project.title}</Link>
@@ -638,11 +638,11 @@ function AwardFacts({ award, wide }: { award: AwardDetails; wide?: boolean }) {
                         </ul>
                     </section>
                 )}
-                {award.partners.length > 0 && (
+                {specialty.partners.length > 0 && (
                     <section className="flex flex-col gap-3">
                         <h4 className="text-[17px] font-semibold">{t("partners")}</h4>
                         <div className="flex flex-wrap gap-1.5">
-                            {award.partners.map((partner) => (
+                            {specialty.partners.map((partner) => (
                                 <Badge key={partner.icon} variant="secondary" className="h-7 gap-1.5 px-3 text-[13px]">
                                     <TechIcon name="" icon={partner.icon} size={14} />
                                     {partner.name}

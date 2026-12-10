@@ -10,7 +10,7 @@ import { ChevronLink } from "@/components/chevron-link";
 import { Section, container } from "@/components/section";
 import { StatusDot } from "@/components/status-badge";
 import { TechIcon } from "@/components/tech-icon";
-import { Awards } from "@/components/home/awards";
+import { Expertise } from "@/components/home/expertise";
 import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
 import { MapsPhone } from "@/components/home/maps-phone";
@@ -18,7 +18,7 @@ import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
 import ScrollExpand from "@/components/react-bits/scroll-expand";
 import { config } from "@/config";
-import { getAwards } from "@/lib/awards";
+import { getSpecialties } from "@/lib/expertise";
 import { GITHUB_URL } from "@/lib/nav";
 import { getAllTech, getProjects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export default async function Home() {
     const featured = await getProjects(config.projects.featuredProjectsSlugs);
     const archived = projects.filter((p) => !featured.some((f) => f.title === p.title));
     const allTech = getAllTech();
-    const awards = await getAwards();
+    const specialties = await getSpecialties();
     const latest = projects[0];
     const [spotlight] = await getProjects([config.projects.spotlightProjectSlug]);
     const spotlightEyebrow = t("spotlight.eyebrow", { newest: String(spotlight.title === latest.title) });
@@ -132,10 +132,10 @@ export default async function Home() {
                     <Notes />
                 </div>
                 {/* Apple's floating pill: it rides the bottom of the window through the section and comes to rest under the cards;
-                    the awards show where each skill was used */}
+                    the specialties show where each skill was used */}
                 <div className="pointer-events-none sticky bottom-5 z-30 mt-10 flex justify-center sm:bottom-6">
-                    <Link href="#awards" className="group/pill pointer-events-auto flex items-center gap-4 rounded-full bg-chip py-1.5 pr-1.5 pl-6 text-[17px] font-semibold ring-1 ring-foreground/5 backdrop-blur-sm backdrop-saturate-150 outline-none focus-visible:focus-ring">
-                        {t("stack.awardsCta")}
+                    <Link href="#expertise" className="group/pill pointer-events-auto flex items-center gap-4 rounded-full bg-chip py-1.5 pr-1.5 pl-6 text-[17px] font-semibold ring-1 ring-foreground/5 backdrop-blur-sm backdrop-saturate-150 outline-none focus-visible:focus-ring">
+                        {t("stack.expertiseCta")}
                         <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 ease-(--ease-apple) group-hover/pill:translate-x-0.5">
                             <CaretRightIcon weight="bold" className="size-4" />
                         </span>
@@ -151,7 +151,7 @@ export default async function Home() {
             {/* ================= ABOUT ================= */}
             <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} surface>
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-                    {/* monogram in the same liquid metal as the hero and the awards; decorative, the name is the page's h1 */}
+                    {/* monogram in the same liquid metal as the hero and the specialties; decorative, the name is the page's h1 */}
                     <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-tile bg-card ring-1 ring-foreground/5">
                         <div className="font-name-wide text-[clamp(6rem,30vw,9.5rem)] leading-none font-black">
                             <MetallicText text="FK" />
@@ -183,9 +183,9 @@ export default async function Home() {
                 </div>
             </Section>
 
-            {/* ================= AWARDS (a card grid in one surface panel, like Apple's "reasons to buy") ================= */}
-            <Section id="awards" eyebrow={t("awards.eyebrow")} title={t("awards.title")} lead={t("awards.lead")} panel>
-                <Awards awards={awards} />
+            {/* ================= EXPERTISE (a card grid in one surface panel, like Apple's "reasons to buy") ================= */}
+            <Section id="expertise" eyebrow={t("expertise.eyebrow")} title={t("expertise.title")} lead={t("expertise.lead")} panel>
+                <Expertise specialties={specialties} />
             </Section>
 
             {/* ================= CONTACT ================= */}

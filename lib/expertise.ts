@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { getMessages, getTranslations } from "next-intl/server";
-import { config, type Award, type Certificate } from "@/config";
+import { config, type Specialty, type Certificate } from "@/config";
 import { getAllTech, getProjects, usesTech } from "@/lib/projects";
 import { getSimpleIconsUrl } from "@/lib/utils";
 import { brandColor } from "@/lib/brand-logos";
 import type messages from "@/i18n/messages/en.json";
 
-type AwardId = keyof typeof messages.Awards.items;
+type SpecialtyId = keyof typeof messages.Expertise.items;
 
-export interface AwardDetails extends Award {
+export interface SpecialtyDetails extends Specialty {
     unit: string;
     summary: string;
     caption: string;
@@ -62,47 +62,47 @@ function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon
     return { name, icon, color, light: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6, finish };
 }
 
-/** everything the award details dialog shows, resolved on the server */
-export async function getAwards(): Promise<AwardDetails[]> {
-    const t = await getTranslations("Home.awards");
-    const ti = await getTranslations("Awards.items");
-    const { items, taglines }: { items: typeof messages.Awards.items; taglines: Record<string, string> } = (await getMessages()).Awards;
+/** everything the specialty details dialog shows, resolved on the server */
+export async function getSpecialties(): Promise<SpecialtyDetails[]> {
+    const t = await getTranslations("Home.expertise");
+    const ti = await getTranslations("Expertise.items");
+    const { items, taglines }: { items: typeof messages.Expertise.items; taglines: Record<string, string> } = (await getMessages()).Expertise;
     const all = await getProjects();
 
-    return Promise.all(config.awards.map(async (award) => {
-        const id = award.id as AwardId;
+    return Promise.all(config.specialties.map(async (specialty) => {
+        const id = specialty.id as SpecialtyId;
         const item = items[id];
-        const projects = all.filter((p) => usesTech(p, award.tech) && !(p.slug && award.excludeProjects?.includes(p.slug)));
-        const certificates = award.certificateIssuer ? config.certificates.filter((c) => c.issuer === award.certificateIssuer) : [];
-        const partners = [...projects.flatMap((p) => p.techs ?? []), ...(award.extraPartners ?? [])].filter(
+        const projects = all.filter((p) => usesTech(p, specialty.tech) && !(p.slug && specialty.excludeProjects?.includes(p.slug)));
+        const certificates = specialty.certificateIssuer ? config.certificates.filter((c) => c.issuer === specialty.certificateIssuer) : [];
+        const partners = [...projects.flatMap((p) => p.techs ?? []), ...(specialty.extraPartners ?? [])].filter(
             (tech, i, list) =>
-                tech.icon !== award.tech &&
-                !award.excludePartners?.includes(tech.icon) &&
+                tech.icon !== specialty.tech &&
+                !specialty.excludePartners?.includes(tech.icon) &&
                 list.findIndex((other) => other.icon === tech.icon) === i,
         );
         const work = "work" in item ? item.work.map((title) => ({ title })) : [];
-        const [shown] = award.card.kind === "device" ? await getProjects([award.card.project]) : [];
+        const [shown] = specialty.card.kind === "device" ? await getProjects([specialty.card.project]) : [];
         const screenshot = shown && { src: shown.img, title: shown.title };
-        const white = award.card.kind === "apps" ? (award.card.white ?? []) : [];
+        const white = specialty.card.kind === "apps" ? (specialty.card.white ?? []) : [];
         const apps =
-            award.card.kind === "apps"
+            specialty.card.kind === "apps"
                 ? {
-                      app: appIcon({ name: award.name, icon: award.tech }, white.includes(award.tech) ? "white" : "gradient"),
+                      app: appIcon({ name: specialty.name, icon: specialty.tech }, white.includes(specialty.tech) ? "white" : "gradient"),
                       // every third colored tile is one flat color, the rest gradients
                       wall: [...partners, ...getAllTech()]
-                          .filter((tech, i, list) => tech.icon !== award.tech && list.findIndex((other) => other.icon === tech.icon) === i)
+                          .filter((tech, i, list) => tech.icon !== specialty.tech && list.findIndex((other) => other.icon === tech.icon) === i)
                           .map((tech, i) => appIcon(tech, white.includes(tech.icon) ? "white" : i % 3 === 1 ? "flat" : "gradient")),
                   }
                 : {};
         const base = {
-            ...award,
+            ...specialty,
             unit: ti(`${id}.unit`),
             summary: ti(`${id}.summary`),
             certificates,
             partners,
             projects: [...work, ...projects],
             projectCount: projects.length,
-            color: techColor(award.tech),
+            color: techColor(specialty.tech),
             screenshot,
             tagline: taglines[id],
             ...apps,

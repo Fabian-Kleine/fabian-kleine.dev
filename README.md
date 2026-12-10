@@ -17,7 +17,7 @@ The source code of my personal portfolio website, [fabian-kleine.dev](https://fa
 
 - Responsive, Apple-inspired design with light and dark mode
 - Project showcase with detail pages written in MDX
-- Overview of my tech stack, certificates and awards
+- Overview of my tech stack, certificates and areas of expertise
 - English and German
 - Command menu (Cmd/Ctrl+K)
 - Contact form with email notifications
@@ -75,7 +75,7 @@ Local development needs none, since emails are only logged to the console. In pr
 | [app/](app/)             | Pages and server actions                         |
 | [components/](components/) | UI components                                  |
 | [projects/](projects/)   | Project write-ups in MDX, one folder per language |
-| [config.ts](config.ts)   | Which projects appear where, tech stack, awards  |
+| [config.ts](config.ts)   | Which projects appear where, tech stack, expertise |
 | [DESIGN.md](DESIGN.md)   | Design system                                    |
 
 ## License

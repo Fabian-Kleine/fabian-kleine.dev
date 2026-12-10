@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { create } from "zustand";
-import { DesktopIcon, EnvelopeSimpleIcon, FolderIcon, GithubLogoIcon, HouseIcon, MagnifyingGlassIcon, MedalIcon, MoonIcon, SunIcon, TranslateIcon, UserIcon } from "@phosphor-icons/react/ssr";
+import { DesktopIcon, EnvelopeSimpleIcon, FolderIcon, GithubLogoIcon, HouseIcon, MagnifyingGlassIcon, MoonIcon, StarIcon, SunIcon, TranslateIcon, UserIcon } from "@phosphor-icons/react/ssr";
 
 import {
     Command,
@@ -73,7 +73,7 @@ export function CommandMenu({ projects }: { projects: { title: string; route: st
         { label: t("home"), href: "/", icon: HouseIcon },
         { label: t("projects"), href: "/projects", icon: FolderIcon },
         { label: t("about"), href: "/#about", icon: UserIcon },
-        { label: t("awards"), href: "/#awards", icon: MedalIcon },
+        { label: t("expertise"), href: "/#expertise", icon: StarIcon },
     ];
 
     return (
