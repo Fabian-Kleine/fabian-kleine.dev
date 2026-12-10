@@ -34,6 +34,10 @@ Projects are MDX files in [projects/](projects/), one folder per language (`proj
 
 `config.ts` also defines the two tech stack groups (with a 1 to 5 skill level each), certificates and the awards (each award's `card` picks its card style in the homepage grid: a big headline beside an upright iPhone (the mist blue landscape mockup rotated, `iphone-portrait`) with the Wallet app open and the certificates stacked in it as passes drawn in the brand color (the badge PNGs are too small to show large; the details still use them), a device mockup with a project screenshot, a portrait phone (the Galaxy) showing the top of an app (status bar, brand logo, switches in the brand color) under a line from `Awards.taglines`, a gradient stat figure, the brand logo over a line from `Awards.taglines`, or an App Store style wall of app tiles in brand-color gradients or flat brand colors with tinted shadows, plus white tiles for the techs in the card's `white` list (colors from `lib/brand-logos.ts`, else read from the downloaded SVGs); the About section has a metal "FK" monogram).
 
+### Metadata
+
+Every page builds its metadata with `pageMetadata` in [lib/metadata.ts](lib/metadata.ts) (title, description, canonical, Open Graph and Twitter tags), since a page's own `openGraph` replaces its parent's as a whole and drops the inherited image. The share image defaults to the generated [app/opengraph-image.tsx](app/opengraph-image.tsx); project pages use the project's `img`. The site URL comes from `NEXT_PUBLIC_SITE_URL`, defaulting to `https://fabian-kleine.dev`.
+
 ### Key Directories
 
 - [app/](app/): App Router pages and server actions. `app/projects/[slug]` renders MDX project pages.

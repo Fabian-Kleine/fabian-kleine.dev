@@ -12,6 +12,7 @@ import { CommandMenu } from "@/components/command-menu";
 import { RevealOnView } from "@/components/reveal-on-view";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { getProjects } from "@/lib/projects";
+import { pageMetadata, siteName, siteUrl } from "@/lib/metadata";
 
 // fallback for everything that isn't an Apple device (those get SF Pro through the system font stack)
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -25,8 +26,11 @@ const fontScript = `try{if(!/Mac|iPhone|iPad|iPod/.test(navigator.userAgent))doc
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Metadata");
     return {
-        title: t("title"),
-        description: t("description"),
+        metadataBase: siteUrl,
+        applicationName: siteName,
+        authors: [{ name: siteName, url: siteUrl }],
+        creator: siteName,
+        ...(await pageMetadata({ title: t("title"), description: t("description"), path: "/" })),
     };
 }
 

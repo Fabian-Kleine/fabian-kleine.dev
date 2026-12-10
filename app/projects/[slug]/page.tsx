@@ -15,6 +15,7 @@ import { TechIcon } from "@/components/tech-icon";
 import { Button } from "@/components/ui/button";
 import { config } from "@/config";
 import { projectStatus } from "@/lib/project-status";
+import { pageMetadata } from "@/lib/metadata";
 import { getProjects, loadProject } from "@/lib/projects";
 import { cn, shortUrl } from "@/lib/utils";
 
@@ -219,8 +220,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const project = await loadProject(slug, await getLocale());
     if (!project) return {};
     const t = await getTranslations("Metadata");
-    return {
+    return pageMetadata({
         title: t("projectTitle", { title: project.metadata.title }),
         description: project.metadata.description,
-    };
+        path: `/projects/${slug}`,
+        type: "article",
+        image: { url: project.metadata.img, alt: project.metadata.title },
+    });
 }

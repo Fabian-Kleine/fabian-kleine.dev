@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
 import { bentoLayout, ProjectTile, revealDelays } from "@/components/project-tile";
 import { container } from "@/components/section";
 import { getProjects } from "@/lib/projects";
@@ -8,7 +9,13 @@ import { cn } from "@/lib/utils";
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Projects");
     const tm = await getTranslations("Metadata");
-    return { title: tm("projectTitle", { title: t("eyebrow") }) };
+    const projects = await getProjects();
+    const openSource = projects.filter((p) => p.github).length;
+    return pageMetadata({
+        title: tm("projectTitle", { title: t("eyebrow") }),
+        description: `${t("title")} ${t("lead", { total: projects.length, openSource })}`,
+        path: "/projects",
+    });
 }
 
 export default async function Projects() {

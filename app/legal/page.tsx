@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
 import { TypographyH1, TypographyLink, TypographyList } from "@/components/blog/typography";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Legal");
-    return { title: t("metaTitle", { title: t("title") }) };
+    return pageMetadata({ title: t("metaTitle", { title: t("title") }), path: "/legal" });
 }
 
 export default async function LegalPage() {
