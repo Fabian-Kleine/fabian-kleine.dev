@@ -64,13 +64,16 @@ export default async function Home() {
                         <a href="#contact"><StatusDot />{t("hero.available")}</a>
                     </Badge>
                     <p className="hero-in mt-6 type-eyebrow text-muted-foreground" style={{ "--hero-delay": 80 } as React.CSSProperties}>{t("hero.eyebrow")}</p>
-                    <h1 id="hero-title" className="hero-in mt-2 type-hero" style={{ "--hero-delay": 140 } as React.CSSProperties}>Fabian Kleine</h1>
-                    {/* one line, sized to fit phones too, since the metal is drawn as a single line */}
-                    <div className="hero-in mt-1 type-hero" style={{ "--hero-delay": 220, fontSize: "min(clamp(3rem, 9vw, 6rem), 10.5vw)" } as React.CSSProperties}>
-                        <MetallicText text={t("hero.tagline")} />
-                    </div>
-                    <p className="hero-in mt-5 max-w-2xl type-lead text-muted-foreground text-pretty" style={{ "--hero-delay": 320 } as React.CSSProperties}>{t("hero.intro")}</p>
-                    <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ "--hero-delay": 420 } as React.CSSProperties}>
+                    {/* the metal is drawn one line at a time, so phones get the name as two stacked lines */}
+                    <h1 id="hero-title" aria-label="Fabian Kleine" className="hero-in mt-3 type-hero font-name-wide font-black tracking-normal text-[15vw] sm:text-[min(7.2vw,8rem)]" style={{ "--hero-delay": 140 } as React.CSSProperties}>
+                        <span className="flex flex-col items-center leading-[0.9] sm:hidden">
+                            <MetallicText text="FABIAN" />
+                            <MetallicText text="KLEINE" />
+                        </span>
+                        <MetallicText text="FABIAN KLEINE" className="hidden sm:inline-block" />
+                    </h1>
+                    <p className="hero-in mt-5 max-w-2xl type-lead text-muted-foreground text-pretty" style={{ "--hero-delay": 240 } as React.CSSProperties}>{t("hero.intro")}</p>
+                    <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ "--hero-delay": 340 } as React.CSSProperties}>
                         <Button asChild size="xl">
                             <Link href="#projects">{t("hero.viewProjects")}</Link>
                         </Button>
@@ -153,7 +156,7 @@ export default async function Home() {
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
                     {/* monogram in the same liquid metal as the hero and the awards; decorative, the name is the page's h1 */}
                     <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-tile bg-card ring-1 ring-foreground/5">
-                        <div className="font-heading text-[clamp(8rem,30vw,13rem)] leading-none font-bold tracking-[-0.04em]">
+                        <div className="font-name-wide text-[clamp(6rem,30vw,9.5rem)] leading-none font-black">
                             <MetallicText text="FK" />
                         </div>
                     </div>

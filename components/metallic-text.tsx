@@ -32,6 +32,8 @@ export function MetallicText({ text, className }: { text: string; className?: st
 
         // the canvas draws the text at its ink bounds plus 0.12em padding, so the overlay gets the same box
         const measure = () => {
+            // a hidden copy (the hero has one per screen size) gets no canvas until it is shown
+            if (!el.getClientRects().length) return;
             const style = getComputedStyle(el);
             const size = parseFloat(style.fontSize);
             const tracking = parseFloat(style.letterSpacing) || 0;

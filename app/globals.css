@@ -22,6 +22,9 @@
   /* SF Pro on Apple devices, Inter (self-hosted by next/font) everywhere else */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* the name and the initials only; the wide cut is for the hero name */
+  --font-name: var(--font-anybody), var(--font-inter), sans-serif;
+  --font-name-wide: var(--font-anybody-wide), var(--font-anybody), sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --color-background: var(--background);

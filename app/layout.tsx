@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Anybody, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -16,6 +17,10 @@ import { pageMetadata, siteName, siteUrl } from "@/lib/metadata";
 
 // fallback for everything that isn't an Apple device (those get SF Pro through the system font stack)
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// the lettering of the name and the initials (font-name)
+const anybody = Anybody({ subsets: ["latin"], variable: "--font-anybody" });
+// the hero name: weight 900 at width 150, as a static cut since canvas (MetallicText) can't set a width everywhere
+const anybodyWide = localFont({ src: "../assets/fonts/Anybody-Black-Wide.ttf", weight: "900", variable: "--font-anybody-wide" });
 
 // hides [data-reveal] before first paint so content fades in instead of flashing
 const revealScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-reveal','')}catch(e){}`;
@@ -47,7 +52,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
     return (
         // data-scroll-behavior: lets Next switch off the CSS smooth scrolling while it resets the scroll on navigation
-        <html lang={locale} suppressHydrationWarning className={inter.variable} data-scroll-behavior="smooth">
+        <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${anybody.variable} ${anybodyWide.variable}`} data-scroll-behavior="smooth">
             <head>
                 <script dangerouslySetInnerHTML={{ __html: revealScript + fontScript }} />
             </head>
