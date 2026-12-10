@@ -7,8 +7,8 @@ export interface MetallicPaintProps {
   text?: string;
   fontFamily?: string;
   fontWeight?: number | string;
-  /** 'pro' grades the stripes to silver with soft champagne and ice blue fringes, like Apple's "PRO" lettering (local addition) */
-  palette?: 'rainbow' | 'pro';
+  /** 0 to 1: a faint peach glow where the highlights fall off, like Apple's "PRO" lettering (local addition) */
+  warmth?: number;
   /** tracking in em, like CSS letter-spacing (local addition) */
   letterSpacing?: number;
   /** called once the shape is on the GPU, never when WebGL2 is unavailable (local addition) */
@@ -49,7 +49,7 @@ interface Settings {
   rotation: number;
   mouseTilt: number;
   lightMode: boolean;
-  pro: boolean;
+  warmth: number;
   intro: boolean;
   paused: boolean;
   dpr?: number;
@@ -115,7 +115,7 @@ uniform float u_angle;
 uniform vec2 u_tilt;
 uniform float u_reveal;
 uniform float u_light;
-uniform float u_pro; // local addition
+uniform float u_warmth; // local addition
 
 in vec2 v_imageUV;
 
@@ -294,22 +294,12 @@ void main() {
   g *= 1.0 - rim * 0.62;
   b *= 1.0 - rim * 0.58;
 
-  // local addition: the 'pro' palette keeps the stripes but grades their colors, lifting the darks
-  // to graphite and turning the red and blue fringes into soft champagne and ice blue
-  if (u_pro > 0.5) {
-    vec3 c = vec3(r, g, b);
-    float lum = dot(c, vec3(0.3, 0.55, 0.15));
-    float warm = smoothstep(0.0, 0.35, c.r - c.b);
-    float cool = smoothstep(0.0, 0.35, c.b - c.r);
-    lum = mix(0.2, 1.0, pow(clamp(lum, 0.0, 1.0), 0.75));
-    vec3 graded = vec3(lum * 0.985, lum * 0.99, lum);
-    graded = mix(graded, graded * vec3(1.12, 0.86, 0.66) + vec3(0.08, 0.04, 0.0), warm);
-    graded = mix(graded, graded * vec3(0.72, 0.9, 1.12) + vec3(0.0, 0.04, 0.1), cool);
-    graded = mix(graded, graded * 0.6, u_light);
-    r = graded.r;
-    g = graded.g;
-    b = graded.b;
-  }
+  // local addition: a faint peach glow on the mid-bright metal, where a highlight falls off
+  float lum = (r + g + b) / 3.0;
+  float glow = smoothstep(0.35, 0.7, lum) * (1.0 - smoothstep(0.8, 0.97, lum)) * u_warmth;
+  r = mix(r, min(1.0, r * 1.04 + 0.02), glow);
+  g = mix(g, g * 0.985, glow);
+  b = mix(b, b * 0.9, glow);
 
   float pour = u_reveal * 1.25 - 0.1;
   opacity *= smoothstep(1.0 - pour, 1.15 - pour, depth) * smoothstep(0.0, 0.25, u_reveal);
@@ -650,7 +640,7 @@ export default function MetallicPaint({
   fontFamily = 'system-ui, sans-serif',
   fontWeight = 800,
   letterSpacing = 0,
-  palette = 'rainbow',
+  warmth = 0,
   onReady,
   color = '#ffffff',
   backgroundColor = 'transparent',
@@ -696,7 +686,7 @@ export default function MetallicPaint({
       rotation,
       mouseTilt: clamp(mouseTilt, 0, 1.5),
       lightMode,
-      pro: palette === 'pro',
+      warmth: clamp(warmth, 0, 1),
       intro,
       paused,
       dpr
@@ -861,7 +851,7 @@ export default function MetallicPaint({
       gl.uniform2f(uniforms.u_tilt, state.tiltX, state.tiltY);
       gl.uniform1f(uniforms.u_reveal, state.reveal);
       gl.uniform1f(uniforms.u_light, s.lightMode ? 1 : 0);
-      gl.uniform1f(uniforms.u_pro, s.pro ? 1 : 0); // local addition
+      gl.uniform1f(uniforms.u_warmth, s.warmth); // local addition
       const solid = s.back[3] === 1;
       const box = solid || s.back[3] === 0 ? markBox(s) : null;
       if (box && solid) gl.clearColor(s.back[0], s.back[1], s.back[2], 1);

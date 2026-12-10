@@ -79,12 +79,9 @@ export function MetallicText({ text, className }: { text: string; className?: st
                 >
                     <MetallicPaint
                         text={text}
-                        palette="pro"
-                        angle={325}
-                        speed={0.55}
-                        density={1.5}
-                        softness={0.6}
-                        dispersion={0.32}
+                        angle={310}
+                        speed={0.8}
+                        warmth={0.7}
                         fontFamily={box.fontFamily}
                         fontWeight={box.fontWeight}
                         letterSpacing={box.letterSpacing}
