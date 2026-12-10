@@ -79,6 +79,9 @@ export type SpecialtyCardStyle =
 export const config: Config = {
     projects: {
         projectsSlugs: [
+            "swiftcn",
+            "portfolio-apple",
+            "portfolio-tactical",
             "home-dashboard",
             "favorlist",
             "bang-search",
