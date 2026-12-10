@@ -628,8 +628,8 @@ function SpecialtyFacts({ specialty, wide }: { specialty: SpecialtyDetails; wide
                         <ul className="flex flex-col gap-2 text-[15px]">
                             {specialty.projects.map((project) => (
                                 <li key={project.title}>
-                                    {project.slug ? (
-                                        <Link href={`/projects/${project.slug}`} className="text-link hover:underline">{project.title}</Link>
+                                    {project.route ? (
+                                        <Link href={`/projects/${project.route}`} className="text-link hover:underline">{project.title}</Link>
                                     ) : (
                                         <span className="text-foreground/85">{project.title}</span>
                                     )}

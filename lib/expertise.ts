@@ -17,7 +17,7 @@ export interface SpecialtyDetails extends Specialty {
     certificates: Certificate[];
     partners: { name: string; icon: string }[];
     /** professional work from messages first, then the portfolio projects built with this tech */
-    projects: { title: string; slug?: string }[];
+    projects: { title: string; route?: string }[];
     /** portfolio projects built with this tech */
     projectCount: number;
     /** its brand color, for the passes of a "certificates" card */
@@ -100,7 +100,7 @@ export async function getSpecialties(): Promise<SpecialtyDetails[]> {
             summary: ti(`${id}.summary`),
             certificates,
             partners,
-            projects: [...work, ...projects],
+            projects: [...work, ...projects.map((p) => ({ title: p.title, route: p.route }))],
             projectCount: projects.length,
             color: techColor(specialty.tech),
             screenshot,
