@@ -119,6 +119,7 @@ export const config: Config = {
         { name: "MongoDB", icon: "mongodb", level: 2 },
         { name: "PostgreSQL", icon: "postgresql", level: 3 },
         { name: "Python", icon: "python", level: 1 },
+        { name: "Redis", icon: "redis", level: 2 },
         { name: "Shadcn UI", icon: "shadcnui", level: 4 },
         { name: "Bootstrap", icon: "bootstrap", level: 2 },
         { name: "Git", icon: "git", level: 3 },

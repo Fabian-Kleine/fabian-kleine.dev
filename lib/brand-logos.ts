@@ -35,6 +35,7 @@ import { VueLogo } from "@/components/logos/vue";
 import { WordpressLogo } from "@/components/logos/wordpress";
 import { ClaudeLogo } from "@/components/logos/claude";
 import { DockerLogo } from "@/components/logos/docker";
+import RedisIconLogo from "@/components/logos/redis-icon";
 
 type LogoComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, "type"> & { variant?: "color" | "mono"; mode?: "auto" | "light" | "dark"; title?: string }>;
 
@@ -69,6 +70,7 @@ export const brandLogos: Record<string, { Logo: LogoComponent; color: string; mo
     "python": { Logo: PythonLogo as LogoComponent, color: "#3776ab", mono: true, themed: false },
     "react": { Logo: ReactLogo as LogoComponent, color: "#61dafb", mono: true, themed: false },
     "reactrouter": { Logo: ReactRouterLogo as LogoComponent, color: "#ca4245", mono: true, themed: true },
+    "redis": { Logo: RedisIconLogo as LogoComponent, color: "#d82c20", mono: true, themed: true },
     "rollup.js": { Logo: RollupLogo as LogoComponent, color: "#ec4a3f", mono: true, themed: false },
     "shadcnui": { Logo: ShadcnUiLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "storybook": { Logo: StorybookLogo as LogoComponent, color: "#ff4785", mono: true, themed: true },
