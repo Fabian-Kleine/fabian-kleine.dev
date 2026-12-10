@@ -1,64 +1,83 @@
-# fabian-kleine.dev
+<p align="center">
+  <img src="app/icon.png" alt="FK logo" width="96" height="96">
+</p>
 
-![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FFabian-Kleine%2Ffabian-kleine.dev%2Frefs%2Fheads%2Fmain%2Fpackage.json&query=%24.dependencies.next&logo=next.js&logoColor=next.js&label=Next.js)
-[![Repo Language Count](https://img.shields.io/github/languages/count/Fabian-Kleine/fabian-kleine.dev)](https://github.com/Fabian-Kleine/fabian-kleine.dev)
-[![Repo Top Language](https://img.shields.io/github/languages/top/Fabian-Kleine/fabian-kleine.dev)](https://github.com/Fabian-Kleine/fabian-kleine.dev)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![GitHub last commit](https://img.shields.io/github/last-commit/Fabian-Kleine/fabian-kleine.dev)
+<h1 align="center">fabian-kleine.dev</h1>
 
-## ✨ About
+<p align="center">
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FFabian-Kleine%2Ffabian-kleine.dev%2Frefs%2Fheads%2Fmain%2Fpackage.json&query=%24.dependencies.next&logo=next.js&label=Next.js" alt="Next.js version">
+  <img src="https://img.shields.io/github/languages/top/Fabian-Kleine/fabian-kleine.dev" alt="Top language">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/github/last-commit/Fabian-Kleine/fabian-kleine.dev" alt="Last commit">
+</p>
 
-This repository contains the source code for my personal portfolio website, built to showcase my projects, skills, and experience.
+The source code of my personal portfolio website, [fabian-kleine.dev](https://fabian-kleine.dev), where I show my projects, skills and experience.
 
-## ⭐ Features
+## Features
 
-* Visually appealing and responsive design
-* Dark and light mode support
-* MDX support for easy content creation
-* Contact form with email notifications
-* Project Showcase
-* Showcase of Tech Stack
+- Responsive, Apple-inspired design with light and dark mode
+- Project showcase with detail pages written in MDX
+- Overview of my tech stack, certificates and awards
+- English and German
+- Command menu (Cmd/Ctrl+K)
+- Contact form with email notifications
+- Consent banner for third-party content
 
-## 🚀 Tech Stack
+## Tech stack
 
-The primary technologies used in this project include:
+- [Next.js](https://nextjs.org) (App Router) and [React](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com)
+- [MDX](https://mdxjs.com)
+- [next-intl](https://next-intl.dev)
 
-*   **[TypeScript](https://www.typescriptlang.org/)**: Superset of JavaScript adding static types.
-*   **[MDX](https://mdxjs.com/)**: Markdown for the component era. Allows using JSX in Markdown.
-*   **[Tailwind CSS](https:tailwindcss.com)**: Styling the application.
-*   **[Next.js](https://nextjs.org)**: The React Framework
-*   **[Shadcn UI](https://ui.shadcn.com)**: A modern component platform
+## Getting started
 
-## 🏁 Getting Started
+You need [Node.js](https://nodejs.org) 20.9 or newer and [pnpm](https://pnpm.io).
 
-To run this project locally:
+```bash
+git clone https://github.com/Fabian-Kleine/fabian-kleine.dev.git
+cd fabian-kleine.dev
+pnpm install
+pnpm dev
+```
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/Fabian-Kleine/fabian-kleine.dev.git
-    cd fabian-kleine.dev
-    ```
+Then open [http://localhost:3000](http://localhost:3000).
 
-2.  **Install dependencies:**
-    ```bash
-    # Using npm
-    npm install
+### Scripts
 
-    # Or using yarn
-    # yarn install
-    ```
+| Command      | Description                                  |
+| ------------ | -------------------------------------------- |
+| `pnpm dev`   | Start the development server                 |
+| `pnpm build` | Create a production build                    |
+| `pnpm start` | Serve the production build                   |
+| `pnpm lint`  | Run ESLint                                   |
+| `pnpm icons` | Download the SimpleIcons fallback tech logos |
 
-3.  **Run the development server:**
-    ```bash
-    # Using npm
-    npm run dev
+### Environment variables
 
-    # Or using yarn
-    # yarn dev
-    ```
+Local development needs none, since emails are only logged to the console. In production, set these:
 
-4.  Open [http://localhost:3000](http://localhost:3000) (or the specified port) in your browser to see the result.
+| Variable               | Description                                               |
+| ---------------------- | --------------------------------------------------------- |
+| `MAIL_HOST`            | SMTP server                                               |
+| `MAIL_PORT`            | SMTP port                                                 |
+| `MAIL_USER`            | Sender address                                            |
+| `MAIL_PASS`            | SMTP password or token                                    |
+| `CONTACT_INBOX`        | Address that receives contact requests                    |
+| `NEXT_PUBLIC_SITE_URL` | Optional, site URL (default: `https://fabian-kleine.dev`) |
 
-## 📄 License
+## Project structure
 
-Example: This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+| Path                     | Content                                          |
+| ------------------------ | ------------------------------------------------ |
+| [app/](app/)             | Pages and server actions                         |
+| [components/](components/) | UI components                                  |
+| [projects/](projects/)   | Project write-ups in MDX, one folder per language |
+| [config.ts](config.ts)   | Which projects appear where, tech stack, awards  |
+| [DESIGN.md](DESIGN.md)   | Design system                                    |
+
+## License
+
+Licensed under the [MIT License](LICENSE).
