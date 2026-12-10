@@ -17,7 +17,7 @@ export default async function Navbar() {
     return (
         <header className="glass sticky top-0 z-40 border-b border-foreground/8">
             <nav aria-label={t("main")} className="mx-auto flex h-11 max-w-[1024px] items-center justify-between gap-6 px-3 sm:px-4">
-                <Link href="/" className="px-2 font-name text-[15px] font-semibold tracking-[-0.01em]">
+                <Link href="/" className="px-2 text-[15px] font-semibold tracking-[-0.01em]">
                     Fabian Kleine
                 </Link>
 
