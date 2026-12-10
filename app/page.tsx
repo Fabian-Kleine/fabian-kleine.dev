@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { CaretRightIcon, EnvelopeSimpleIcon, GithubLogoIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, EnvelopeSimpleIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,7 @@ import { TechIcon } from "@/components/tech-icon";
 import { Awards } from "@/components/home/awards";
 import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
-import { EuropeMap } from "@/components/home/europe-map";
+import { MapsPhone } from "@/components/home/maps-phone";
 import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
 import ScrollExpand from "@/components/react-bits/scroll-expand";
@@ -214,18 +214,14 @@ export default async function Home() {
                         </div>
                     </div>
 
-                    {/* Apple Maps style location card */}
-                    <figure data-reveal className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-tile bg-surface ring-1 ring-foreground/5">
-                        <EuropeMap label={t("contact.mapLabel")} className="absolute inset-0 size-full scale-125" />
-                        <figcaption className="glass absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/8">
-                            <span className="flex size-9 flex-none items-center justify-center rounded-full bg-foreground text-background">
-                                <MapPinIcon className="size-4.5" />
-                            </span>
-                            <span className="flex flex-col text-left">
-                                <span className="text-[15px] font-semibold">{t("contact.location")}</span>
-                                <span className="text-[13px] text-muted-foreground">{t.rich("contact.localTime", { time: () => <LocalTime /> })}</span>
-                            </span>
-                        </figcaption>
+                    {/* an iPhone that opens Apple Maps on the location as it scrolls into view */}
+                    <figure data-reveal className="mx-auto w-full max-w-80">
+                        <MapsPhone
+                            label={t("contact.mapLabel")}
+                            place={t("contact.mapPlace")}
+                            title={t("contact.location")}
+                            subtitle={t.rich("contact.localTime", { time: () => <LocalTime /> })}
+                        />
                     </figure>
                 </div>
             </section>

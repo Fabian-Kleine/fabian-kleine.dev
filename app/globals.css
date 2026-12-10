@@ -39,6 +39,15 @@
   --color-turquoise: var(--turquoise);
   --color-tile: var(--tile);
   --color-tint: var(--tint);
+  --color-map-water: var(--map-water);
+  --color-map-land: var(--map-land);
+  --color-map-home: var(--map-home);
+  --color-map-border: var(--map-border);
+  --color-map-label: var(--map-label);
+  --color-map-pin: var(--map-pin);
+  --color-map-pin-light: var(--map-pin-light);
+  --color-map-pin-ring: var(--map-pin-ring);
+  --color-map-pin-needle: var(--map-pin-needle);
   --color-chip: var(--chip);
   --color-chip-hover: var(--chip-hover);
   --color-chip-solid: var(--chip-solid);
@@ -89,6 +98,9 @@
   /* the one shadow in the system, for screenshots and media resting on a surface */
   --shadow-product: 3px 5px 30px 0 rgb(0 0 0 / 0.22);
 
+  /* the map marker's lift, as in Apple Maps */
+  --drop-shadow-marker: 0 2px 4px rgb(0 0 0 / 0.3);
+
   --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
@@ -129,6 +141,19 @@
   /* pale blue of the projects bento's tinted tiles, with its own darker muted text for contrast */
   --tint: oklch(0.93 0.035 255);
   --tint-muted: oklch(0.44 0.05 258);
+  /* the location map, in Apple Maps' colors */
+  --map-water: #90daee;
+  --map-land: #f4f2eb;
+  --map-home: #d3ecb5;
+  --map-border: #aaa7b4;
+  --map-label: #1d1d1f;
+  /* the red dropped pin: its color, the lighter top of its disc, the ring around it and the needle on it */
+  --map-pin: #eb4335;
+  --map-pin-light: #ff7c69;
+  --map-pin-ring: #ffffff;
+  --map-pin-needle: #ffffff;
+  /* the contact phone's home screen wallpaper */
+  --wallpaper: linear-gradient(165deg, oklch(0.82 0.08 230) 0%, oklch(0.6 0.13 260) 55%, oklch(0.45 0.14 285) 100%);
   /* brushed graphite with a pale reflection band, for chrome lettering on white */
   --chrome: linear-gradient(180deg, #5b5b60 0%, #1d1d1f 34%, #2c2c2e 49%, #9a9aa0 53%, #3a3a3c 66%, #1d1d1f 100%);
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.5 0.07 55 / 0.35) 47%, oklch(0.52 0.06 220 / 0.4) 51%, oklch(0.48 0.07 300 / 0.3) 55%, transparent 60%);
@@ -156,6 +181,16 @@
 
 /* Apple dark: black canvas, #121214 sections and cards, #1d1d1f tiles, #2997ff links */
 .dark {
+  --map-water: #1f3772;
+  --map-land: #2f3f58;
+  --map-home: #24554f;
+  --map-border: #77819f;
+  --map-label: #ffffff;
+  --map-pin: #e5402f;
+  --map-pin-light: #f8705c;
+  --map-pin-ring: #1b2230;
+  --map-pin-needle: #0b0d12;
+  --wallpaper: linear-gradient(165deg, oklch(0.42 0.09 240) 0%, oklch(0.3 0.11 265) 55%, oklch(0.2 0.08 285) 100%);
   --background: oklch(0 0 0);
   --foreground: oklch(0.971 0.003 286.4);
   --surface: oklch(0.183 0.004 286.0);
@@ -379,6 +414,77 @@
       animation-timeline: view();
       animation-range: cover 10vh cover 25vh;
     }
+  }
+}
+
+/* the contact section's phone (components/home/maps-phone.tsx): once half of it is in view (OpenOnView sets
+   data-state), the Maps app grows out of its icon on the home screen as on iOS (the window scaled down around the
+   icon's center and clipped to the square around it, the icon artwork on top fading into the app), the home screen
+   zooming in behind it; then the marker drops in. Without a state the app is simply open */
+@media (prefers-reduced-motion: no-preference) {
+  .maps-phone :is(.maps-home, .maps-window) {
+    transform-origin: var(--icon-x) var(--icon-y);
+  }
+  .maps-phone[data-state="closed"] {
+    .maps-window {
+      scale: 0.16;
+      clip-path: inset(calc(var(--icon-y) - 50cqi) 0 calc(var(--screen-h) - var(--icon-y) - 50cqi) 0 round 22.5cqi);
+    }
+    .maps-icon {
+      opacity: 1;
+    }
+    .maps-pin {
+      opacity: 0;
+    }
+  }
+  .maps-phone[data-state="open"] {
+    .maps-home {
+      animation: maps-home 0.4s var(--ease-apple) 0.3s both;
+    }
+    .maps-window {
+      animation: maps-window 0.4s var(--ease-apple) 0.3s both;
+    }
+    .maps-icon {
+      animation: maps-icon 0.4s linear 0.3s both;
+    }
+    .maps-pin {
+      animation: maps-pin 0.4s var(--ease-apple) 0.6s both;
+    }
+  }
+}
+
+@keyframes maps-home {
+  to {
+    scale: 1.15;
+    filter: blur(3px);
+  }
+}
+
+@keyframes maps-window {
+  from {
+    scale: 0.16;
+    clip-path: inset(calc(var(--icon-y) - 50cqi) 0 calc(var(--screen-h) - var(--icon-y) - 50cqi) 0 round 22.5cqi);
+  }
+  to {
+    scale: 1;
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes maps-icon {
+  0% {
+    opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes maps-pin {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
   }
 }
 

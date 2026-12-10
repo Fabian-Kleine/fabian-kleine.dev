@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ArrowUpRightIcon, BatteryFullIcon, CellSignalFullIcon, DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, WifiHighIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, XIcon } from "@phosphor-icons/react/ssr";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } f
 import { Separator } from "@/components/ui/separator";
 import { NAV_OFFSET, morph, reducedMotion, useDesktop } from "@/components/home/card-morph";
 import { DeviceFrame } from "@/components/home/device-frame";
+import { StatusBar } from "@/components/home/status-bar";
 import { TechIcon } from "@/components/tech-icon";
 import type { AppIcon, AwardDetails } from "@/lib/awards";
 import { brandColor, brandLogos } from "@/lib/brand-logos";
@@ -406,37 +407,6 @@ function PassField({ label, value }: { label: string; value: string }) {
         <span className="flex flex-col">
             <span className="text-[2.8cqi] font-semibold tracking-wide text-white/70 uppercase">{label}</span>
             <span className="text-[4.4cqi] font-semibold">{value}</span>
-        </span>
-    );
-}
-
-/**
- * a phone's status bar in screen-width units, for the drawn app screens: the time and icons at its ends, or with `island`
- * each centered beside the iPhone's Dynamic Island (which spans the middle 31% of the screen), like iOS
- */
-function StatusBar({ island, className }: { island?: boolean; className?: string }) {
-    const icons = (
-        <span className="flex items-center gap-[1.5cqi]">
-            <CellSignalFullIcon weight="fill" className="size-[5.5cqi]" />
-            <WifiHighIcon weight="bold" className="size-[5.5cqi]" />
-            <BatteryFullIcon weight="fill" className="size-[7cqi]" />
-        </span>
-    );
-
-    return (
-        <span className={cn("flex shrink-0 items-center text-[5.5cqi] font-semibold", !island && "justify-between", className)}>
-            {island ? (
-                <>
-                    <span className="flex flex-1 justify-center">9:41</span>
-                    <span className="w-[31cqi] shrink-0" />
-                    <span className="flex flex-1 justify-center">{icons}</span>
-                </>
-            ) : (
-                <>
-                    9:41
-                    {icons}
-                </>
-            )}
         </span>
     );
 }

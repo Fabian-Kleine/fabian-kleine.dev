@@ -280,7 +280,27 @@
       "github": "Find me on GitHub",
       "location": "Niederrhein, Germany",
       "localTime": "It's <time></time> here.",
-      "mapLabel": "Map of Europe with a pin on the Niederrhein region in Germany, where I live"
+      "mapLabel": "Map of Europe with a pin on the Niederrhein region in Germany, where I live",
+      "mapPlace": "Niederrhein",
+      "apps": {
+        "calendar": "Calendar",
+        "photos": "Photos",
+        "camera": "Camera",
+        "mail": "Mail",
+        "clock": "Clock",
+        "weather": "Weather",
+        "maps": "Maps",
+        "notes": "Notes",
+        "reminders": "Reminders",
+        "wallet": "Wallet",
+        "appStore": "App Store",
+        "settings": "Settings",
+        "phone": "Phone",
+        "safari": "Safari",
+        "messages": "Messages",
+        "music": "Music",
+        "search": "Search"
+      }
     }
   },
   "Awards": {

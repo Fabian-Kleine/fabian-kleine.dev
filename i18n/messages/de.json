@@ -280,7 +280,27 @@
       "github": "Zu GitHub",
       "location": "Niederrhein, Deutschland",
       "localTime": "Hier ist es <time></time> Uhr.",
-      "mapLabel": "Europakarte mit einer Markierung am Niederrhein in Deutschland, wo ich wohne"
+      "mapLabel": "Europakarte mit einer Markierung am Niederrhein in Deutschland, wo ich wohne",
+      "mapPlace": "Niederrhein",
+      "apps": {
+        "calendar": "Kalender",
+        "photos": "Fotos",
+        "camera": "Kamera",
+        "mail": "Mail",
+        "clock": "Uhr",
+        "weather": "Wetter",
+        "maps": "Karten",
+        "notes": "Notizen",
+        "reminders": "Erinnerungen",
+        "wallet": "Wallet",
+        "appStore": "App Store",
+        "settings": "Einstellungen",
+        "phone": "Telefon",
+        "safari": "Safari",
+        "messages": "Nachrichten",
+        "music": "Musik",
+        "search": "Suchen"
+      }
     }
   },
   "Awards": {

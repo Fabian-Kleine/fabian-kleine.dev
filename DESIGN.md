@@ -583,6 +583,8 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 - **Footer at 12px.** The footer uses fine print throughout, as apple.com does, rather than the 17px dense-link columns.
 - **Inter fallback without `ss03`.** In Inter, `ss03` switches to round quotes and commas, not a rounder "a", so only the tracking and line-height nudges are applied, and only on non-Apple platforms (`html[data-font="inter"]`).
 
+- **Apple Maps phone.** The contact section shows an iPhone on its home screen (a gradient wallpaper, `--wallpaper`, and app tiles in flat or gradient colors from Tailwind's palette) that opens the Maps app once it is half in view. The map uses Apple Maps' water, land, green (Germany) and border colors in light and dark (the `--map-*` tokens) and its red dropped pin (`--map-pin*`, `drop-shadow-marker`), instead of the neutral palette. Nowhere else.
+
 ### Token mapping
 
 | Guide | Site |
@@ -603,8 +605,8 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 
 ### Rules the code follows
 
-- Blue means clickable. Non-interactive accents (level dots, progress, timeline, icons in lists, map pin) use `foreground` or `muted-foreground`.
-- No decorative gradients behind heroes. Gradients are allowed only as functional masks or image scrims, and as the award cards' gradient figures and app tiles.
+- Blue means clickable. Non-interactive accents (level dots, progress, timeline, icons in lists, the location caption's pin) use `foreground` or `muted-foreground`.
+- No decorative gradients behind heroes. Gradients are allowed only as functional masks or image scrims, and as the award cards' gradient figures and app tiles, and inside the contact phone's screen.
 - One shadow (`shadow-product`), on imagery only. Floating panels get `glass` and a hairline ring instead. The one functional exception is the image comparison handle, which keeps a small shadow so it stays visible over any image. The award wall's app tiles are the one decorative exception (see above).
 - No weight 500 (`font-medium`). Use 400 or 600.
 - Light and dark sections alternate instead of border lines between sections.

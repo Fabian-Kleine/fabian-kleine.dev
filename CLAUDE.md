@@ -69,6 +69,8 @@ Light and dark mode via `next-themes` (`defaultTheme="system"`), toggled in the 
 
 ### Motion
 
+The contact section's [MapsPhone](components/home/maps-phone.tsx) is an iPhone on its home screen that opens Apple Maps once when half of it is in view, the app growing out of its icon; [OpenOnView](components/home/open-on-view.tsx) sets its `data-state` and the `maps-*` animations in `globals.css` play it; without JS or with reduced motion the app is simply open. The status bar of the drawn phone screens (this phone and the award cards' Wallet and Galaxy phones) is shared in [status-bar.tsx](components/home/status-bar.tsx) and shows the current time in Germany, as a phone writes it.
+
 Two React Bits components (registry `@react-bits` in `components.json`) live in [components/react-bits/](components/react-bits/), with local edits marked `local addition`. `MetallicPaint` (WebGL2 liquid metal, with a local `warmth` that adds a faint peach glow where the highlights fall off) is used through [components/metallic-text.tsx](components/metallic-text.tsx), which keeps the real text in the DOM and falls back to `text-chrome` without WebGL2; it draws one line only. `ScrollExpand` drives the homepage spotlight on md and up (the project set by `config.projects.spotlightProjectSlug`, which may also be featured; its eyebrow reads "Newest project" only when it is the newest); phones get a plain image.
 
 On project pages the write-up shares the tech specs' columns on large screens: its heading ([StoryHeading](components/project/story-heading.tsx)) sits sticky on the left and swaps to the name of the top-level section being read (the article's `h2`s, i.e. `#` in the MDX), while screen readers keep the fixed title.
