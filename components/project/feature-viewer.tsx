@@ -15,6 +15,7 @@ import {
     XIcon,
 } from "@phosphor-icons/react/ssr";
 import { DeviceFrame } from "@/components/home/device-frame";
+import { GlassPhoneDuo } from "@/components/glassyui/glass-phone-duo";
 import { Button } from "@/components/ui/button";
 import {
     INTRO_MS,
@@ -36,6 +37,9 @@ const icons: Record<FeatureIcon, typeof MapPinAreaIcon> = {
     "cursor-text": CursorTextIcon,
     database: DatabaseIcon,
 };
+
+/** width to height of the folding phone's box (`.lg-phone-duo-body` in its stylesheet) */
+const FOLD_ASPECT = 220 / 178;
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -128,7 +132,18 @@ function Slide({
                 shown ? "visible opacity-100" : "invisible opacity-0",
             )}
         >
-            {Icon ? (
+            {shot.fold ? (
+                // closed while hidden, so it unfolds from its cover each time the slide comes in
+                <GlassPhoneDuo
+                    screenSrc={shot.fold.screen}
+                    coverSrc={shot.fold.cover}
+                    screenAlt={alt}
+                    coverAlt={alt}
+                    open={shown}
+                    className="flex-none"
+                    style={{ width: `min(100cqw, 100cqh * ${FOLD_ASPECT})` }}
+                />
+            ) : Icon ? (
                 <div className="flex flex-col items-center gap-[4cqh] text-center">
                     <Icon aria-hidden className="size-[min(40cqw,40cqh)] text-primary" />
                     {shot.caption && <p className="type-title text-primary">{shot.caption}</p>}

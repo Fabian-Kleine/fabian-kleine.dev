@@ -23,13 +23,27 @@ export const devices = {
         height: 2540,
         screen: { x: 416, y: 276, width: 3026, height: 1988 },
     },
+    // a second laptop for the feature viewers, so not every project shows the same MacBook
+    "macbook-air": {
+        src: "/devices/macbook-air-15-sky-blue.png",
+        width: 3540,
+        height: 2300,
+        screen: { x: 329, y: 218, width: 2880, height: 1864 },
+    },
     "ipad-mini": {
         src: "/devices/ipad-mini-starlight.png",
         width: 2576,
         height: 1772,
         screen: { x: 131, y: 131, width: 2314, height: 1510 },
     },
-    // portrait phone for the award cards; the screen was cut out of the original render, the punch-hole camera stays
+    // the same iPad mini in midnight, for black tiles
+    "ipad-mini-midnight": {
+        src: "/devices/ipad-mini-midnight.png",
+        width: 2576,
+        height: 1772,
+        screen: { x: 131, y: 131, width: 2314, height: 1510 },
+    },
+    // portrait phone for the award cards and feature viewers; the screen was cut out of the original render, the punch-hole camera stays
     galaxy: {
         src: "/devices/galaxy-s25-plus-navy.png",
         width: 1326,
@@ -39,6 +53,13 @@ export const devices = {
     // the mist blue iPhone turned upright (rotated losslessly), for the certificates award card
     "iphone-portrait": {
         src: "/devices/iphone-17-mist-blue-portrait.png",
+        width: 1350,
+        height: 2760,
+        screen: { x: 72, y: 68, width: 1206, height: 2622, radius: 190 },
+    },
+    // the burgundy iPhone 18 Pro upright, so the feature viewers' phones vary
+    "iphone-18-pro-portrait": {
+        src: "/devices/iphone-18-pro-burgundy-portrait.png",
         width: 1350,
         height: 2760,
         screen: { x: 72, y: 68, width: 1206, height: 2622, radius: 190 },

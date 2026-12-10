@@ -20,6 +20,11 @@ export interface FeatureShot {
     img?: Themed;
     /** the device whose screen shows the video or screenshot (see lib/devices.ts); without one it stands on its own */
     device?: DeviceName;
+    /**
+     * a folding phone (GlassyUI's GlassPhoneDuo) in place of the other media: it opens from its cover to the
+     * inner display whenever the slide is shown. `screen` is landscape at 2670×1878, `cover` portrait at 1398×2034.
+     */
+    fold?: { screen: string; cover: string };
 }
 
 /** a feature of the project page's feature viewer */

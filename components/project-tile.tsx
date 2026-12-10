@@ -19,7 +19,7 @@ type Tone = "light" | "dark" | "tint";
 /** screenshot inset and running off the bottom, cropped into the bottom right corner, or on a device's screen */
 type Media = "inset" | "corner" | "device";
 /** the mockups a tile can show its screenshot on; the iPads stand centered and run off the bottom edge */
-type TileDevice = Extract<DeviceName, "macbook-pro" | "ipad-mini" | "ipad-pro">;
+type TileDevice = Extract<DeviceName, "macbook-pro" | "ipad-mini" | "ipad-mini-midnight" | "ipad-pro">;
 
 export type BentoCell = {
     /** columns of the 12-column grid from lg up */
@@ -39,8 +39,8 @@ const rows: BentoCell[][] = [
     ],
     [
         { span: 4, tone: "light", media: "corner" },
-        // starlight iPad on black, where its light bezel stands out
-        { span: 4, tone: "dark", media: "device", device: "ipad-mini" },
+        // a black tile gets a dark device, the midnight iPad mini
+        { span: 4, tone: "dark", media: "device", device: "ipad-mini-midnight" },
         { span: 4, tone: "light", media: "corner" },
     ],
     [
@@ -50,7 +50,6 @@ const rows: BentoCell[][] = [
     [
         { span: 4, tone: "light", media: "corner" },
         { span: 4, tone: "dark", media: "corner" },
-        // space black iPad on white, never on a black tile where it would disappear
         { span: 4, tone: "light", media: "device", device: "ipad-pro" },
     ],
 ];
