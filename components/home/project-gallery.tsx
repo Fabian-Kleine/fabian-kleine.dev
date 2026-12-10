@@ -111,7 +111,8 @@ export async function ProjectGallery({ projects, more }: { projects: Project[]; 
                         const href = `/projects/${project.route}`;
                         const screen = (
                             <DeviceFrame device={device} flip={flip} sizes="(min-width: 768px) 620px, 78vw">
-                                <Image src={project.img} alt="" fill sizes="(min-width: 768px) 620px, 78vw" className="object-cover object-top" />
+                                {/* the original file, like the other slides: the optimizer's resized, recompressed copy looks soft and washed out */}
+                                <Image src={project.img} alt="" fill unoptimized className="object-cover object-top" />
                             </DeviceFrame>
                         );
                         return (
