@@ -177,15 +177,6 @@
     "spotlight": {
       "eyebrow": "{newest, select, true {Newest project} other {In the spotlight}}"
     },
-    "numbers": {
-      "eyebrow": "At a glance",
-      "title": "A team of one. Real output.",
-      "projects": "Projects shipped",
-      "tech": "Technologies in the stack",
-      "certifications": "Shopware 6 certifications",
-      "openSource": "Open source projects",
-      "live": "{live} of {total} projects are live right now."
-    },
     "projects": {
       "title": "Featured projects.",
       "moreTitle": "And more.",

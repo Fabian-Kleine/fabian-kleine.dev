@@ -5,7 +5,6 @@ import { CaretRightIcon, EnvelopeSimpleIcon, GithubLogoIcon, MapPinIcon } from "
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import ContactDialog from "@/components/contact-dialog";
 import { ChevronLink } from "@/components/chevron-link";
 import { Section, container } from "@/components/section";
@@ -14,7 +13,6 @@ import { TechIcon } from "@/components/tech-icon";
 import { Awards } from "@/components/home/awards";
 import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
-import { CountUp } from "@/components/home/count-up";
 import { EuropeMap } from "@/components/home/europe-map";
 import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
@@ -38,15 +36,6 @@ export default async function Home() {
     const latest = projects[0];
     const [spotlight] = await getProjects([config.projects.spotlightProjectSlug]);
     const spotlightEyebrow = t("spotlight.eyebrow", { newest: String(spotlight.title === latest.title) });
-    const live = projects.filter((p) => p.demo).length;
-    const openSource = projects.filter((p) => p.github).length;
-
-    const numbers = [
-        { value: projects.length, label: t("numbers.projects") },
-        { value: allTech.length, label: t("numbers.tech") },
-        { value: config.certificates.length, label: t("numbers.certifications") },
-        { value: openSource, label: t("numbers.openSource") },
-    ];
 
     /* the stack as one statement per skill level, the strongest first */
     const stack = config.techStack;
@@ -112,7 +101,7 @@ export default async function Home() {
                     </div>
                 </ScrollExpand>
                 {/* phones get a plain framed picture, a portrait crop of a screenshot would hide most of it */}
-                <div className={cn(container, "flex flex-col items-center gap-4 pb-[clamp(4.5rem,11vw,8rem)] text-center md:hidden")}>
+                <div className={cn(container, "flex flex-col items-center gap-4 text-center md:hidden")}>
                     <Image src={spotlight.img} alt={spotlight.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-card object-cover shadow-product ring-1 ring-foreground/10" />
                     <p className="mt-4 type-eyebrow text-muted-foreground">{spotlightEyebrow}</p>
                     <h2 className="type-title">{spotlight.title}</h2>
@@ -120,22 +109,6 @@ export default async function Home() {
                     <SpotlightLinks project={spotlight} />
                 </div>
             </section>
-
-            {/* ================= NUMBERS ================= */}
-            <Section id="glance" eyebrow={t("numbers.eyebrow")} title={t("numbers.title")} center dark>
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-12 text-center lg:grid-cols-4">
-                    {numbers.map((item, i) => (
-                        <div key={item.label} data-reveal data-reveal-delay={i * 90} className="flex flex-col-reverse items-center gap-2">
-                            <dt className="max-w-[12rem] text-[17px] text-muted-foreground">{item.label}</dt>
-                            <dd className="type-stat"><CountUp to={item.value} delay={i * 120} /></dd>
-                        </div>
-                    ))}
-                </dl>
-                <div data-reveal className="mx-auto mt-16 flex max-w-md flex-col items-center gap-3 text-center">
-                    <Progress value={(live / projects.length) * 100} className="h-1.5 bg-foreground/15" aria-label={t("numbers.live", { live, total: projects.length })} />
-                    <p className="text-sm text-muted-foreground">{t("numbers.live", { live, total: projects.length })}</p>
-                </div>
-            </Section>
 
             {/* ================= STACK ================= */}
             <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center>

@@ -284,16 +284,6 @@
   letter-spacing: 0.011em;
 }
 
-/* the big numbers in "by the numbers" */
-@utility type-stat {
-  font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 5rem);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: calc(-0.015em + var(--display-nudge, 0em));
-  font-variant-numeric: tabular-nums;
-}
-
 /* polished metal lettering (Apple "PRO"), also the fallback of MetallicText without WebGL2; put it on an inline span */
 @utility text-chrome {
   background-image: var(--chrome-sheen), var(--chrome);

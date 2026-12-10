@@ -177,15 +177,6 @@
     "spotlight": {
       "eyebrow": "{newest, select, true {Neuestes Projekt} other {Im Fokus}}"
     },
-    "numbers": {
-      "eyebrow": "Auf einen Blick",
-      "title": "Ein Ein-Mann-Team. Echte Ergebnisse.",
-      "projects": "Projekte umgesetzt",
-      "tech": "Technologien im Stack",
-      "certifications": "Shopware-6-Zertifikate",
-      "openSource": "Open-Source-Projekte",
-      "live": "{live} von {total} Projekten sind gerade live."
-    },
     "projects": {
       "title": "Ausgewählte Projekte",
       "moreTitle": "Und noch mehr.",
