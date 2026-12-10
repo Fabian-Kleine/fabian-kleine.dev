@@ -349,5 +349,110 @@
         "summary": "Mein Standard fürs Styling, im Einsatz in fast jedem Projekt. Zusammen mit Shadcn UI bekomme ich barrierearme Komponenten, die als Quellcode in meinem Projekt liegen und sich an jedes Design anpassen lassen."
       }
     }
+  },
+  "Desktop": {
+    "title": "Schreibtisch",
+    "description": "Mein Portfolio auf einem Schreibtisch im Mac-Stil, gebaut mit swiftcn und GlassyUI.",
+    "label": "Schreibtisch",
+    "menu": {
+      "system": "Fabian Kleine",
+      "about": "Über diesen Schreibtisch",
+      "settings": "Systemeinstellungen …",
+      "exit": "Zurück zur Website",
+      "desktop": "Schreibtisch",
+      "aboutApp": "Über {app}",
+      "quitApp": "{app} beenden",
+      "file": "Ablage",
+      "closeWindow": "Fenster schließen",
+      "view": "Darstellung",
+      "reload": "Seite neu laden",
+      "openInTab": "In neuem Tab öffnen",
+      "window": "Fenster",
+      "minimize": "Im Dock ablegen",
+      "zoom": "Zoomen"
+    },
+    "apps": {
+      "browser": "Browser",
+      "settings": "Systemeinstellungen",
+      "github": "GitHub"
+    },
+    "window": {
+      "close": "Schließen",
+      "minimize": "Im Dock ablegen",
+      "zoom": "Zoomen",
+      "resize": "Fenstergröße ändern"
+    },
+    "browser": {
+      "back": "Zurück",
+      "forward": "Vorwärts",
+      "reload": "Neu laden",
+      "openInTab": "In neuem Tab öffnen",
+      "address": "Adresse",
+      "placeholder": "Seite von fabian-kleine.dev eingeben",
+      "blockedTitle": "Diese Seite kann hier nicht geöffnet werden",
+      "blockedText": "Dieser Browser öffnet nur fabian-kleine.dev. {host} kann stattdessen in einem neuen Tab geöffnet werden.",
+      "blockedAction": "In neuem Tab öffnen",
+      "blockedBack": "Zurück"
+    },
+    "settings": {
+      "sidebar": "Einstellungen",
+      "panes": {
+        "appearance": "Erscheinungsbild",
+        "wallpaper": "Hintergrundbild",
+        "dock": "Dock",
+        "language": "Sprache",
+        "about": "Info"
+      },
+      "appearance": {
+        "title": "Erscheinungsbild",
+        "mode": "Erscheinungsbild",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "auto": "Automatisch",
+        "modeHint": "Automatisch folgt deinem System. Die Website wechselt mit.",
+        "accent": "Akzentfarbe",
+        "accents": {
+          "blue": "Blau",
+          "purple": "Lila",
+          "pink": "Rosa",
+          "red": "Rot",
+          "orange": "Orange",
+          "green": "Grün",
+          "graphite": "Graphit"
+        }
+      },
+      "wallpaper": {
+        "title": "Hintergrundbild",
+        "names": {
+          "sky": "Himmel",
+          "sunset": "Abendrot",
+          "meadow": "Wiese",
+          "graphite": "Graphit"
+        }
+      },
+      "dock": {
+        "title": "Dock",
+        "size": "Größe",
+        "small": "Klein",
+        "large": "Groß",
+        "magnification": "Vergrößerung",
+        "magnificationHint": "Symbole wachsen unter dem Zeiger.",
+        "magnificationSize": "Vergrößerte Größe",
+        "indicators": "Anzeige für geöffnete Apps"
+      },
+      "language": {
+        "title": "Sprache",
+        "label": "Sprache",
+        "hint": "Schreibtisch und Website wechseln gemeinsam."
+      },
+      "about": {
+        "title": "Info",
+        "name": "fabian-kleine.dev",
+        "kind": "Schreibtisch",
+        "text": "Ein Schreibtisch im Mac-Stil für mein Portfolio. Menüs, Fenster und Einstellungen sind aus swiftcn gebaut, meinen Komponenten im SwiftUI-Stil für shadcn/ui; Dock, Schalter und Regler stammen von GlassyUI.",
+        "swiftcn": "Über swiftcn",
+        "glassyui": "GlassyUI"
+      }
+    }
   }
 }

@@ -610,3 +610,7 @@ Where fabian-kleine.dev deliberately departs from the guide above, and how the g
 - One shadow (`shadow-product`), on imagery only. Floating panels get `glass` and a hairline ring instead. The one functional exception is the image comparison handle, which keeps a small shadow so it stays visible over any image. The expertise wall's app tiles are the one decorative exception (see above).
 - No weight 500 (`font-medium`). Use 400 or 600.
 - Light and dark sections alternate instead of border lines between sections.
+
+### The desktop page
+
+`/desktop` is the exception to all of the above: it imitates a macOS desktop, not apple.com, so it follows swiftcn's macOS theme ([app/swiftcn.css](app/swiftcn.css): 13px body text, system colors, Liquid Glass, an accent the visitor picks) and GlassyUI's dock, switches and sliders. Its wallpaper gradients, window shadows and `font-medium` labels are part of that imitation. Keep the site's own tokens out of it, and its tokens out of the site.

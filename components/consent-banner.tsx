@@ -18,6 +18,7 @@ export function ConsentBanner() {
         <section
             role="region"
             aria-labelledby="consentTitle"
+            data-consent-banner
             className="glass fixed inset-x-3 bottom-3 z-50 flex flex-col gap-4 rounded-tile p-5 ring-1 ring-foreground/10 duration-500 animate-in fade-in-0 slide-in-from-bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm"
         >
             <div className="flex flex-col gap-1.5">

@@ -349,5 +349,110 @@
         "summary": "My default for styling, used in nearly every project. Paired with Shadcn UI, I get accessible components that live as source code in my project and can be shaped to fit any design."
       }
     }
+  },
+  "Desktop": {
+    "title": "Desktop",
+    "description": "My portfolio on a Mac-style desktop, built with swiftcn and GlassyUI.",
+    "label": "Desktop",
+    "menu": {
+      "system": "Fabian Kleine",
+      "about": "About This Desktop",
+      "settings": "System Settings…",
+      "exit": "Back to the Website",
+      "desktop": "Desktop",
+      "aboutApp": "About {app}",
+      "quitApp": "Quit {app}",
+      "file": "File",
+      "closeWindow": "Close Window",
+      "view": "View",
+      "reload": "Reload Page",
+      "openInTab": "Open in New Tab",
+      "window": "Window",
+      "minimize": "Minimize",
+      "zoom": "Zoom"
+    },
+    "apps": {
+      "browser": "Browser",
+      "settings": "System Settings",
+      "github": "GitHub"
+    },
+    "window": {
+      "close": "Close",
+      "minimize": "Minimize",
+      "zoom": "Zoom",
+      "resize": "Resize window"
+    },
+    "browser": {
+      "back": "Back",
+      "forward": "Forward",
+      "reload": "Reload",
+      "openInTab": "Open in new tab",
+      "address": "Address",
+      "placeholder": "Enter a page of fabian-kleine.dev",
+      "blockedTitle": "This page can't open here",
+      "blockedText": "This browser only opens fabian-kleine.dev. {host} can open in a new tab instead.",
+      "blockedAction": "Open in New Tab",
+      "blockedBack": "Go Back"
+    },
+    "settings": {
+      "sidebar": "Settings",
+      "panes": {
+        "appearance": "Appearance",
+        "wallpaper": "Wallpaper",
+        "dock": "Dock",
+        "language": "Language",
+        "about": "About"
+      },
+      "appearance": {
+        "title": "Appearance",
+        "mode": "Appearance",
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "Auto",
+        "modeHint": "Auto follows your system. The website switches too.",
+        "accent": "Accent color",
+        "accents": {
+          "blue": "Blue",
+          "purple": "Purple",
+          "pink": "Pink",
+          "red": "Red",
+          "orange": "Orange",
+          "green": "Green",
+          "graphite": "Graphite"
+        }
+      },
+      "wallpaper": {
+        "title": "Wallpaper",
+        "names": {
+          "sky": "Sky",
+          "sunset": "Sunset",
+          "meadow": "Meadow",
+          "graphite": "Graphite"
+        }
+      },
+      "dock": {
+        "title": "Dock",
+        "size": "Size",
+        "small": "Small",
+        "large": "Large",
+        "magnification": "Magnification",
+        "magnificationHint": "Icons grow under the pointer.",
+        "magnificationSize": "Magnified size",
+        "indicators": "Show indicators for open apps"
+      },
+      "language": {
+        "title": "Language",
+        "label": "Language",
+        "hint": "The desktop and the website switch together."
+      },
+      "about": {
+        "title": "About",
+        "name": "fabian-kleine.dev",
+        "kind": "Desktop",
+        "text": "A Mac-style desktop for my portfolio. Its menus, windows and settings are built from swiftcn, my SwiftUI-style components for shadcn/ui; the dock, the switches and the sliders come from GlassyUI.",
+        "swiftcn": "About swiftcn",
+        "glassyui": "GlassyUI"
+      }
+    }
   }
 }

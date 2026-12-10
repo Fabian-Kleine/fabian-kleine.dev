@@ -5,6 +5,9 @@
 
 @import "shadcn/tailwind.css";
 
+/* swiftcn's macOS theme, only active while the desktop (/desktop) is on the page */
+@import "./swiftcn.css";
+
 @custom-variant dark (&:is(.dark *));
 /* a clickable tile ([data-tile]) is pointed at: hovered outside its own links ([data-tile-own]), or its stretched link ([data-tile-link]) has keyboard focus */
 @custom-variant tile-active {
