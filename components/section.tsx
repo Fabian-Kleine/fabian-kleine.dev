@@ -15,13 +15,15 @@ type SectionProps = {
     panel?: boolean;
     /** a link beside the headline, at the right edge (Apple's "Watch the film"); it wraps under the headline on narrow screens */
     action?: React.ReactNode;
+    /** the headline fades with the scroll position (`scroll-appear`) instead of once on entering the view */
+    scrollAppear?: boolean;
     className?: string;
     children?: React.ReactNode;
 };
 
 export const container = "mx-auto w-full max-w-[1260px] px-5 sm:px-6";
 
-export function Section({ id, eyebrow, title, lead, surface, dark, center, panel, action, className, children }: SectionProps) {
+export function Section({ id, eyebrow, title, lead, surface, dark, center, panel, action, scrollAppear, className, children }: SectionProps) {
     const headingId = id ? `${id}-title` : undefined;
 
     return (
@@ -29,7 +31,7 @@ export function Section({ id, eyebrow, title, lead, surface, dark, center, panel
             {/* the dark palette starts inside, so the band itself still takes --tile from the page's theme */}
             <div className={cn(container, dark && "dark text-foreground")}>
                 <div className={cn(panel && "rounded-tile bg-surface px-5 py-10 sm:p-10 lg:p-16")}>
-                    <div data-reveal className="mb-[clamp(2.5rem,6vw,4rem)] flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                    <div data-reveal={scrollAppear ? undefined : true} className={cn(scrollAppear && "scroll-appear", "mb-[clamp(2.5rem,6vw,4rem)] flex flex-wrap items-end justify-between gap-x-8 gap-y-4")}>
                         <header className={cn("flex max-w-3xl flex-col gap-3", center && "mx-auto items-center text-center")}>
                             {eyebrow && <p className="type-eyebrow text-muted-foreground">{eyebrow}</p>}
                             <h2 id={headingId} className="type-headline text-balance">{title}</h2>

@@ -111,7 +111,7 @@ export default async function Home() {
             </section>
 
             {/* ================= STACK ================= */}
-            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center>
+            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center scrollAppear>
                 <div className="flex flex-col gap-10 text-center">
                     {levels.map(({ level, items }) => (
                         <div key={level} className="scroll-appear flex flex-col gap-4">
