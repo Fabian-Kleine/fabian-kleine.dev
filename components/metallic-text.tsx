@@ -39,17 +39,22 @@ export function MetallicText({ text, className }: { text: string; className?: st
             const tracking = parseFloat(style.letterSpacing) || 0;
             const ctx = document.createElement("canvas").getContext("2d");
             if (!ctx || !size) return;
-            ctx.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
-            ctx.letterSpacing = `${tracking}px`;
+            // measured at the size MetallicPaint draws its shape (320px) and scaled down: the bounds
+            // come rounded, so measuring at the display size gives a box of slightly different proportions
+            const scale = size / 320;
+            ctx.font = `${style.fontWeight} 320px ${style.fontFamily}`;
+            ctx.letterSpacing = `${tracking / scale}px`;
             const m = ctx.measureText(text);
+            const left = m.actualBoundingBoxLeft * scale;
+            const ascent = m.actualBoundingBoxAscent * scale;
             const pad = size * 0.12;
-            const fontHeight = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
-            const baseline = (el.getBoundingClientRect().height - fontHeight) / 2 + m.fontBoundingBoxAscent;
+            const fontHeight = (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) * scale;
+            const baseline = (el.getBoundingClientRect().height - fontHeight) / 2 + m.fontBoundingBoxAscent * scale;
             setBox({
-                left: -m.actualBoundingBoxLeft - pad,
-                top: baseline - m.actualBoundingBoxAscent - pad,
-                width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight + pad * 2,
-                height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + pad * 2,
+                left: -left - pad,
+                top: baseline - ascent - pad,
+                width: left + m.actualBoundingBoxRight * scale + pad * 2,
+                height: ascent + m.actualBoundingBoxDescent * scale + pad * 2,
                 fontFamily: style.fontFamily,
                 fontWeight: style.fontWeight,
                 letterSpacing: tracking / size,
@@ -74,6 +79,12 @@ export function MetallicText({ text, className }: { text: string; className?: st
                 >
                     <MetallicPaint
                         text={text}
+                        palette="pro"
+                        angle={325}
+                        speed={0.55}
+                        density={1.5}
+                        softness={0.6}
+                        dispersion={0.32}
                         fontFamily={box.fontFamily}
                         fontWeight={box.fontWeight}
                         letterSpacing={box.letterSpacing}
@@ -81,7 +92,7 @@ export function MetallicText({ text, className }: { text: string; className?: st
                         lightMode={resolvedTheme === "light"}
                         paused={reducedMotion}
                         intro={false}
-                        mouseTilt={0.3}
+                        mouseTilt={0}
                         onReady={() => setReady(true)}
                     />
                 </span>
