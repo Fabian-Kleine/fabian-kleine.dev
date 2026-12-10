@@ -94,16 +94,18 @@ export const config: Config = {
             "portfolio-legacy",
             "r6-creative-hub"
         ],
-        spotlightProjectSlug: "r6-creative-hub",
+        spotlightProjectSlug: "swiftcn",
         featuredProjectsSlugs: [
+            "portfolio-apple",
+            "portfolio-tactical",
             "home-dashboard",
-            "favorlist",
             "vue-vs-react"
         ],
         showcase: {
-            "home-dashboard": { device: "ipad-pro", layout: "top" },
-            favorlist: { device: "macbook-pro", layout: "side" },
-            "vue-vs-react": { device: "ipad-mini", layout: "bottom" },
+            "portfolio-apple": { device: "ipad-pro", layout: "top" },
+            "portfolio-tactical": { device: "macbook-pro", layout: "side" },
+            "home-dashboard": { device: "macbook-air", layout: "bottom" },
+            "vue-vs-react": { device: "ipad-mini", layout: "top" },
         },
     },
     techStack: [
