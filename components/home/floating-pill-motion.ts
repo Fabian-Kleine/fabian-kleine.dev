@@ -1,34 +1,34 @@
 /*
- * The stack section's floating pill, folding and unfolding with the same physics as the Highlights gallery's
- * controls (highlights-intro.ts): every move is a damped spring, so the chip flies up past its resting place and
- * settles, the blue dot swells past its size and the chip stretches past its width before they settle back, and
- * the chip stays solid while it moves, then turns into glass. Opening:
- *   0ms    the round chip flies up from below on a soft spring and fades in, a small blue dot inside;
- *   120ms  the dot swells into the blue button, the chevron pops in at 260ms;
- *   380ms  the chip stretches to the left, squashing a little at the start of the stretch, and overshoots;
- *   520ms  the label slides in from the right, against the stretch;
- *   900ms  the solid chip turns into translucent glass.
- * Folding runs the same steps backwards on critically damped springs, so it settles quickly without bouncing.
- * Every move starts from what is on screen, so a pill leaving the window mid-entry folds from where it is.
+ * The stack section's floating pill, unfolding and folding like apple.com's floating "Compare all models" pill
+ * (the MacBook Neo page). Every move is a damped spring tuned close to critical damping, so it eases out smoothly and
+ * at most swells a hair past its size once, never bounces; the chip stays solid while it moves, then turns into glass.
+ * Opening:
+ *   0ms    the round chip rises a little and grows in as it fades in, a small blue dot inside;
+ *   100ms  the dot swells into the blue button, the chevron comes in at 240ms;
+ *   340ms  the chip stretches open to the left and eases into its width;
+ *   460ms  the label slides in from the right, against the stretch;
+ *   800ms  the solid chip turns into translucent glass.
+ * Folding runs the same steps backwards on critically damped springs. Every move starts from what is on screen, so
+ * a pill leaving the window mid-entry folds from where it is.
  */
 
 /** a damped spring: natural frequency in rad/s and damping ratio (below 1 it overshoots) */
 type Spring = { frequency: number; damping: number };
 
-/** the fly-up, the gallery controls' spring */
-const FLY: Spring = { frequency: 10.38, damping: 0.41 };
-/** the dot swelling into the button */
-const SWELL: Spring = { frequency: 17, damping: 0.48 };
-/** the chip's stretch, about 15% past its width at the peak like the gallery pill */
-const STRETCH: Spring = { frequency: 12.5, damping: 0.52 };
+/** the chip coming in: no overshoot */
+const RISE: Spring = { frequency: 13, damping: 1 };
+/** the dot swelling into the button: about 1.5% past its size, once */
+const SWELL: Spring = { frequency: 16, damping: 0.8 };
+/** the chip's stretch: well under 1% past its width, so it reads as easing into place */
+const STRETCH: Spring = { frequency: 11, damping: 0.86 };
 /** the label's slide */
-const SLIDE: Spring = { frequency: 14, damping: 0.7 };
+const SLIDE: Spring = { frequency: 13, damping: 1 };
 /** folding: quick and without overshoot */
 const FOLD: Spring = { frequency: 22, damping: 1 };
 const DROP: Spring = { frequency: 16, damping: 1 };
 
-/** how far below its resting place the closed chip waits */
-const FLY_FROM = 48;
+/** where the closed chip waits: a little below its place and smaller */
+const CLOSED = "translateY(12px) scale(0.85)";
 /** the closed button's size, a dot */
 const DOT = 0.28;
 
@@ -90,7 +90,6 @@ function snapshot({ root, glass, button, chevron, label }: PillElements) {
         rootOpacity: r.opacity,
         width: r.width,
         glassColor: style(glass).backgroundColor,
-        glassTransform: style(glass).transform,
         buttonTransform: style(button).transform,
         chevronOpacity: style(chevron).opacity,
         chevronTransform: style(chevron).transform,
@@ -105,15 +104,15 @@ function stop(elements: PillElements) {
 
 /** the folded look, as inline styles, so it holds once the animations are done */
 function setClosed({ root, glass, button, chevron, label }: PillElements) {
-    root.style.transform = `translateY(${FLY_FROM}px)`;
+    root.style.transform = CLOSED;
     root.style.opacity = "0";
     root.style.width = `${root.offsetHeight}px`;
     glass.style.backgroundColor = "var(--chip-solid)";
     button.style.transform = `scale(${DOT})`;
     chevron.style.opacity = "0";
-    chevron.style.transform = "scale(0.5)";
+    chevron.style.transform = "scale(0.6)";
     label.style.opacity = "0";
-    label.style.transform = "translateX(24px)";
+    label.style.transform = "translateX(16px)";
 }
 
 function clearStyles(elements: PillElements) {
@@ -138,27 +137,22 @@ export function openPill(elements: PillElements) {
     const glassColor = getComputedStyle(glass).backgroundColor;
     const solid = getComputedStyle(root).getPropertyValue("--chip-solid").trim() || glassColor;
 
-    spring(root, "transform", now.rootTransform, "translateY(0px)", FLY);
-    fade(root, now.rootOpacity, "1", 250);
+    spring(root, "transform", now.rootTransform, "translateY(0px) scale(1)", RISE);
+    fade(root, now.rootOpacity, "1", 300);
 
-    spring(button, "transform", now.buttonTransform, "scale(1)", SWELL, 120);
-    fade(chevron, now.chevronOpacity, "1", 180, 260);
-    spring(chevron, "transform", now.chevronTransform, "scale(1)", SWELL, 260);
+    spring(button, "transform", now.buttonTransform, "scale(1)", SWELL, 100);
+    fade(chevron, now.chevronOpacity, "1", 220, 240);
+    spring(chevron, "transform", now.chevronTransform, "scale(1)", SLIDE, 240);
 
-    spring(root, "width", now.width, width, STRETCH, 380);
-    // a little squash as the stretch sets off, like the gallery pill
-    glass.animate(
-        { transform: [now.glassTransform === "none" ? "scaleY(1)" : now.glassTransform, "scaleY(0.9)", "scaleY(1.02)", "scaleY(1)"], offset: [0, 0.3, 0.65, 1] },
-        { duration: 520, delay: 380, easing: "cubic-bezier(0.28, 0.11, 0.32, 1)", ...backwards },
-    );
+    spring(root, "width", now.width, width, STRETCH, 340);
 
-    fade(label, now.labelOpacity, "1", 300, 560);
-    spring(label, "transform", now.labelTransform, "translateX(0px)", SLIDE, 520);
+    fade(label, now.labelOpacity, "1", 350, 500);
+    spring(label, "transform", now.labelTransform, "translateX(0px)", SLIDE, 460);
 
     // solid while it moves, then glass
     glass.animate(
         { backgroundColor: [now.glassColor === glassColor ? solid : now.glassColor, glassColor] },
-        { duration: 450, delay: 900, easing: "linear", ...backwards },
+        { duration: 450, delay: 800, easing: "linear", ...backwards },
     );
 }
 
