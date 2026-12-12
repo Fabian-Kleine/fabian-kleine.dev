@@ -255,37 +255,71 @@
       "more": "{topic}: mehr erfahren",
       "agents": {
         "title": "KI-Agenten",
-        "card": "Ich setze <hl>KI-Agenten</hl> auf Probleme an, nicht auf ganze Projekte.",
-        "details": "Den Entwurf von Software gebe ich nicht an einen Agenten ab. Architektur und Entwurfsmuster lege ich selbst fest, zerlege die Arbeit in konkrete Probleme und setze den Agenten gezielt darauf an: eine Komponente nach einem Muster, das ich gewählt habe, ein Refactoring, das ich abgegrenzt habe, einen Fehler, den ich eingekreist habe. Die Ausnahme sind interne Tools, die nie veröffentlicht werden: Dort nutze ich „Vibe Coding“, um schneller ans Ziel zu kommen. Alles, was ich veröffentliche, prüfe ich Änderung für Änderung, und ich stehe für das Ergebnis ein."
+        "card": "<hl>KI-Agenten</hl> für Probleme, nicht für ganze Projekte.",
+        "items": {
+          "architecture": {
+            "name": "Entwurf von mir",
+            "text": "Architektur und Muster lege ich fest."
+          },
+          "scoped": {
+            "name": "Klare Aufgaben",
+            "text": "Eine Komponente, ein Refactoring, ein eingekreister Fehler."
+          },
+          "review": {
+            "name": "Geprüft",
+            "text": "Jede veröffentlichte Änderung, einzeln."
+          },
+          "internal": {
+            "name": "Vibe Coding",
+            "text": "Nur für interne Tools."
+          }
+        }
       },
       "privacy": {
         "title": "Datenschutz",
-        "card": "<hl>DSGVO-konform</hl>: keine Cookies, nichts von Dritten ohne deine Zustimmung.",
-        "details": "Diese Website ist nach der DSGVO gebaut und setzt keine Cookies. Besucherstatistiken kommen von Vercel Web Analytics, ohne Cookies und über diese Domain ausgeliefert. Projektvideos von anderen Servern laden erst, wenn du sie erlaubst, und die Datenschutzerklärung nennt jeden beteiligten Dienst. Kundenprojekte baue ich nach demselben Maßstab."
+        "card": "<hl>DSGVO-konform</hl>. Keine Cookies, keine Dritten.",
+        "items": {
+          "cookies": {
+            "name": "Keine Cookies",
+            "text": "Diese Website setzt keine."
+          },
+          "analytics": {
+            "name": "Statistik ohne Cookies",
+            "text": "Vercel Web Analytics, über diese Domain."
+          },
+          "consent": {
+            "name": "Erst fragen",
+            "text": "Externe Inhalte laden erst nach deiner Zustimmung."
+          },
+          "clients": {
+            "name": "Auch für Kunden",
+            "text": "Kundenprojekte nach demselben Maßstab."
+          }
+        }
       },
       "skills": {
         "title": "Weitere Fähigkeiten",
-        "card": "<hl>Drei Sprachen</hl>, dazu Video- und Bildbearbeitung.",
+        "card": "<hl>Drei Sprachen</hl>, Video- und Bildbearbeitung.",
         "items": {
           "de": {
             "name": "Deutsch",
-            "level": "Muttersprache"
+            "text": "Muttersprache"
           },
           "nl": {
             "name": "Niederländisch",
-            "level": "Fließend"
+            "text": "Fließend"
           },
           "en": {
             "name": "Englisch",
-            "level": "B2/C1"
+            "text": "B2/C1"
           },
           "video": {
             "name": "Videoschnitt",
-            "level": "Solide Grundlagen"
+            "text": "Solide Grundlagen"
           },
           "photo": {
             "name": "Bildbearbeitung",
-            "level": "Solide Grundlagen"
+            "text": "Solide Grundlagen"
           }
         }
       }

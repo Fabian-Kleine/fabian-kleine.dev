@@ -255,37 +255,71 @@
       "more": "{topic}: more details",
       "agents": {
         "title": "AI agents",
-        "card": "I aim <hl>AI agents</hl> at problems, not at whole projects.",
-        "details": "I don’t hand the design of software over to an agent. I decide the architecture and the design patterns, break the work into concrete problems and aim the agent at each one: a component in a pattern I chose, a refactor I scoped, a bug I narrowed down. The exception is internal tools that are never published: there I use ‘vibe coding’ to get them done faster. Everything I publish, I review change by change, and I own the result."
+        "card": "<hl>AI agents</hl> for problems, not whole projects.",
+        "items": {
+          "architecture": {
+            "name": "I design it",
+            "text": "Architecture and patterns are my call."
+          },
+          "scoped": {
+            "name": "Scoped tasks",
+            "text": "A component, a refactor, a narrowed down bug."
+          },
+          "review": {
+            "name": "Reviewed",
+            "text": "Every published change, one by one."
+          },
+          "internal": {
+            "name": "Vibe coding",
+            "text": "Only for internal tools."
+          }
+        }
       },
       "privacy": {
         "title": "Privacy",
-        "card": "<hl>GDPR compliant</hl>: no cookies, nothing from third parties without your OK.",
-        "details": "This site is built to the GDPR and sets no cookies. Visitor statistics come from cookieless Vercel Web Analytics, served from this domain. Project videos hosted elsewhere only load after you allow them, and the privacy policy lists every service involved. I build client projects to the same standard."
+        "card": "<hl>GDPR compliant</hl>. No cookies, no third parties.",
+        "items": {
+          "cookies": {
+            "name": "No cookies",
+            "text": "This site sets none."
+          },
+          "analytics": {
+            "name": "Cookieless analytics",
+            "text": "Vercel Web Analytics, on this domain."
+          },
+          "consent": {
+            "name": "Consent first",
+            "text": "External content loads only once you allow them."
+          },
+          "clients": {
+            "name": "Same for clients",
+            "text": "Client projects get the same standard."
+          }
+        }
       },
       "skills": {
         "title": "Other skills",
-        "card": "<hl>Three languages</hl>, plus video and photo editing.",
+        "card": "<hl>Three languages</hl>, video and photo editing.",
         "items": {
           "de": {
             "name": "German",
-            "level": "Native"
+            "text": "Native"
           },
           "nl": {
             "name": "Dutch",
-            "level": "Fluent"
+            "text": "Fluent"
           },
           "en": {
             "name": "English",
-            "level": "B2/C1"
+            "text": "B2/C1"
           },
           "video": {
             "name": "Video editing",
-            "level": "Moderate"
+            "text": "Moderate"
           },
           "photo": {
             "name": "Photo editing",
-            "level": "Moderate"
+            "text": "Moderate"
           }
         }
       }

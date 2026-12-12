@@ -3,7 +3,23 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
-import { CpuIcon, CropIcon, FingerprintIcon, GraduationCapIcon, PlusIcon, VideoIcon, XIcon } from "@phosphor-icons/react/ssr";
+import {
+    BriefcaseIcon,
+    ChartBarIcon,
+    CookieIcon,
+    CpuIcon,
+    CropIcon,
+    FingerprintIcon,
+    GraduationCapIcon,
+    MagnifyingGlassIcon,
+    PlusIcon,
+    ShieldCheckIcon,
+    TargetIcon,
+    TreeStructureIcon,
+    VideoIcon,
+    WrenchIcon,
+    XIcon,
+} from "@phosphor-icons/react/ssr";
 
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
@@ -23,25 +39,46 @@ const NOTES: { id: NoteId; Icon: NoteIcon; color: string }[] = [
     { id: "skills", Icon: ({ className }) => <GraduationCapIcon aria-hidden="true" className={className} />, color: "text-turquoise" },
 ];
 
-/** the skills card's details: each language or tool with its level */
-const SKILLS = [
-    { id: "de", Mark: () => <GermanyFlag decorative width={40} className="h-6 w-8 rounded-[3px] ring-1 ring-foreground/10" /> },
-    { id: "nl", Mark: () => <NetherlandsFlag decorative width={40} className="h-6 w-8 rounded-[3px] ring-1 ring-foreground/10" /> },
-    { id: "en", Mark: () => <UnitedKingdomFlag decorative width={40} className="h-6 w-8 rounded-[3px] ring-1 ring-foreground/10" /> },
-    { id: "video", Mark: () => <VideoIcon aria-hidden="true" className="size-7 text-turquoise" /> },
-    { id: "photo", Mark: () => <CropIcon aria-hidden="true" weight="bold" className="size-7 text-turquoise" /> },
-] as const;
+const flag = "h-6 w-8 rounded-[3px] ring-1 ring-foreground/10";
+const icon = "size-7";
 
-function SkillList({ className }: { className?: string }) {
-    const t = useTranslations("Home.notes.skills.items");
+/** each note's details as a short list: a mark, a name and one line, the text under `Home.notes.<id>.items.<key>` */
+const POINTS: Record<NoteId, { key: string; Mark: (props: { color: string }) => React.ReactNode }[]> = {
+    agents: [
+        { key: "architecture", Mark: ({ color }) => <TreeStructureIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "scoped", Mark: ({ color }) => <TargetIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "review", Mark: ({ color }) => <MagnifyingGlassIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "internal", Mark: ({ color }) => <WrenchIcon aria-hidden="true" className={cn(icon, color)} /> },
+    ],
+    privacy: [
+        { key: "cookies", Mark: ({ color }) => <CookieIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "analytics", Mark: ({ color }) => <ChartBarIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "consent", Mark: ({ color }) => <ShieldCheckIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "clients", Mark: ({ color }) => <BriefcaseIcon aria-hidden="true" className={cn(icon, color)} /> },
+    ],
+    skills: [
+        { key: "de", Mark: () => <GermanyFlag decorative width={40} className={flag} /> },
+        { key: "nl", Mark: () => <NetherlandsFlag decorative width={40} className={flag} /> },
+        { key: "en", Mark: () => <UnitedKingdomFlag decorative width={40} className={flag} /> },
+        { key: "video", Mark: ({ color }) => <VideoIcon aria-hidden="true" className={cn(icon, color)} /> },
+        { key: "photo", Mark: ({ color }) => <CropIcon aria-hidden="true" weight="bold" className={cn(icon, color)} /> },
+    ],
+};
+
+function PointList({ id, color, className }: { id: NoteId; color: string; className?: string }) {
+    const t = useTranslations("Home.notes");
     return (
-        <dl className={cn("grid w-full grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3", className)}>
-            {SKILLS.map(({ id, Mark }) => (
-                <div key={id} className="flex items-center gap-4">
-                    <span className="flex w-8 justify-center"><Mark /></span>
-                    <div className="flex flex-col text-left">
-                        <dt className="text-[17px] font-semibold">{t(`${id}.name`)}</dt>
-                        <dd className="text-[15px] text-muted-foreground">{t(`${id}.level`)}</dd>
+        // the skills put the three languages in one row and the editing skills under them
+        <dl className={cn("grid w-full gap-x-8 gap-y-5", id === "skills" ? "sm:grid-cols-3" : "sm:grid-cols-2", className)}>
+            {POINTS[id].map(({ key, Mark }) => (
+                <div key={key} className="flex items-center gap-4 text-left">
+                    {/* flex-none: a flag's percentage max-width lets it shrink to nothing in a narrow row */}
+                    <span className="flex w-8 flex-none justify-center"><Mark color={color} /></span>
+                    <div className="flex min-w-0 flex-col">
+                        {/* @ts-expect-error the keys differ per note */}
+                        <dt className="text-[17px] font-semibold">{t(`${id}.items.${key}.name`)}</dt>
+                        {/* @ts-expect-error the keys differ per note */}
+                        <dd className="text-[15px] text-muted-foreground text-pretty">{t(`${id}.items.${key}.text`)}</dd>
                     </div>
                 </div>
             ))}
@@ -148,7 +185,7 @@ export function Notes() {
                             <open.Icon className={cn("size-12", open.color)} />
                             <h3 ref={titleRef} id={`note-${open.id}-title`} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{t(`${open.id}.title`)}</h3>
                             <p className="text-[21px] leading-snug font-semibold text-balance">{sentence(open.id, open.color)}</p>
-                            {open.id === "skills" ? <SkillList className="mt-2" /> : <p className="text-[17px] text-muted-foreground text-pretty">{t(`${open.id}.details`)}</p>}
+                            <PointList id={open.id} color={open.color} className="mt-2" />
                         </div>
                     </div>
                 )}
@@ -194,7 +231,7 @@ export function Notes() {
                                 <inDrawer.Icon className={cn("size-12", inDrawer.color)} />
                                 <DrawerTitle className="text-[28px] leading-tight font-semibold">{t(`${inDrawer.id}.title`)}</DrawerTitle>
                                 <DrawerDescription className="text-[19px] leading-snug font-semibold text-balance text-foreground">{sentence(inDrawer.id, inDrawer.color)}</DrawerDescription>
-                                {inDrawer.id === "skills" ? <SkillList className="mt-3 px-2" /> : <p className="text-[15px] text-muted-foreground text-pretty">{t(`${inDrawer.id}.details`)}</p>}
+                                <PointList id={inDrawer.id} color={inDrawer.color} className="mt-3 px-2" />
                             </DrawerHeader>
                         </div>
                     )}

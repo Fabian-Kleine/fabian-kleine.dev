@@ -3,12 +3,11 @@
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { CaretRightIcon } from "@phosphor-icons/react/ssr";
-import { closePill, foldPill, openPill, type PillElements } from "@/components/home/floating-pill-motion";
+import { foldPill, openPill, type PillElements } from "@/components/home/floating-pill-motion";
 
 /**
- * Apple's floating "Compare all models" pill: whenever it is fully in the window it unfolds (a blue dot in a round
- * chip swells into the chevron button, then the chip stretches open and the label slides in), and leaving the window
- * folds it back. The springs live in floating-pill-motion.ts, the same physics as the Highlights gallery's controls.
+ * Apple's floating "Compare all models" pill: the first time it is fully in the window it unfolds (a blue dot in a round
+ * chip swells into the chevron button, then the chip stretches open and the label slides in) and stays open. The springs live in floating-pill-motion.ts, the same physics as the Highlights gallery's controls.
  * Without JS, or with reduced motion, it is simply open
  */
 export function FloatingPill({ href, children }: { href: string; children: React.ReactNode }) {
@@ -29,14 +28,12 @@ export function FloatingPill({ href, children }: { href: string; children: React
         const elements: PillElements = { root, glass, button, chevron, label };
 
         foldPill(elements);
-        let open = false;
+        // the intro plays once: the first time the pill is fully in the window it unfolds and then stays open
         const observer = new IntersectionObserver(
             ([entry]) => {
-                const next = entry.intersectionRatio >= 0.99;
-                if (next === open) return;
-                open = next;
-                if (open) openPill(elements);
-                else closePill(elements);
+                if (entry.intersectionRatio < 0.99) return;
+                observer.disconnect();
+                openPill(elements);
             },
             { threshold: [0, 0.99] },
         );
