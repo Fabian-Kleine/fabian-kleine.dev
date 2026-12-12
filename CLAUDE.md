@@ -77,6 +77,8 @@ Two React Bits components (registry `@react-bits` in `components.json`) live in 
 
 On project pages the write-up shares the tech specs' columns on large screens: its heading ([StoryHeading](components/project/story-heading.tsx)) sits sticky on the left and swaps to the name of the top-level section being read (the article's `h2`s, i.e. `#` in the MDX), while screen readers keep the fixed title.
 
+The stack section's floating "Learn more about my skills" pill ([FloatingPill](components/home/floating-pill.tsx)) unfolds like the floating pill on apple.com's MacBook Neo page whenever it is fully in the window ([floating-pill-motion.ts](components/home/floating-pill-motion.ts), Web Animations with spring curves as `linear()` easings): the solid chip flies up from below the window on the gallery controls' spring, overshooting and settling, with a blue dot inside; the dot swells into the chevron button and the chip stretches open, each a little past its size once, while the label slides in; then the chip turns to glass. Leaving the window folds it back and drops it out of view; every move starts from what is on screen, so it can be interrupted. Without JS or with reduced motion it is simply open.
+
 `[data-reveal]` elements fade up when scrolled into view ([components/reveal-on-view.tsx](components/reveal-on-view.tsx)); `data-reveal-delay` staggers them. Hero elements use the `hero-in` class. Both respect `prefers-reduced-motion`.
 
 ### Icons

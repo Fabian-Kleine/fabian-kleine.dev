@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { CaretRightIcon, EnvelopeSimpleIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr";
+import { EnvelopeSimpleIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,7 @@ import { Expertise } from "@/components/home/expertise";
 import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
 import { MapsPhone } from "@/components/home/maps-phone";
+import { FloatingPill } from "@/components/home/floating-pill";
 import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
 import ScrollExpand from "@/components/react-bits/scroll-expand";
@@ -134,12 +135,7 @@ export default async function Home() {
                 {/* Apple's floating pill: it rides the bottom of the window through the section and comes to rest under the cards;
                     the specialties show where each skill was used */}
                 <div className="pointer-events-none sticky bottom-5 z-30 mt-10 flex justify-center sm:bottom-6">
-                    <Link href="#expertise" className="group/pill pointer-events-auto flex items-center gap-4 rounded-full bg-chip py-1.5 pr-1.5 pl-6 text-[17px] font-semibold ring-1 ring-foreground/5 backdrop-blur-sm backdrop-saturate-150 outline-none focus-visible:focus-ring">
-                        {t("stack.expertiseCta")}
-                        <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 ease-(--ease-apple) group-hover/pill:translate-x-0.5">
-                            <CaretRightIcon weight="bold" className="size-4" />
-                        </span>
-                    </Link>
+                    <FloatingPill href="#expertise">{t("stack.expertiseCta")}</FloatingPill>
                 </div>
             </Section>
 
