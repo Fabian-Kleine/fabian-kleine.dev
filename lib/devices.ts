@@ -43,6 +43,13 @@ export const devices = {
         height: 1772,
         screen: { x: 131, y: 131, width: 2314, height: 1510 },
     },
+    // Galaxy Tab S12 Ultra, front on, with the S Pen on its top edge; the screen was cut out of the original render, the notch stays
+    "tab-s12-ultra": {
+        src: "/devices/galaxy-tab-s12-ultra-gray.png",
+        width: 3000,
+        height: 2005,
+        screen: { x: 87, y: 151, width: 2827, height: 1766 },
+    },
     // portrait phone for the specialty cards and feature viewers; the screen was cut out of the original render, the punch-hole camera stays
     galaxy: {
         src: "/devices/galaxy-s25-plus-navy.png",

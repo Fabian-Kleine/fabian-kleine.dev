@@ -25,6 +25,13 @@ export interface FeatureShot {
      * inner display whenever the slide is shown. `screen` is landscape at 2670×1878, `cover` portrait at 1398×2034.
      */
     fold?: { screen: string; cover: string };
+    /**
+     * a pre-edited picture of a device with the screenshot already on its screen, in place of `img` on a `device`:
+     * for mockups whose screen cannot be cut out, like the tilted Galaxy Tab shots with hands and a pen over the
+     * screen (templates in assets/devices/galaxy-tab-s12-ultra/). A PNG or WebP with a transparent background, shown as it is, without
+     * rounding or shadow; a feature with a mockup shows no video.
+     */
+    mockup?: Themed;
 }
 
 /** a feature of the project page's feature viewer */

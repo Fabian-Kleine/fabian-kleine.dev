@@ -61,7 +61,7 @@ type VideoStatus = "loading" | "playing" | "ended" | "ready";
 
 /** a feature's video, when there is one and it may load */
 const playableVideo = (shot: FeatureShot, externalMedia: boolean) =>
-    shot.video && (externalMedia || !isExternalUrl(shot.video)) ? shot.video : undefined;
+    shot.video && !shot.mockup && (externalMedia || !isExternalUrl(shot.video)) ? shot.video : undefined;
 
 /** what a feature shows on the stage: an icon, a video or a screenshot, on a device's screen or on its own */
 function Slide({
@@ -148,6 +148,9 @@ function Slide({
                     <Icon aria-hidden className="size-[min(40cqw,40cqh)] text-primary" />
                     {shot.caption && <p className="type-title text-primary">{shot.caption}</p>}
                 </div>
+            ) : shot.mockup ? (
+                // a device picture with the screenshot already edited onto its screen
+                <ThemedImg src={shot.mockup} alt={alt} loading="lazy" className="block max-h-[100cqh] max-w-full" />
             ) : media && device ? (
                 <DeviceFrame
                     device={device}
