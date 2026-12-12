@@ -100,9 +100,15 @@
 
   /* the one shadow in the system, for screenshots and media resting on a surface */
   --shadow-product: 3px 5px 30px 0 rgb(0 0 0 / 0.22);
+  /* the same shadow following an image's own shape (app icons, transparent around their squircle) */
+  --drop-shadow-product: 3px 5px 30px rgb(0 0 0 / 0.22);
 
   /* the map marker's lift, as in Apple Maps */
   --drop-shadow-marker: 0 2px 4px rgb(0 0 0 / 0.3);
+
+  /* the lift of an app icon image (the expertise wall, the apps hero), following its squircle */
+  --drop-shadow-app-icon: 0 4px 8px rgb(0 0 0 / 0.16);
+  --drop-shadow-app-icon-large: 0 10px 18px rgb(0 0 0 / 0.18);
 
   --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
 }

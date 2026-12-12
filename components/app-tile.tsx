@@ -3,13 +3,27 @@ import { brandLogos } from "@/lib/brand-logos";
 import { cn, getSimpleIconsUrl } from "@/lib/utils";
 
 /**
- * A tech as an app icon. Colored tiles are a gradient of its brand color (or one flat color) with a glow of the same color
+ * A tech as an app icon: its own Icon Composer icon where there is one (public/icons/apps). Otherwise colored tiles are a gradient of its brand color (or one flat color) with a glow of the same color
  * under them, and the logo on top in its Logoforge one-color variant, white (black on light brand colors). White tiles have
  * a hairline border, a neutral shadow and the logo in its own colors (its light version, also in dark mode). Logos without a
  * one-color variant keep their own colors; brands missing on Logoforge use their SimpleIcons shape. The logo itself is never
  * recolored beyond that, nor shaded.
  */
 export function AppTile({ app, large, className }: { app: AppIcon; large?: boolean; className?: string }) {
+    if (app.image) {
+        // its own app icon, transparent around the squircle: the shadow follows that shape
+        return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+                src={app.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className={cn("block shrink-0", large ? "drop-shadow-app-icon-large" : "drop-shadow-app-icon", className)}
+            />
+        );
+    }
+
     const logo = brandLogos[app.icon.toLowerCase()];
     const white = app.finish === "white";
     const ink = app.light ? "text-black/85" : "text-white";

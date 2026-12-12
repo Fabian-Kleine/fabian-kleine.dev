@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { getMessages, getTranslations } from "next-intl/server";
 import { config, type Specialty, type Certificate } from "@/config";
@@ -32,8 +32,8 @@ export interface SpecialtyDetails extends Specialty {
 }
 
 /**
- * a tech drawn as an app icon: its brand color as the tile (`gradient` or one `flat` color), the logo in white (or black on
- * light colors); or a `white` tile with the logo in its own colors
+ * a tech drawn as an app icon: its own Icon Composer icon (`image`) where there is one; otherwise its brand color as the tile
+ * (`gradient` or one `flat` color), the logo in white (or black on light colors), or a `white` tile with the logo in its own colors
  */
 export interface AppIcon {
     name: string;
@@ -41,6 +41,14 @@ export interface AppIcon {
     color: string;
     light: boolean;
     finish: "gradient" | "flat" | "white";
+    /** its app icon in public/icons/apps, named by the tech's SimpleIcons slug */
+    image?: string;
+}
+
+/** the tech's app icon made in Icon Composer, if it has one */
+function appImage(icon: string): string | undefined {
+    const src = `/icons/apps/${icon.toLowerCase()}.webp`;
+    return existsSync(path.join(process.cwd(), "public", src)) ? src : undefined;
 }
 
 /** the brand color from Logoforge, or from the tech's downloaded SimpleIcons SVG for brands missing there */
@@ -60,7 +68,7 @@ function techColor(icon: string): string {
 export function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon["finish"] = "gradient"): AppIcon {
     const color = techColor(icon);
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255);
-    return { name, icon, color, light: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6, finish };
+    return { name, icon, color, light: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6, finish, image: appImage(icon) };
 }
 
 /** everything the specialty details dialog shows, resolved on the server */

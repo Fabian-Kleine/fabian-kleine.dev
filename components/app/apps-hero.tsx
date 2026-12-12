@@ -62,7 +62,7 @@ export function AppsHero({ chiclets, title, headline, intro }: { chiclets: Chicl
 
             <div className={cn(container, "flex flex-col items-center text-center")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/apple-icon.png" alt="" className="apps-hero-icon mt-10 rounded-[22.5%] shadow-product" />
+                <img src="/apps/fk.webp" alt="" className="apps-hero-icon mt-10 drop-shadow-product" />
                 <h1 id="apps-title" className="apps-hero-name pt-2 type-title">{title}</h1>
                 <p className="mt-8 max-w-4xl type-hero text-balance">
                     <Lines text={headline} />
