@@ -183,7 +183,13 @@
     "lead": "{total} projects, {openSource} of them open source."
   },
   "Apps": {
-    "title": "Apps"
+    "title": "Apps",
+    "description": "Small, free and open source apps by Fabian Kleine, made to fix one everyday annoyance each.",
+    "headline": "Small apps.\nFor everyday annoyances.",
+    "intro": "Tools I built because something kept getting in my way. Free, open source and ready to download.",
+    "listTitle": "Made to fix one thing. And fix it well.",
+    "learnMore": "Learn more",
+    "about": "about {title}"
   },
   "AppPage": {
     "languageLabel": "Language notice",

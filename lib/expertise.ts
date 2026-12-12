@@ -56,7 +56,8 @@ function techColor(icon: string): string {
     }
 }
 
-function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon["finish"] = "gradient"): AppIcon {
+/** a tech as an app icon (the expertise wall, the apps page hero) */
+export function appIcon({ name, icon }: { name: string; icon: string }, finish: AppIcon["finish"] = "gradient"): AppIcon {
     const color = techColor(icon);
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255);
     return { name, icon, color, light: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6, finish };

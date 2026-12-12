@@ -473,6 +473,69 @@
   }
 }
 
+/* the apps overview's hero (app/apps/page.tsx), the App Store page's intro: a wall of app icons ("chiclets") in a
+   5 x 19 grid, run off the hero's top edge, each column hung at its own height (--offset, in px at the full 96px size).
+   The icons fade in and drop 12px in a wave from left to right, each column top to bottom (--delay), then the big
+   icon and the name fade in. The keyframes ease out per segment, as Apple's do. Without motion all of it simply sits there. */
+.apps-chiclets {
+  --chiclet-size: 64px;
+  --chiclet-gap: 15px;
+  display: grid;
+  gap: var(--chiclet-gap);
+  grid-template-rows: repeat(5, var(--chiclet-size));
+  grid-template-columns: repeat(19, var(--chiclet-size));
+  justify-content: center;
+  margin-top: calc(var(--chiclet-size) * -0.98);
+}
+@media (width >= 46rem) {
+  .apps-chiclets {
+    --chiclet-size: 96px;
+    --chiclet-gap: 22px;
+  }
+}
+.apps-chiclet {
+  grid-row: var(--row);
+  grid-column: var(--col);
+  margin-top: calc(var(--offset, 0) * var(--chiclet-size) / 96);
+  width: var(--chiclet-size);
+  height: var(--chiclet-size);
+}
+.apps-hero-icon {
+  width: 112px;
+  height: 112px;
+}
+@media (width >= 46rem) {
+  .apps-hero-icon {
+    width: 146px;
+    height: 146px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apps-chiclet {
+    will-change: opacity, transform;
+    animation: apps-fade-in 1300ms linear var(--delay) both;
+  }
+  .apps-hero-icon {
+    animation: apps-fade-in 1500ms linear 1700ms both;
+  }
+  .apps-hero-name {
+    animation: apps-fade-in 1500ms linear 1800ms both;
+  }
+}
+
+@keyframes apps-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--chiclet-size, 0px) / -8));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+}
+
 /* the nav's Projects and Apps flyouts (components/nav-flyout.tsx) and its search panel (components/command-menu.tsx),
    Apple's global nav menus: the panel and the dimmed page fade,
    its entries fade down into place one after another */

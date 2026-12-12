@@ -183,7 +183,13 @@
     "lead": "{total} Projekte, davon {openSource} Open Source."
   },
   "Apps": {
-    "title": "Apps"
+    "title": "Apps",
+    "description": "Kleine, kostenlose Open-Source-Apps von Fabian Kleine, jede gebaut, um ein alltägliches Ärgernis zu beheben.",
+    "headline": "Kleine Apps.\nFür alltägliche Ärgernisse.",
+    "intro": "Tools, die ich gebaut habe, weil mir etwas immer wieder im Weg stand. Kostenlos, Open Source und bereit zum Download.",
+    "listTitle": "Gebaut für eine Sache. Und die richtig.",
+    "learnMore": "Weitere Infos",
+    "about": "über {title}"
   },
   "AppPage": {
     "languageLabel": "Sprachhinweis",
