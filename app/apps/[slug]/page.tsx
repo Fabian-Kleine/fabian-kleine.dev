@@ -61,7 +61,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <LocalNav
                 title={metadata.title}
                 back={{ href: "/apps", label: t("back") }}
-                icon={metadata.icon}
                 action={{ href: "#download", label: t("download") }}
             />
 

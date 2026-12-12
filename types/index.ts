@@ -83,6 +83,8 @@ export interface AppMetaData {
     img?: Themed;
     /** where it runs: a Windows app shows its screenshot on its own, a Mac app's sits on a MacBook's screen */
     os: "windows" | "macos";
+    /** the programming language it is written in, shown with its logo on /apps; `icon` is a key of `brandLogos` (lib/brand-logos.ts) or a SimpleIcons slug */
+    language: { name: string; icon: string };
     /** e.g. "Windows 10 and 11, x64" */
     platform: string;
     color: AppColor;

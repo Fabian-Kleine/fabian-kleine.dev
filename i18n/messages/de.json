@@ -189,7 +189,10 @@
     "intro": "Tools, die ich gebaut habe, weil mir etwas immer wieder im Weg stand. Kostenlos, Open Source und bereit zum Download.",
     "listTitle": "Gebaut für eine Sache. Und die richtig.",
     "learnMore": "Weitere Infos",
-    "about": "über {title}"
+    "about": "über {title}",
+    "platform": "Plattform",
+    "language": "Sprache",
+    "os": "{os, select, macos {macOS} other {Windows}}"
   },
   "AppPage": {
     "languageLabel": "Sprachhinweis",

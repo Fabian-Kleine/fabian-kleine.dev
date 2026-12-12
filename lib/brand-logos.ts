@@ -1,8 +1,10 @@
 import type { ComponentType, SVGProps } from "react";
 
+import { AppleLogo } from "@/components/logos/apple";
 import { AstroLogo } from "@/components/logos/astro";
 import { AxiosLogo } from "@/components/logos/axios";
 import { BootstrapLogo } from "@/components/logos/bootstrap";
+import { CsharpLogo } from "@/components/logos/csharp";
 import { CssLogo } from "@/components/logos/css";
 import { DrizzleLogo } from "@/components/logos/drizzle";
 import { ExpoLogo } from "@/components/logos/expo";
@@ -12,6 +14,7 @@ import { GithubLogo } from "@/components/logos/github";
 import { GitlabLogo } from "@/components/logos/gitlab";
 import { Html5Logo } from "@/components/logos/html5";
 import { JavascriptLogo } from "@/components/logos/javascript";
+import { MicrosoftWindowsLogo } from "@/components/logos/microsoft-windows";
 import { MongodbLogo } from "@/components/logos/mongodb";
 import { MysqlLogo } from "@/components/logos/mysql";
 import { NextjsLogo } from "@/components/logos/nextjs";
@@ -46,10 +49,12 @@ type LogoComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, "type"> & { var
  * the self-hosted SimpleIcons SVGs in public/icons/tech.
  */
 export const brandLogos: Record<string, { Logo: LogoComponent; color: string; mono: boolean; themed: boolean }> = {
+    "apple": { Logo: AppleLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "astro": { Logo: AstroLogo as LogoComponent, color: "#bc52ee", mono: true, themed: true },
     "axios": { Logo: AxiosLogo as LogoComponent, color: "#5a29e4", mono: true, themed: true },
     "bootstrap": { Logo: BootstrapLogo as LogoComponent, color: "#7e13f8", mono: true, themed: false },
     "claude": { Logo: ClaudeLogo as LogoComponent, color: "#000000", mono: true, themed: true },
+    "csharp": { Logo: CsharpLogo as LogoComponent, color: "#512bd4", mono: true, themed: true },
     "css": { Logo: CssLogo as LogoComponent, color: "#663399", mono: true, themed: true },
     "docker": { Logo: DockerLogo as LogoComponent, color: "#2496ed", mono: true, themed: true },
     "drizzle": { Logo: DrizzleLogo as LogoComponent, color: "#c5f74f", mono: true, themed: true },
@@ -81,6 +86,7 @@ export const brandLogos: Record<string, { Logo: LogoComponent; color: string; mo
     "vercel": { Logo: VercelLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "vite": { Logo: ViteLogo as LogoComponent, color: "#9135ff", mono: true, themed: true },
     "vue.js": { Logo: VueLogo as LogoComponent, color: "#41b883", mono: true, themed: true },
+    "windows": { Logo: MicrosoftWindowsLogo as LogoComponent, color: "#0078d4", mono: true, themed: false },
     "wordpress": { Logo: WordpressLogo as LogoComponent, color: "#21759b", mono: true, themed: true },
 };
 

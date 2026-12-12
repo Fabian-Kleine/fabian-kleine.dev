@@ -189,7 +189,10 @@
     "intro": "Tools I built because something kept getting in my way. Free, open source and ready to download.",
     "listTitle": "Made to fix one thing. And fix it well.",
     "learnMore": "Learn more",
-    "about": "about {title}"
+    "about": "about {title}",
+    "platform": "Platform",
+    "language": "Language",
+    "os": "{os, select, macos {macOS} other {Windows}}"
   },
   "AppPage": {
     "languageLabel": "Language notice",

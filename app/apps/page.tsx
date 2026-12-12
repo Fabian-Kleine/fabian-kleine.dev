@@ -9,6 +9,7 @@ import { getApps } from "@/lib/apps";
 import { appIcon } from "@/lib/expertise";
 import { pageMetadata } from "@/lib/metadata";
 import { getAllTech } from "@/lib/projects";
+import { TechIcon } from "@/components/tech-icon";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,6 +54,21 @@ export default async function Apps() {
                                 <img src={app.icon} alt="" className="size-10" />
                                 <h3 className="mt-3 font-heading text-2xl leading-tight font-semibold">{app.title}</h3>
                                 <p className="mt-3 text-muted-foreground text-pretty">{app.description}</p>
+                                {/* where it runs and what it is written in: one-color brand logos beside their names, like the App Store's info row */}
+                                <dl className="mt-4 flex gap-5">
+                                    {[
+                                        { term: t("platform"), name: t("os", { os: app.os }), icon: app.os === "macos" ? "apple" : "windows" },
+                                        { term: t("language"), name: app.language.name, icon: app.language.icon },
+                                    ].map(({ term, name, icon }) => (
+                                        <div key={term}>
+                                            <dt className="sr-only">{term}</dt>
+                                            <dd className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                <TechIcon name="" icon={icon} size={16} mono />
+                                                {name}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
                                 <ChevronLink href={`/apps/${app.route}`} className="mt-4">
                                     {t("learnMore")}
                                     <span className="sr-only"> {t("about", { title: app.title })}</span>
