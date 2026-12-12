@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
     agentUpgrade: "security",
+    // Turbopack's on-disk dev cache keeps corrupting in 16.4.6 (turbo-persistence panic "range end index … out of
+    // range for slice of length 8"), so dev compiles from memory only
+    turbopackFileSystemCacheForDev: false,
   },
 };
 
