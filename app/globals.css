@@ -473,7 +473,8 @@
   }
 }
 
-/* the nav's Apps flyout (components/nav-flyout.tsx), Apple's global nav menus: the panel and the dimmed page fade,
+/* the nav's Projects and Apps flyouts (components/nav-flyout.tsx) and its search panel (components/command-menu.tsx),
+   Apple's global nav menus: the panel and the dimmed page fade,
    its entries fade down into place one after another */
 .nav-flyout,
 .nav-flyout-scrim {
@@ -484,6 +485,20 @@
 .nav-flyout[data-open],
 .nav-flyout-scrim[data-open] {
   transition-delay: 0s;
+}
+/* the flyouts' shared background grows to the open menu's height and resizes when another menu takes over */
+.nav-flyout-bg {
+  transition:
+    height 0.32s cubic-bezier(0.4, 0, 0.6, 1),
+    visibility 0s 0.32s;
+}
+.nav-flyout-bg[data-open] {
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-flyout-bg {
+    transition: visibility 0s;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-flyout [data-flyout-item] {
@@ -498,6 +513,11 @@
     translate: 0 0;
     transition-duration: 0.32s;
     transition-delay: calc(0.08s + var(--i, 0) * 0.03s);
+  }
+  /* the search input comes in first and quicker (Apple's 240ms input intro), its Quick Links after it */
+  .nav-flyout[data-open] [data-flyout-item][data-search-input] {
+    transition-duration: 0.24s;
+    transition-delay: 0s;
   }
 }
 

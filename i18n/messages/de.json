@@ -16,18 +16,26 @@
     "theme": "Dunkelmodus umschalten",
     "toTop": "Nach oben",
     "flyout": {
-      "toggle": "Apps anzeigen",
-      "explore": "Apps entdecken",
-      "download": "Laden",
-      "downloadApp": "{title} laden",
-      "more": "Mehr",
-      "all": "Alle Apps"
+      "apps": {
+        "toggle": "Apps anzeigen",
+        "explore": "Apps entdecken",
+        "download": "Laden",
+        "downloadApp": "{title} laden",
+        "more": "Mehr",
+        "all": "Alle Apps"
+      },
+      "projects": {
+        "toggle": "Projekte anzeigen",
+        "explore": "Projekte entdecken",
+        "others": "Weitere Projekte",
+        "more": "Mehr",
+        "all": "Alle Projekte"
+      }
     }
   },
   "Search": {
     "open": "Suche",
     "title": "Suche",
-    "description": "Seiten, Projekte und Einstellungen durchsuchen",
     "placeholder": "fabian-kleine.dev durchsuchen",
     "empty": "Keine Ergebnisse.",
     "pages": "Seiten",
@@ -43,7 +51,8 @@
     "appearance": "Darstellung",
     "light": "Hell",
     "dark": "Dunkel",
-    "system": "Wie System"
+    "system": "Wie System",
+    "quickLinks": "Quick Links"
   },
   "LocaleSwitcher": {
     "label": "Sprache",

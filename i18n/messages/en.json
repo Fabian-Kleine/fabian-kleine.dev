@@ -16,18 +16,26 @@
     "theme": "Toggle dark mode",
     "toTop": "Back to top",
     "flyout": {
-      "toggle": "Show apps",
-      "explore": "Explore apps",
-      "download": "Download",
-      "downloadApp": "Download {title}",
-      "more": "More",
-      "all": "All apps"
+      "apps": {
+        "toggle": "Show apps",
+        "explore": "Explore apps",
+        "download": "Download",
+        "downloadApp": "Download {title}",
+        "more": "More",
+        "all": "All apps"
+      },
+      "projects": {
+        "toggle": "Show projects",
+        "explore": "Explore projects",
+        "others": "More projects",
+        "more": "More",
+        "all": "All projects"
+      }
     }
   },
   "Search": {
     "open": "Search",
     "title": "Search",
-    "description": "Search pages, projects and settings",
     "placeholder": "Search fabian-kleine.dev",
     "empty": "No results.",
     "pages": "Pages",
@@ -43,7 +51,8 @@
     "appearance": "Appearance",
     "light": "Light",
     "dark": "Dark",
-    "system": "Match system"
+    "system": "Match system",
+    "quickLinks": "Quick Links"
   },
   "LocaleSwitcher": {
     "label": "Language",
