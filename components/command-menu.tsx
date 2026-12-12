@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { create } from "zustand";
-import { DesktopIcon, EnvelopeSimpleIcon, FolderIcon, GithubLogoIcon, HouseIcon, MagnifyingGlassIcon, MoonIcon, StarIcon, SunIcon, TranslateIcon, UserIcon } from "@phosphor-icons/react/ssr";
+import { AppWindowIcon, DesktopIcon, EnvelopeSimpleIcon, FolderIcon, GithubLogoIcon, HouseIcon, MagnifyingGlassIcon, MoonIcon, StarIcon, SunIcon, TranslateIcon, UserIcon } from "@phosphor-icons/react/ssr";
 
 import {
     Command,
@@ -42,8 +42,10 @@ export function CommandMenuTrigger({ className }: { className?: string }) {
     );
 }
 
-/** Spotlight style quick navigation: pages, projects, contact, theme and language. Opens with Cmd/Ctrl+K */
-export function CommandMenu({ projects }: { projects: { title: string; route: string; description: string }[] }) {
+type Entry = { title: string; route: string; description: string };
+
+/** Spotlight style quick navigation: pages, projects, apps, contact, theme and language. Opens with Cmd/Ctrl+K */
+export function CommandMenu({ projects, apps }: { projects: Entry[]; apps: Entry[] }) {
     const t = useTranslations("Search");
     const tl = useTranslations("LocaleSwitcher");
     const router = useRouter();
@@ -72,6 +74,7 @@ export function CommandMenu({ projects }: { projects: { title: string; route: st
     const pages = [
         { label: t("home"), href: "/", icon: HouseIcon },
         { label: t("projects"), href: "/projects", icon: FolderIcon },
+        { label: t("apps"), href: "/apps", icon: AppWindowIcon },
         { label: t("about"), href: "/#about", icon: UserIcon },
         { label: t("expertise"), href: "/#expertise", icon: StarIcon },
     ];
@@ -101,6 +104,19 @@ export function CommandMenu({ projects }: { projects: { title: string; route: st
                                 >
                                     <FolderIcon />
                                     <span className="truncate">{project.title}</span>
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
+                        <CommandSeparator />
+                        <CommandGroup heading={t("appsGroup")}>
+                            {apps.map((app) => (
+                                <CommandItem
+                                    key={app.route}
+                                    value={`${app.title} ${app.description}`}
+                                    onSelect={() => run(() => router.push(`/apps/${app.route}`))}
+                                >
+                                    <AppWindowIcon />
+                                    <span className="truncate">{app.title}</span>
                                 </CommandItem>
                             ))}
                         </CommandGroup>

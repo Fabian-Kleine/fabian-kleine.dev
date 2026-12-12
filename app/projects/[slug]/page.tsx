@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowUpRightIcon, CaretLeftIcon, CaretRightIcon, CheckCircleIcon, GithubLogoIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon, CaretRightIcon, CheckCircleIcon, GithubLogoIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 
 import ImageVideo from "@/components/blog/image-video";
 import { TypographyH2, TypographyH3, TypographyH4 } from "@/components/blog/typography";
 import { ChevronLink } from "@/components/chevron-link";
+import { LocalNav } from "@/components/local-nav";
 import { FeatureViewer } from "@/components/project/feature-viewer";
 import { StoryHeading } from "@/components/project/story-heading";
 import { container } from "@/components/section";
@@ -61,24 +62,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
     return (
         <>
-            {/* ================= LOCAL NAV (Apple product sub-nav) ================= */}
-            <nav aria-label={metadata.title} className="glass sticky top-11 z-30 border-b border-foreground/8">
-                <div className={cn(container, "flex h-13 items-center justify-between gap-4")}>
-                    <div className="flex min-w-0 items-center gap-3">
-                        <Link href="/projects" className="flex items-center text-muted-foreground hover:text-foreground" aria-label={t("back")}>
-                            <CaretLeftIcon weight="bold" className="size-5" />
-                        </Link>
-                        <span className="truncate text-[21px] font-semibold tracking-[0.011em]">{metadata.title}</span>
-                    </div>
-                    {(metadata.demo || metadata.github) && (
-                        <Button asChild size="sm" className="px-3.5 text-xs">
-                            <a href={metadata.demo ?? metadata.github} target="_blank" rel="noopener noreferrer">
-                                {metadata.demo ? tp("liveDemo") : tp("sourceCode")}
-                            </a>
-                        </Button>
-                    )}
-                </div>
-            </nav>
+            <LocalNav
+                title={metadata.title}
+                back={{ href: "/projects", label: t("back") }}
+                action={(metadata.demo || metadata.github) ? {
+                    href: metadata.demo ?? metadata.github!,
+                    label: metadata.demo ? tp("liveDemo") : tp("sourceCode"),
+                    external: true,
+                } : undefined}
+            />
 
             {fallback && (
                 <div className={cn(container, "pt-6")}>

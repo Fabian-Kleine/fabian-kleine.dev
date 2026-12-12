@@ -8,12 +8,21 @@
     "main": "Hauptnavigation",
     "home": "Übersicht",
     "projects": "Projekte",
+    "apps": "Apps",
     "about": "Über mich",
     "expertise": "Schwerpunkte",
     "contact": "Kontakt",
     "toggle": "Menü öffnen",
     "theme": "Dunkelmodus umschalten",
-    "toTop": "Nach oben"
+    "toTop": "Nach oben",
+    "flyout": {
+      "toggle": "Apps anzeigen",
+      "explore": "Apps entdecken",
+      "download": "Laden",
+      "downloadApp": "{title} laden",
+      "more": "Mehr",
+      "all": "Alle Apps"
+    }
   },
   "Search": {
     "open": "Suche",
@@ -24,9 +33,11 @@
     "pages": "Seiten",
     "home": "Übersicht",
     "projects": "Alle Projekte",
+    "apps": "Alle Apps",
     "about": "Über mich",
     "expertise": "Schwerpunkte",
     "projectsGroup": "Projekte",
+    "appsGroup": "Apps",
     "actions": "Aktionen",
     "contact": "Nachricht schreiben",
     "appearance": "Darstellung",
@@ -161,6 +172,32 @@
     "eyebrow": "Projekte",
     "title": "Alles, was ich gebaut habe.",
     "lead": "{total} Projekte, davon {openSource} Open Source."
+  },
+  "Apps": {
+    "title": "Apps"
+  },
+  "AppPage": {
+    "languageLabel": "Sprachhinweis",
+    "languageFallback": "Diese App ist nur auf {language, select, en {Englisch} other {Deutsch}} beschrieben.",
+    "back": "Alle Apps",
+    "download": "Laden",
+    "downloadFile": "{name} laden",
+    "viewCode": "Quellcode ansehen",
+    "free": "Kostenlos und Open Source",
+    "version": "Version {version}",
+    "downloadEyebrow": "Download",
+    "downloadTitle": "Hol dir {title}.",
+    "downloadLead": "Kostenlos und Open Source, für {platform}.",
+    "allReleases": "Alle Releases",
+    "installTitle": "Schnell eingerichtet.",
+    "storyEyebrow": "Unter der Haube",
+    "storyTitle": "So funktioniert es.",
+    "moreTitle": "Mehr zu {title}.",
+    "screenshotSoon": "Screenshot folgt",
+    "moreLink": "Alles Weitere steht in der README auf GitHub",
+    "sourceCard": "Lies den <hl>Quellcode</hl> oder bau die App selbst.",
+    "releasesCard": "Sieh nach, was sich in <hl>jeder Version</hl> geändert hat.",
+    "issuesCard": "Einen Fehler gefunden? <hl>Eröffne ein Issue</hl> auf GitHub."
   },
   "Home": {
     "ribbon": {

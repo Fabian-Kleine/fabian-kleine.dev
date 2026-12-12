@@ -34,6 +34,64 @@ export interface ProjectFeature extends FeatureShot {
     text: string;
 }
 
+/** icons an app's feature tiles can show, by Phosphor name (registered in components/app/app-feature-icon.tsx) */
+export type AppFeatureIcon = "game-controller" | "eye" | "timer" | "shield-check" | "list-checks" | "lifebuoy";
+
+/** a tile of an app page's features section */
+export interface AppFeature {
+    title: string;
+    text: string;
+    /** shown large above the title when there is no `img` */
+    icon?: AppFeatureIcon;
+    /** a screenshot under the text, running off the tile's bottom edge */
+    img?: Themed;
+}
+
+/** an app's own color, one of the site's accent tokens (see `appColors` in lib/apps.ts): its feature tiles' icons and titles */
+export type AppColor = "green" | "pink" | "indigo" | "orange" | "turquoise";
+
+/** a file on the app's download section, e.g. one release asset */
+export interface AppDownload {
+    /** what the visitor picks, e.g. "Self-contained" */
+    name: string;
+    /** one line on who it is for */
+    text: string;
+    /** e.g. "46 MB" */
+    size?: string;
+    href: string;
+}
+
+export interface AppMetaData {
+    title: string;
+    /** one sentence, for the nav flyout, the share card and search engines */
+    description: string;
+    /** the app icon, square, with its own rounded shape and transparency */
+    icon: string;
+    /** the hero's big headline; a "\n" breaks it into two lines on wider screens */
+    headline: string;
+    /** the paragraph under the headline */
+    intro: string;
+    /** a screenshot of the app under the hero's text; a Mac app's is taken at the MacBook Pro's screen size (3026×1988),
+        a Windows app's shows at its own size (up to the content width), so take it at 1x or halve it */
+    img?: Themed;
+    /** where it runs: a Windows app shows its screenshot on its own, a Mac app's sits on a MacBook's screen */
+    os: "windows" | "macos";
+    /** e.g. "Windows 10 and 11, x64" */
+    platform: string;
+    color: AppColor;
+    version?: string;
+    /** where the hero's download button leads: the latest release, a store page */
+    download: string;
+    github?: string;
+    /** the features section's headline */
+    featuresTitle: string;
+    features: AppFeature[];
+    /** the files offered in the download section */
+    downloads?: AppDownload[];
+    /** numbered steps under the downloads */
+    install?: string[];
+}
+
 export interface ProjectMetaData {
     img: string;
     video?: string;

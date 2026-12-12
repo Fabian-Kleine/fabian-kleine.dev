@@ -407,6 +407,100 @@
   }
 }
 
+/* the app pages' hero (app/apps/[slug]), Apple Books' intro as measured in docs/app-download-hero.md: the icon fades
+   in big and low, then shrinks into place while it rises. Everything under it (.app-hero-follow) rides on the icon's
+   bottom edge: scale and offset share one eased progress, so that edge moves along the same curve, starting
+   offset + big - small lower. The name fades in once the icon has settled. The icon is laid out at its final size,
+   its big start overflowing it, so nothing jumps. Without motion all of it simply sits there */
+.app-hero {
+  --app-icon-small: 84px;
+  --app-icon-big: 414px;
+  --app-icon-scale: 0.2029; /* small / big */
+  --app-icon-start: 17svh; /* 155px at a 900px tall window */
+  --app-follow: calc(var(--app-icon-start) + var(--app-icon-big) - var(--app-icon-small));
+}
+.app-hero-icon {
+  width: var(--app-icon-small);
+  height: var(--app-icon-small);
+}
+@media (width < 40rem) {
+  .app-hero {
+    --app-icon-big: 288px;
+    --app-icon-scale: 0.2917;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-hero-icon {
+    width: var(--app-icon-big);
+    height: var(--app-icon-big);
+    max-width: none;
+    margin-bottom: calc(var(--app-icon-small) - var(--app-icon-big));
+    transform-origin: center top;
+    animation:
+      app-fade 0.5s ease-out both,
+      app-icon-shrink 1.5s cubic-bezier(0.42, 0, 0.58, 1) 0.3s both;
+  }
+  .app-hero-follow {
+    animation:
+      app-fade 0.6s ease-out 0.3s both,
+      app-follow 1.5s cubic-bezier(0.42, 0, 0.58, 1) 0.3s both;
+  }
+  .app-hero-name {
+    animation: app-fade 0.45s ease-out 1.55s both;
+  }
+}
+
+@keyframes app-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes app-follow {
+  from {
+    translate: 0 var(--app-follow);
+  }
+}
+
+@keyframes app-icon-shrink {
+  from {
+    translate: 0 var(--app-icon-start);
+    scale: 1;
+  }
+  to {
+    translate: 0 0;
+    scale: var(--app-icon-scale);
+  }
+}
+
+/* the nav's Apps flyout (components/nav-flyout.tsx), Apple's global nav menus: the panel and the dimmed page fade,
+   its entries fade down into place one after another */
+.nav-flyout,
+.nav-flyout-scrim {
+  transition:
+    opacity 0.24s cubic-bezier(0.4, 0, 0.6, 1),
+    visibility 0s 0.24s;
+}
+.nav-flyout[data-open],
+.nav-flyout-scrim[data-open] {
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-flyout [data-flyout-item] {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.24s cubic-bezier(0.4, 0, 0.6, 1),
+      translate 0.24s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .nav-flyout[data-open] [data-flyout-item] {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.32s;
+    transition-delay: calc(0.08s + var(--i, 0) * 0.03s);
+  }
+}
+
 /* tied to the scroll position like the value statements on apple.com/apple-arcade: each element fades in
    while its top climbs from 90% to 75% of the window, and back out on the way up. Browsers without
    scroll-driven animations just show it */

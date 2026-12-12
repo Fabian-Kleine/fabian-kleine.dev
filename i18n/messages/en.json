@@ -8,12 +8,21 @@
     "main": "Main",
     "home": "Overview",
     "projects": "Projects",
+    "apps": "Apps",
     "about": "About",
     "expertise": "Expertise",
     "contact": "Contact",
     "toggle": "Open menu",
     "theme": "Toggle dark mode",
-    "toTop": "Back to top"
+    "toTop": "Back to top",
+    "flyout": {
+      "toggle": "Show apps",
+      "explore": "Explore apps",
+      "download": "Download",
+      "downloadApp": "Download {title}",
+      "more": "More",
+      "all": "All apps"
+    }
   },
   "Search": {
     "open": "Search",
@@ -24,9 +33,11 @@
     "pages": "Pages",
     "home": "Overview",
     "projects": "All projects",
+    "apps": "All apps",
     "about": "About",
     "expertise": "Expertise",
     "projectsGroup": "Projects",
+    "appsGroup": "Apps",
     "actions": "Actions",
     "contact": "Send a message",
     "appearance": "Appearance",
@@ -161,6 +172,32 @@
     "eyebrow": "Projects",
     "title": "Everything I've built.",
     "lead": "{total} projects, {openSource} of them open source."
+  },
+  "Apps": {
+    "title": "Apps"
+  },
+  "AppPage": {
+    "languageLabel": "Language notice",
+    "languageFallback": "This app is only described in {language, select, de {German} other {English}}.",
+    "back": "All apps",
+    "download": "Download",
+    "downloadFile": "Download {name}",
+    "viewCode": "View source code",
+    "free": "Free and open source",
+    "version": "Version {version}",
+    "downloadEyebrow": "Download",
+    "downloadTitle": "Get {title}.",
+    "downloadLead": "Free and open source, for {platform}.",
+    "allReleases": "All releases",
+    "installTitle": "Up and running.",
+    "storyEyebrow": "Under the hood",
+    "storyTitle": "How it works.",
+    "moreTitle": "More on {title}.",
+    "screenshotSoon": "Screenshot coming soon",
+    "moreLink": "Everything else is in the README on GitHub",
+    "sourceCard": "Read the <hl>source code</hl>, or build the app yourself.",
+    "releasesCard": "See what changed in <hl>every release</hl>.",
+    "issuesCard": "Found a bug? <hl>Open an issue</hl> on GitHub."
   },
   "Home": {
     "ribbon": {

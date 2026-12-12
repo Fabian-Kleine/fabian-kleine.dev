@@ -12,6 +12,7 @@ import { ConsentBanner } from "@/components/consent-banner";
 import { CommandMenu } from "@/components/command-menu";
 import { RevealOnView } from "@/components/reveal-on-view";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { getApps } from "@/lib/apps";
 import { getProjects } from "@/lib/projects";
 import { pageMetadata, siteName, siteUrl } from "@/lib/metadata";
 
@@ -49,6 +50,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     const locale = await getLocale();
     const projects = await getProjects();
+    const apps = await getApps();
 
     return (
         // data-scroll-behavior: lets Next switch off the CSS smooth scrolling while it resets the scroll on navigation
@@ -64,7 +66,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                         <Footer />
                         <ScrollToTop />
                         <ConsentBanner />
-                        <CommandMenu projects={projects.map(({ title, route, description }) => ({ title, route, description }))} />
+                        <CommandMenu
+                            projects={projects.map(({ title, route, description }) => ({ title, route, description }))}
+                            apps={apps.map(({ title, route, description }) => ({ title, route, description }))}
+                        />
                         <RevealOnView />
                     </NextIntlClientProvider>
                 </ThemeProvider>

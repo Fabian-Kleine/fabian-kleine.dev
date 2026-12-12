@@ -9,6 +9,10 @@ interface Config {
         /** device mockup and caption position of each featured project in the homepage gallery */
         showcase: Record<string, Showcase>;
     }
+    apps: {
+        /** the apps with a download page under /apps/<slug>, from apps/<locale>/<slug>.mdx; also the nav flyout's order */
+        appsSlugs: string[];
+    }
     /** the techs in the homepage stack section, which groups them by `level`; within a level they keep this order */
     techStack: Tech[];
     certificates: Certificate[];
@@ -107,6 +111,11 @@ export const config: Config = {
             "home-dashboard": { device: "macbook-air", layout: "bottom" },
             "vue-vs-react": { device: "ipad-mini", layout: "top" },
         },
+    },
+    apps: {
+        appsSlugs: [
+            "powertoys-game-guard",
+        ],
     },
     techStack: [
         { name: "HTML", icon: "html5", level: 4 },

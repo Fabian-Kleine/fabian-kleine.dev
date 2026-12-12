@@ -7,22 +7,37 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger 
 import ContactDialog from "@/components/contact-dialog";
 import { CommandMenuTrigger } from "@/components/command-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { NAV_ITEMS } from "@/lib/nav";
+import { NavFlyout } from "@/components/nav-flyout";
+import { getApps } from "@/lib/apps";
+import { GITHUB_URL, NAV_ITEMS } from "@/lib/nav";
 
 /** Apple style global nav: thin frosted bar, centered links, search and theme on the right */
 export default async function Navbar() {
     const t = await getTranslations("Nav");
-    const link = "text-xs text-foreground/80 transition-colors hover:text-foreground";
+    const apps = await getApps();
+    // Apple's measured link hover: only the color, over .32s
+    const link = "text-xs text-foreground/80 transition-colors duration-320 ease-[cubic-bezier(0.4,0,0.6,1)] hover:text-foreground";
 
+    // the bar turns solid while the Apps flyout is open, so it reads as one panel with it
     return (
-        <header className="glass sticky top-0 z-40 border-b border-foreground/8">
+        <header className="glass sticky top-0 z-40 border-b border-foreground/8 has-data-flyout-open:bg-background">
             <nav aria-label={t("main")} className="mx-auto flex h-11 max-w-[1024px] items-center justify-between gap-6 px-3 sm:px-4">
                 <Link href="/" className="px-2 text-[15px] font-semibold tracking-[-0.01em]">
                     Fabian Kleine
                 </Link>
 
                 <ul className="hidden flex-1 items-center justify-center gap-9 md:flex">
-                    {NAV_ITEMS.map((item) => (
+                    {NAV_ITEMS.map((item) => item.key === "apps" ? (
+                        <NavFlyout
+                            key={item.href}
+                            href={item.href}
+                            label={t(item.key)}
+                            linkClassName={link}
+                            apps={apps.map(({ title, route, icon }) => ({ title, route, icon, download: t("flyout.downloadApp", { title }) }))}
+                            labels={{ toggle: t("flyout.toggle"), explore: t("flyout.explore"), download: t("flyout.download"), more: t("flyout.more"), all: t("flyout.all") }}
+                            githubUrl={GITHUB_URL}
+                        />
+                    ) : (
                         <li key={item.href}>
                             <Link href={item.href} className={link}>{t(item.key)}</Link>
                         </li>

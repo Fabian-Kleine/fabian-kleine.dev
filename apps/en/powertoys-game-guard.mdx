@@ -1,0 +1,93 @@
+export const metadata = {
+    title: "PowerToys Game Guard",
+    description: "A tray app that closes PowerToys while a fullscreen game runs and brings it back when you leave.",
+    icon: "/apps/powertoys-game-guard/icon.svg",
+    headline: "Alt+Space in a game.\nNo more surprises.",
+    intro: "PowerToys Run has no game mode, so Alt+Space can open it in the middle of a match. Game Guard sits in the tray, closes PowerToys when a fullscreen app takes over and reopens it as soon as you leave.",
+    os: "windows",
+    color: "green",
+    platform: "Windows 10 and 11, x64",
+    version: "1.0.0",
+    download: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/latest",
+    github: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard",
+    featuresTitle: "Out of the way.\nUntil you need it.",
+    features: [
+        {
+            title: "Knows when you play.",
+            text: "Only true fullscreen counts, never a maximized window.",
+            icon: "game-controller",
+        },
+        {
+            title: "Try it without risk.",
+            text: "Test mode shows what it sees, without touching PowerToys.",
+            icon: "eye",
+        },
+        {
+            title: "Patient by design.",
+            text: "Short waits let splash screens and quick alt-tabs pass.",
+            icon: "timer",
+        },
+        {
+            title: "PowerToys always comes back.",
+            text: "Even after a crash or a hard reboot.",
+            icon: "shield-check",
+        },
+        {
+            title: "Exclusions in a click.",
+            text: "Pick a running app, or catch a game with a countdown.",
+            icon: "list-checks",
+        },
+        {
+            title: "A safety net.",
+            text: "After 6 hours, PowerToys reopens no matter what.",
+            icon: "lifebuoy",
+        },
+    ],
+    downloads: [
+        {
+            name: "Framework-dependent",
+            text: "Needs the .NET 9 Desktop Runtime, which PowerToys already brings.",
+            size: "0.1 MB",
+            href: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/download/v1.0.0/PowerToysGameGuard-1.0.0-win-x64-framework-dependent.zip",
+        },
+        {
+            name: "Self-contained",
+            text: "Brings its own runtime and needs nothing else.",
+            size: "42.5 MB",
+            href: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/download/v1.0.0/PowerToysGameGuard-1.0.0-win-x64-self-contained.zip",
+        },
+    ],
+    install: [
+        "Unzip it somewhere permanent, for example C:\\Tools\\PowerToysGameGuard. The autostart entry remembers this path.",
+        "Run PowerToysGameGuard.exe. The settings open on the first start.",
+        "Tick Start with Windows.",
+    ],
+}
+
+# How it spots a game
+
+A window counts as fullscreen when it has **no title bar** and its rectangle covers its monitor's full rectangle. Both halves are needed.
+
+Geometry alone looks like enough, since a maximized window only fills the work area. It is wrong twice: a maximized window overhangs the monitor by its border width, and on a monitor without a taskbar the work area *is* the whole monitor. There, an ordinary maximized window looks exactly like a fullscreen one.
+
+The title bar settles it, since fullscreen and borderless fullscreen windows have none. The maximized flag is deliberately ignored, because plenty of games build their borderless fullscreen by maximizing a window without a title bar.
+
+The live status line names which case it saw, so a window that does not trigger says why:
+
+```
+Foreground: chrome.exe | maximised, not fullscreen | excluded | watching
+```
+
+A single sample that does not qualify is ignored for one second. Menus, tooltips and splash screens steal the foreground for a moment, and without that grace the countdown would start over every time.
+
+# Why it closes all of PowerToys
+
+The PowerToys log records the shortcut as invoked from its *centralized keyboard hook*, which lives in the main process. The main process can switch a single module off, but only through a named pipe whose name holds a new random GUID on every launch, out of reach for an outside tool. So closing the main process is the only reliable lever.
+
+# Built to restore
+
+Losing the restore is the failure that actually hurts, so:
+
+- `state.json` is written and flushed *before* PowerToys is closed.
+- On startup, a leftover state triggers an immediate restore. If a game really is still running, the guard closes PowerToys again within the wait time.
+- The restore also runs on Exit in the tray menu, when the process ends and when you sign out.

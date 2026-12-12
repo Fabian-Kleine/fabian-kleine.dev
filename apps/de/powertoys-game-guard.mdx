@@ -1,0 +1,94 @@
+export const metadata = {
+    title: "PowerToys Game Guard",
+    description: "Eine Tray-App, die PowerToys schließt, solange ein Spiel im Vollbild läuft, und es danach wieder öffnet.",
+    icon: "/apps/powertoys-game-guard/icon.svg",
+    headline: "Alt+Leertaste im Spiel.\nKeine Überraschungen mehr.",
+    intro: "PowerToys Run hat keinen Spielmodus, also kann Alt+Leertaste es mitten im Match öffnen. Game Guard sitzt im Tray, schließt PowerToys, sobald eine App im Vollbild übernimmt, und öffnet es wieder, wenn du sie verlässt.",
+    os: "windows",
+    img: "/apps/powertoys-game-guard/preview.png",
+    color: "green",
+    platform: "Windows 10 und 11, x64",
+    version: "1.0.0",
+    download: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/latest",
+    github: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard",
+    featuresTitle: "Unauffällig.\nBis du es brauchst.",
+    features: [
+        {
+            title: "Weiß, wann du spielst.",
+            text: "Nur echtes Vollbild zählt, nie ein maximiertes Fenster.",
+            icon: "game-controller",
+        },
+        {
+            title: "Gefahrlos ausprobieren.",
+            text: "Der Testmodus zeigt, was er sieht, ohne PowerToys anzufassen.",
+            icon: "eye",
+        },
+        {
+            title: "Mit Geduld gebaut.",
+            text: "Kurze Wartezeiten lassen Ladebildschirme und Alt+Tab durch.",
+            icon: "timer",
+        },
+        {
+            title: "PowerToys kommt immer zurück.",
+            text: "Auch nach einem Absturz oder harten Neustart.",
+            icon: "shield-check",
+        },
+        {
+            title: "Ausnahmen mit einem Klick.",
+            text: "Wähle eine laufende App oder fang ein Spiel per Countdown ein.",
+            icon: "list-checks",
+        },
+        {
+            title: "Ein Sicherheitsnetz.",
+            text: "Nach 6 Stunden kommt PowerToys in jedem Fall zurück.",
+            icon: "lifebuoy",
+        },
+    ],
+    downloads: [
+        {
+            name: "Framework-abhängig",
+            text: "Braucht die .NET 9 Desktop Runtime, die PowerToys schon mitbringt.",
+            size: "0,1 MB",
+            href: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/download/v1.0.0/PowerToysGameGuard-1.0.0-win-x64-framework-dependent.zip",
+        },
+        {
+            name: "Eigenständig",
+            text: "Bringt seine eigene Runtime mit und braucht sonst nichts.",
+            size: "42,5 MB",
+            href: "https://github.com/Fabian-Kleine/PowerToys-Game-Guard/releases/download/v1.0.0/PowerToysGameGuard-1.0.0-win-x64-self-contained.zip",
+        },
+    ],
+    install: [
+        "Entpacke es an einen festen Ort, zum Beispiel C:\\Tools\\PowerToysGameGuard. Der Autostart-Eintrag merkt sich diesen Pfad.",
+        "Starte PowerToysGameGuard.exe. Beim ersten Start öffnen sich die Einstellungen.",
+        "Setze den Haken bei Mit Windows starten.",
+    ],
+}
+
+# Wie er ein Spiel erkennt
+
+Ein Fenster gilt als Vollbild, wenn es **keine Titelleiste** hat und sein Rechteck das ganze Rechteck seines Monitors bedeckt. Beide Hälften sind nötig.
+
+Die Geometrie allein scheint zu reichen, da ein maximiertes Fenster nur den Arbeitsbereich füllt. Das stimmt gleich zweimal nicht: Ein maximiertes Fenster ragt um seine Rahmenbreite über den Monitor hinaus, und auf einem Monitor ohne Taskleiste *ist* der Arbeitsbereich der ganze Monitor. Dort sieht ein gewöhnliches maximiertes Fenster genauso aus wie eines im Vollbild.
+
+Die Titelleiste gibt den Ausschlag, denn Fenster im Vollbild und im randlosen Vollbild haben keine. Das Maximiert-Flag wird bewusst ignoriert, weil viele Spiele ihr randloses Vollbild bauen, indem sie ein Fenster ohne Titelleiste maximieren.
+
+Die Statuszeile nennt, welchen Fall sie gesehen hat. Ein Fenster, das nichts auslöst, sagt also, warum:
+
+```
+Foreground: chrome.exe | maximised, not fullscreen | excluded | watching
+```
+
+Eine einzelne Messung, die nicht passt, wird eine Sekunde lang ignoriert. Menüs, Tooltips und Ladebildschirme holen sich kurz den Vordergrund, und ohne diese Schonfrist finge der Countdown jedes Mal von vorn an.
+
+# Warum er ganz PowerToys schließt
+
+Das PowerToys-Protokoll verzeichnet die Tastenkombination als ausgelöst vom *zentralen Tastatur-Hook*, und der lebt im Hauptprozess. Der Hauptprozess kann ein einzelnes Modul abschalten, aber nur über eine Named Pipe, deren Name bei jedem Start eine neue zufällige GUID trägt, unerreichbar für ein Tool von außen. Den Hauptprozess zu schließen ist also der einzige verlässliche Hebel.
+
+# Gebaut fürs Wiederherstellen
+
+Das Wiederherstellen zu verlieren ist der Fehler, der wirklich wehtut, deshalb:
+
+- `state.json` wird geschrieben und gesichert, *bevor* PowerToys geschlossen wird.
+- Beim Start löst ein übrig gebliebener Zustand sofort eine Wiederherstellung aus. Läuft wirklich noch ein Spiel, schließt der Guard PowerToys innerhalb der Wartezeit wieder.
+- Die Wiederherstellung läuft auch bei Beenden im Tray-Menü, wenn der Prozess endet und wenn du dich abmeldest.
