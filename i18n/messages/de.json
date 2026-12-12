@@ -405,7 +405,7 @@
         "validUntil": "Gültig bis",
         "issuer": "Ausgestellt von"
       },
-      "device": "<logo></logo> in {count, plural, one {# Projekt} other {# Projekten}}, etwa {project}"
+      "device": "<logo></logo> in {count, plural, one {# Projekt} other {# Projekten}}, etwa diese Portfolio-Seite"
     },
     "taglines": {
       "react": "Schnelle, barrierearme Oberflächen, vom Entwurf bis zur fertigen App.",

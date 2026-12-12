@@ -249,7 +249,6 @@ function CardFace({ specialty }: { specialty: SpecialtyDetails }) {
                                 </span>
                             ),
                             count: specialty.projectCount,
-                            project: specialty.screenshot?.title ?? "",
                         })}
                     </p>
                     {/* the device runs off the card's right and bottom edges, like Apple's product shots */}

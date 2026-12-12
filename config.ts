@@ -106,7 +106,7 @@ export const config: Config = {
             "vue-vs-react"
         ],
         showcase: {
-            "portfolio-apple": { device: "ipad-pro", layout: "top" },
+            "portfolio-apple": { device: "tab-s12-ultra", layout: "top" },
             "portfolio-tactical": { device: "macbook-pro", layout: "side" },
             "home-dashboard": { device: "macbook-air", layout: "bottom" },
             "vue-vs-react": { device: "ipad-mini", layout: "top" },
@@ -187,8 +187,7 @@ export const config: Config = {
             id: "nextjs",
             name: "Next.js",
             tech: "next.js",
-            excludeProjects: ["mywishlists"],
-            card: { kind: "device", device: "ipad-pro", project: "favorlist" },
+            card: { kind: "device", device: "ipad-pro", project: "portfolio-apple" },
             extraPartners: [
                 { name: "TypeScript", icon: "typescript" },
                 { name: "Vercel", icon: "vercel" },
@@ -222,7 +221,7 @@ export const config: Config = {
             name: "Tailwind CSS",
             tech: "tailwindcss",
             card: { kind: "apps", white: ["tailwindcss", "react", "next.js", "vue.js"] },
-            excludePartners: ["postgresql", "drizzle", "supabase", "node.js", "express", "cheerio", "axios", "reactrouter"],
+            excludePartners: ["postgresql", "drizzle", "supabase", "node.js", "express", "cheerio", "axios", "reactrouter", "primevue", "typescript", "vite"],
         },
     ],
     cookies: {

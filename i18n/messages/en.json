@@ -405,7 +405,7 @@
         "validUntil": "Valid until",
         "issuer": "Issued by"
       },
-      "device": "<logo></logo> in {count, plural, one {# project} other {# projects}}, like {project}"
+      "device": "<logo></logo> in {count, plural, one {# project} other {# projects}}, like this portfolio page"
     },
     "taglines": {
       "react": "Fast, accessible interfaces, from the first sketch to the finished app.",
