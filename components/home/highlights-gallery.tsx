@@ -20,7 +20,12 @@ type Status = "playing" | "paused" | "ended";
 type Intro = "idle" | "running" | "done";
 
 /** the controls' glass, centered so it grows from the middle */
-const glass = "absolute top-1/2 left-1/2 size-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-chip backdrop-blur-sm backdrop-saturate-150";
+const glass = "absolute top-1/2 left-1/2 size-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-chip";
+/**
+ * the glass's blur, only once the intro is over: iOS WebKit stops repainting backdrop-filter layers whose size
+ * is animated inside the sticky, flying control, and leaves the shapes frozen mid-morph
+ */
+const blur = "backdrop-blur-sm backdrop-saturate-150";
 
 export type HighlightSlide = {
     id: string;
@@ -354,7 +359,7 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
                     />
                     {/* each control's glass sits on its own layer, so the shapes can morph while the content fades in on top */}
                     <div ref={pillRef} role="group" aria-label={labels.nav} className="relative flex h-11 items-center px-3">
-                        <span ref={pillBgRef} aria-hidden className={glass} />
+                        <span ref={pillBgRef} aria-hidden className={cn(glass, intro === "done" && blur)} />
                         {slides.map((slide, i) => {
                             const active = i === index;
                             return (
@@ -380,7 +385,7 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
                     </div>
                     {/* the whole circle gives when pressed, not just the icon */}
                     <div ref={playRef} className="group/play relative size-11 transition-transform duration-200 has-[button:active]:scale-95">
-                        <span ref={playBgRef} aria-hidden className={cn(glass, "transition-colors group-hover/play:bg-chip-hover")} />
+                        <span ref={playBgRef} aria-hidden className={cn(glass, intro === "done" && blur, "transition-colors group-hover/play:bg-chip-hover")} />
                         <Button
                             variant="chip"
                             size="icon-xl"
