@@ -4,10 +4,11 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { DeviceDuoFrame } from "@/components/home/device-duo-frame";
 import { DeviceFrame } from "@/components/home/device-frame";
 import { INTRO_COMPLETE_MS, playControlsIntro } from "@/components/home/highlights-intro";
 import { isExternalUrl, useExternalMedia } from "@/lib/consent";
-import type { Device, ShowcaseLayout } from "@/lib/devices";
+import type { Device, DeviceDuo, ShowcaseLayout } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 
 /** how long a slide without a playing video (still image) stays before the gallery moves on */
@@ -33,8 +34,9 @@ export type HighlightSlide = {
     dotLabel: string;
     caption: React.ReactNode;
     /** project preview, shown on the screen of `device`; slides without media show `panel` and end the autoplay */
-    media?: { title: string; img: string; video?: string };
-    device?: Device;
+    media?: { title: string; img: string; video?: string; imgMobile?: string };
+    /** a single device, or a duo whose phone shows `media.imgMobile` (else `img`) */
+    device?: Device | DeviceDuo;
     layout: ShowcaseLayout;
     panel?: React.ReactNode;
 };
@@ -330,9 +332,26 @@ export function HighlightsGallery({ slides, label, labels }: HighlightsGalleryPr
                                                 "absolute left-1/2 w-[88%] -translate-x-1/2 cursor-pointer md:w-[76%]",
                                                 slide.layout === "bottom" ? "bottom-6 sm:bottom-10" : "top-6 sm:top-10",
                                                 slide.layout === "side" && "md:top-1/2 md:left-[6%] md:w-[112%] md:translate-x-0 md:-translate-y-1/2",
+                                                // a duo's phone stands at its right edge, so it stays inside the card instead of running off it
+                                                slide.layout === "side" && "laptop" in slide.device && "md:left-0 md:w-[92%]",
+                                                // and is taller than a lone laptop, so above or below the caption it gets a little narrower to fit the card
+                                                slide.layout !== "side" && "laptop" in slide.device && "md:w-[66%]",
                                             )}
                                         >
-                                            <DeviceFrame device={slide.device} sizes="(min-width: 1024px) 800px, 90vw">{media}</DeviceFrame>
+                                            {"laptop" in slide.device ? (
+                                                <DeviceDuoFrame
+                                                    duo={slide.device}
+                                                    sizes="(min-width: 1024px) 800px, 90vw"
+                                                    phoneSizes="(min-width: 1024px) 160px, 18vw"
+                                                    laptop={media}
+                                                    phone={
+                                                        // eslint-disable-next-line @next/next/no-img-element
+                                                        <img src={slide.media?.imgMobile ?? slide.media?.img} alt="" loading="lazy" className="block size-full object-cover object-top" />
+                                                    }
+                                                />
+                                            ) : (
+                                                <DeviceFrame device={slide.device} sizes="(min-width: 1024px) 800px, 90vw">{media}</DeviceFrame>
+                                            )}
                                         </div>
                                     ) : (
                                         // the panel lays itself out over the whole area under the caption and may run off the card's edges

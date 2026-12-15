@@ -5,7 +5,7 @@ import { ChevronLink } from "@/components/chevron-link";
 import { DeviceFrame } from "@/components/home/device-frame";
 import { HighlightsGallery, type HighlightSlide } from "@/components/home/highlights-gallery";
 import { config } from "@/config";
-import { defaultShowcases, devices, type ShowcaseLayout } from "@/lib/devices";
+import { defaultShowcases, devices, duos, isDuo, type ShowcaseLayout } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/projects";
 
@@ -71,8 +71,8 @@ export async function ProjectGallery({ projects, more }: { projects: Project[]; 
         return {
             id: project.title,
             dotLabel: t("show", { title: project.title }),
-            media: { title: project.title, img: project.img, video: project.video },
-            device: devices[showcase.device],
+            media: { title: project.title, img: project.img, video: project.video, imgMobile: project.imgMobile },
+            device: isDuo(showcase.device) ? duos[showcase.device] : devices[showcase.device],
             layout: showcase.layout,
             caption: (
                 <div className={cn("flex flex-col gap-3", text)}>

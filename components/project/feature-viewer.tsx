@@ -14,6 +14,7 @@ import {
     PlusCircleIcon,
     XIcon,
 } from "@phosphor-icons/react/ssr";
+import { DeviceDuoFrame } from "@/components/home/device-duo-frame";
 import { DeviceFrame } from "@/components/home/device-frame";
 import { GlassPhoneDuo } from "@/components/glassyui/glass-phone-duo";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,7 @@ import {
     type StageMotion,
 } from "@/components/project/feature-motion";
 import { isExternalUrl, useExternalMedia } from "@/lib/consent";
-import { devices } from "@/lib/devices";
+import { devices, duos, isDuo } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 import type { FeatureIcon, FeatureShot, ProjectFeature, Themed } from "@/types";
 
@@ -97,11 +98,12 @@ function Slide({
     // a video from a third-party host waits for consent; until then its screenshot stands in
     const video = playableVideo(shot, externalMedia);
     const poster = typeof shot.img === "object" ? shot.img.light : shot.img;
-    const device = shot.device ? devices[shot.device] : null;
+    const duo = shot.device && isDuo(shot.device) ? duos[shot.device] : null;
+    const device = shot.device && !isDuo(shot.device) ? devices[shot.device] : null;
     const Icon = shot.icon ? icons[shot.icon] : null;
 
     // on a screen the media fills it; on its own it keeps its shape and fits the stage
-    const mediaClass = device
+    const mediaClass = device || duo
         ? "block size-full object-cover object-top"
         : "block max-h-[100cqh] max-w-full rounded-card shadow-product";
     const media = video ? (
@@ -151,6 +153,20 @@ function Slide({
             ) : shot.mockup ? (
                 // a device picture with the screenshot already edited onto its screen
                 <ThemedImg src={shot.mockup} alt={alt} loading="lazy" className="block max-h-[100cqh] max-w-full" />
+            ) : media && duo ? (
+                <DeviceDuoFrame
+                    duo={duo}
+                    sizes="(min-width: 768px) 720px, 92vw"
+                    phoneSizes="(min-width: 768px) 140px, 18vw"
+                    style={{ width: `min(100cqw, 100cqh * ${duo.width / duo.height})` }}
+                    className="flex-none"
+                    laptop={media}
+                    phone={
+                        (shot.imgMobile ?? shot.img) && (
+                            <ThemedImg src={(shot.imgMobile ?? shot.img)!} alt="" loading="lazy" className="block size-full object-cover object-top" />
+                        )
+                    }
+                />
             ) : media && device ? (
                 <DeviceFrame
                     device={device}

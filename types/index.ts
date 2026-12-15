@@ -1,4 +1,4 @@
-import type { DeviceName } from "@/lib/devices";
+import type { ShowcaseDevice } from "@/lib/devices";
 
 /** a file in one version, or in one for the light and one for the dark theme */
 export type Themed = string | { light: string; dark: string };
@@ -18,8 +18,13 @@ export interface FeatureShot {
     video?: string;
     /** the screenshot, or the video's poster; take it at the device's screen size */
     img?: Themed;
-    /** the device whose screen shows the video or screenshot (see lib/devices.ts); without one it stands on its own */
-    device?: DeviceName;
+    /**
+     * the device whose screen shows the video or screenshot (see lib/devices.ts); without one it stands on its own.
+     * A duo (`macbook-iphone`) shows them on the laptop and `imgMobile` on the phone.
+     */
+    device?: ShowcaseDevice;
+    /** a duo's phone screen: the mobile version, taken at the upright iPhone's screen size (1206×2622); defaults to `img` */
+    imgMobile?: Themed;
     /**
      * a folding phone (GlassyUI's GlassPhoneDuo) in place of the other media: it opens from its cover to the
      * inner display whenever the slide is shown. `screen` is landscape at 2670×1878, `cover` portrait at 1398×2034.
@@ -103,6 +108,8 @@ export interface AppMetaData {
 
 export interface ProjectMetaData {
     img: string;
+    /** the mobile version, for the phone of a `macbook-iphone` showcase in the homepage gallery (1206×2622); defaults to `img` */
+    imgMobile?: string;
     video?: string;
     title: string;
     description: string;

@@ -88,10 +88,37 @@ export const devices = {
 
 export type DeviceName = keyof typeof devices;
 
+/** a device placed in a duo's box, in the box's own units */
+type DuoPart = { device: Device; x: number; y: number; width: number };
+
+/**
+ * Two devices shown together: a laptop with the screenshot and a phone standing in front of it with the
+ * mobile version. `width` and `height` are the whole box's, the parts' positions are measured in it.
+ */
+export type DeviceDuo = { width: number; height: number; laptop: DuoPart; phone: DuoPart };
+
+export const duos = {
+    // the MacBook Pro at its own size, with the iPhone 18 Pro upright in front of its right corner, standing a little lower,
+    // at about its real size beside the laptop (1500 units tall against the MacBook's 2540)
+    "macbook-iphone": {
+        width: 4034,
+        height: 2580,
+        laptop: { device: devices["macbook-pro"], x: 0, y: 0, width: 3860 },
+        phone: { device: devices["iphone-18-pro-portrait"], x: 3300, y: 1080, width: 734 },
+    },
+} satisfies Record<string, DeviceDuo>;
+
+export type DuoName = keyof typeof duos;
+
+/** a single device or a duo, for the gallery's showcases and the feature viewers */
+export type ShowcaseDevice = DeviceName | DuoName;
+
+export const isDuo = (name: ShowcaseDevice): name is DuoName => name in duos;
+
 /** where the caption sits: above the device, beside it (md and up, above on phones) or below it */
 export type ShowcaseLayout = "top" | "side" | "bottom";
 
-export type Showcase = { device: DeviceName; layout: ShowcaseLayout };
+export type Showcase = { device: ShowcaseDevice; layout: ShowcaseLayout };
 
 /** used in turn for featured projects without an entry in `config.projects.showcase` */
 export const defaultShowcases: Showcase[] = [

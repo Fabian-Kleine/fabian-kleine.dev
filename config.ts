@@ -106,7 +106,7 @@ export const config: Config = {
             "vue-vs-react"
         ],
         showcase: {
-            "portfolio-apple": { device: "tab-s12-ultra", layout: "top" },
+            "portfolio-apple": { device: "macbook-iphone", layout: "top" },
             "portfolio-tactical": { device: "macbook-pro", layout: "side" },
             "home-dashboard": { device: "macbook-air", layout: "bottom" },
             "vue-vs-react": { device: "ipad-mini", layout: "top" },
