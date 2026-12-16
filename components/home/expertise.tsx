@@ -5,13 +5,14 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ArrowUpRightIcon, DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, XIcon } from "@phosphor-icons/react/ssr";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { Separator } from "@/components/ui/separator";
 import { NAV_OFFSET, morph, reducedMotion, useDesktop } from "@/components/home/card-morph";
+import { CertificateScroller, useValidUntil } from "@/components/home/certificate-scroller";
 import { DeviceFrame } from "@/components/home/device-frame";
 import { StatusBar } from "@/components/home/status-bar";
 import { AppTile, maskStyle } from "@/components/app-tile";
@@ -372,6 +373,7 @@ function WalletScreen({ specialty }: { specialty: SpecialtyDetails }) {
  */
 function CertificatePass({ cert, tech, color, index, count }: { cert: SpecialtyDetails["certificates"][number]; tech: string; color: string; index: number; count: number }) {
     const t = useTranslations("Expertise.cards.pass");
+    const validUntil = useValidUntil();
     const depth = count - 1 - index;
     // "Shopware 6 Certified Backend Developer" → "Backend Developer"
     const title = cert.name.includes(" Certified ") ? cert.name.split(" Certified ")[1] : cert.name;
@@ -395,7 +397,7 @@ function CertificatePass({ cert, tech, color, index, count }: { cert: SpecialtyD
                 <span className="truncate text-[4.2cqi] font-semibold">{title}</span>
             </span>
             <span className="mt-auto flex gap-[7cqi] text-left">
-                {cert.validUntil && <PassField label={t("validUntil")} value={cert.validUntil} />}
+                {cert.validUntil && <PassField label={t("validUntil")} value={validUntil(cert.validUntil)} />}
                 <PassField label={t("issuer")} value={cert.issuer} />
             </span>
         </span>
@@ -503,7 +505,7 @@ function SpecialtyPanel({ specialty, ref, titleRef, onClose }: { specialty: Spec
                     </div>
                 </div>
                 <div data-morph-fade>
-                    <SpecialtyFacts specialty={specialty} wide />
+                    <SpecialtyFacts specialty={specialty} />
                 </div>
             </div>
         </div>
@@ -524,45 +526,12 @@ function SpecialtyStats({ specialty, className }: { specialty: SpecialtyDetails;
 }
 
 /** certificates, the projects that use the technology and the technologies it is paired with */
-function SpecialtyFacts({ specialty, wide }: { specialty: SpecialtyDetails; wide?: boolean }) {
+function SpecialtyFacts({ specialty }: { specialty: SpecialtyDetails }) {
     const t = useTranslations("Expertise");
 
     return (
         <div className="flex flex-col gap-6">
-            {specialty.certificates.length > 0 && (
-                <section className="flex flex-col gap-3">
-                    <h4 className="text-[17px] font-semibold">{t("certifications")}</h4>
-                    <div className={cn("grid gap-3", wide ? "sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3")}>
-                        {specialty.certificates.map((cert) => (
-                            <a
-                                key={cert.file}
-                                href={`/certificats/${cert.file}.png`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group/cert flex flex-col overflow-hidden rounded-card bg-surface ring-1 ring-foreground/5 transition-shadow outline-none hover:ring-foreground/15 focus-visible:focus-ring"
-                            >
-                                <span className="relative block aspect-4/3">
-                                    <Image
-                                        src={`/certificats/${cert.file}.png`}
-                                        alt={cert.name}
-                                        fill
-                                        sizes="(max-width: 768px) 50vw, 220px"
-                                        className="object-contain p-3 transition-transform duration-500 group-hover/cert:scale-[1.03]"
-                                    />
-                                </span>
-                                <span className="flex flex-1 flex-col gap-1 p-3">
-                                    <span className="text-sm leading-snug font-semibold">{cert.name}</span>
-                                    {cert.validUntil && <span className="text-xs text-muted-foreground">{t("validUntil", { date: cert.validUntil })}</span>}
-                                    <span className="mt-auto flex items-center gap-0.5 pt-1 text-xs text-link">
-                                        {cert.issuer}
-                                        <ArrowUpRightIcon weight="bold" className="size-3" />
-                                    </span>
-                                </span>
-                            </a>
-                        ))}
-                    </div>
-                </section>
-            )}
+            {specialty.certificates.length > 0 && <CertificateScroller certificates={specialty.certificates} />}
 
             {specialty.certificates.length > 0 && (specialty.projects.length > 0 || specialty.partners.length > 0) && <Separator />}
 

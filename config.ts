@@ -44,6 +44,7 @@ export interface Certificate {
     name: string;
     file: string;
     issuer: string;
+    /** ISO date (YYYY-MM or YYYY-MM-DD), shown as month and year in the visitor's locale */
     validUntil?: string;
 }
 
@@ -153,19 +154,25 @@ export const config: Config = {
             name: "Shopware 6 Certified Backend Developer",
             file: "shopware6-certified-backend-developer",
             issuer: "Shopware AG",
-            validUntil: "April 2027",
+            validUntil: "2027-04",
         },
         {
             name: "Shopware 6 Certified Backend Developer (Intermediate)",
             file: "shopware6-certified-backend-developer-intermediate",
             issuer: "Shopware AG",
-            validUntil: "April 2027",
+            validUntil: "2027-04",
         },
         {
             name: "Shopware 6 Certified Frontend Developer",
             file: "shopware6-certified-frontend-developer",
             issuer: "Shopware AG",
-            validUntil: "April 2027",
+            validUntil: "2027-04",
+        },
+        {
+            name: "Shopware 6 Certified Frontend Developer (Intermediate)",
+            file: "shopware6-certified-frontend-developer-intermediate",
+            issuer: "Shopware AG",
+            validUntil: "2027-12-16",
         },
     ],
     specialties: [

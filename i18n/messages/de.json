@@ -397,6 +397,8 @@
     "close": "Details schließen",
     "certifications": "Zertifikate",
     "validUntil": "Gültig bis {date}",
+    "previous": "Vorherige Zertifikate",
+    "next": "Nächste Zertifikate",
     "usedIn": "Eingesetzt in",
     "partners": "Passt gut zu",
     "cards": {
@@ -414,7 +416,7 @@
     "items": {
       "shopware": {
         "unit": "Commerce-Spezialist",
-        "summary": "Mein Arbeitsalltag in einer Shopware-Agentur: Kundenshops aufbauen und betreuen sowie Plugins für den Shopware Store entwickeln. Dazu offiziell zertifiziert von der Shopware AG: Backend-Entwicklung auf zwei Stufen und Frontend-Entwicklung für die Storefront.",
+        "summary": "Mein Arbeitsalltag in einer Shopware-Agentur: Kundenshops aufbauen und betreuen sowie Plugins für den Shopware Store entwickeln. Dazu offiziell zertifiziert von der Shopware AG: Backend-Entwicklung und Frontend-Entwicklung für die Storefront, jeweils auf zwei Stufen.",
         "work": [
           "Kundenshops in einer Shopware-Agentur (Aufbau und Betreuung)",
           "Shopware-Store-Plugin (eigenständig entwickelt)",
