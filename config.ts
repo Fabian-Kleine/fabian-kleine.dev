@@ -3,8 +3,6 @@ import type { DeviceName, Showcase } from "@/lib/devices";
 interface Config {
     projects: {
         projectsSlugs: string[];
-        /** the project in the scroll-expanding spotlight under the hero; it may also be a featured project */
-        spotlightProjectSlug: string;
         featuredProjectsSlugs: string[];
         /** device mockup and caption position of each featured project in the homepage gallery */
         showcase: Record<string, Showcase>;
@@ -99,7 +97,6 @@ export const config: Config = {
             "portfolio-legacy",
             "r6-creative-hub"
         ],
-        spotlightProjectSlug: "swiftcn",
         featuredProjectsSlugs: [
             "portfolio-apple",
             "portfolio-tactical",
@@ -232,7 +229,8 @@ export const config: Config = {
         },
     ],
     cookies: {
-        cookieConsent: true
+        // off: every video is self-hosted in public/videos, so there is nothing external to ask about
+        cookieConsent: false
     },
     legal: {
         // TODO: fill in before going live

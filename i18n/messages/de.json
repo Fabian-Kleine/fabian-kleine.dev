@@ -229,8 +229,13 @@
       "viewProjects": "Projekte ansehen",
       "contact": "Kontakt aufnehmen"
     },
-    "spotlight": {
-      "eyebrow": "{newest, select, true {Neuestes Projekt} other {Im Fokus}}"
+    "statement": {
+      "title": "Design. Build. Ship."
+    },
+    "apps": {
+      "title": "Gebaut, weil mich etwas gestört hat.",
+      "lead": "Kleine Tools für mein eigenes Setup. Kostenlos, Open Source und bereit zum Download.",
+      "version": "Version"
     },
     "projects": {
       "title": "Ausgewählte Projekte",

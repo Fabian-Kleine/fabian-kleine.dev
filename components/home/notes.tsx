@@ -32,11 +32,11 @@ import { cn } from "@/lib/utils";
 type NoteId = "agents" | "privacy" | "skills";
 type NoteIcon = (props: { className?: string }) => React.ReactNode;
 
-/** the three notes in the order shown; `color` tints the icon and the highlighted words */
+/** the three notes in the order shown; `color` tints the icon and the highlighted words (in dark mode the statement's gradient) */
 const NOTES: { id: NoteId; Icon: NoteIcon; color: string }[] = [
-    { id: "agents", Icon: ({ className }) => <CpuIcon aria-hidden="true" className={className} />, color: "text-level-4" },
-    { id: "privacy", Icon: ({ className }) => <FingerprintIcon aria-hidden="true" className={className} />, color: "text-level-3" },
-    { id: "skills", Icon: ({ className }) => <GraduationCapIcon aria-hidden="true" className={className} />, color: "text-turquoise" },
+    { id: "agents", Icon: ({ className }) => <CpuIcon aria-hidden="true" className={className} />, color: "text-level-4 dark:icon-gradient-statement" },
+    { id: "privacy", Icon: ({ className }) => <FingerprintIcon aria-hidden="true" className={className} />, color: "text-level-3 dark:icon-gradient-statement" },
+    { id: "skills", Icon: ({ className }) => <GraduationCapIcon aria-hidden="true" className={className} />, color: "text-turquoise dark:icon-gradient-statement" },
 ];
 
 const flag = "h-6 w-8 rounded-[3px] ring-1 ring-foreground/10";
@@ -164,10 +164,20 @@ export function Notes() {
         morph({ stage, panel, card, collapsedHeight: gridRef.current.offsetHeight, opening: false }).then(done);
     }
 
-    const sentence = (id: NoteId, color: string) => t.rich(`${id}.card`, { hl: (chunks) => <span className={color}>{chunks}</span> });
+    const sentence = (id: NoteId, color: string) => t.rich(`${id}.card`, { hl: (chunks) => <span className={cn(color, "dark:text-gradient-statement")}>{chunks}</span> });
 
     return (
         <>
+            {/* the statement's gradient for the icons in dark mode (`icon-gradient-statement`), running corner to corner, defined once for the cards and the drawer */}
+            <svg aria-hidden="true" className="absolute size-0 overflow-hidden">
+                <defs>
+                    <linearGradient id="statement-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" style={{ stopColor: "var(--statement-from)" }} />
+                        <stop offset="0.5" style={{ stopColor: "var(--statement-via)" }} />
+                        <stop offset="1" style={{ stopColor: "var(--statement-to)" }} />
+                    </linearGradient>
+                </defs>
+            </svg>
             {/* the panel and the grid share one cell, so the panel covers the grid exactly and the stage grows with whichever is taller */}
             <div ref={stageRef} className="grid text-left">
                 {panelOpen && (

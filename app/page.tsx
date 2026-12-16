@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { EnvelopeSimpleIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr";
@@ -13,15 +12,16 @@ import { TechIcon } from "@/components/tech-icon";
 import { Expertise } from "@/components/home/expertise";
 import { Notes } from "@/components/home/notes";
 import { ProjectGallery } from "@/components/home/project-gallery";
+import { StatementReveal } from "@/components/home/statement-reveal";
+import { AppsBand } from "@/components/home/apps-band";
 import { MapsPhone } from "@/components/home/maps-phone";
 import { FloatingPill } from "@/components/home/floating-pill";
 import { LocalTime } from "@/components/home/local-time";
 import { MetallicText } from "@/components/metallic-text";
-import ScrollExpand from "@/components/react-bits/scroll-expand";
 import { config } from "@/config";
 import { getSpecialties } from "@/lib/expertise";
 import { GITHUB_URL } from "@/lib/nav";
-import { getAllTech, getProjects, type Project } from "@/lib/projects";
+import { getAllTech, getProjects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 /** heading color of each skill level; none is the action blue, which means clickable */
@@ -35,8 +35,6 @@ export default async function Home() {
     const allTech = getAllTech();
     const specialties = await getSpecialties();
     const latest = projects[0];
-    const [spotlight] = await getProjects([config.projects.spotlightProjectSlug]);
-    const spotlightEyebrow = t("spotlight.eyebrow", { newest: String(spotlight.title === latest.title) });
 
     /* the stack as one statement per skill level, the strongest first */
     const stack = config.techStack;
@@ -53,7 +51,7 @@ export default async function Home() {
             </p>
 
             {/* ================= HERO ================= */}
-            <section aria-labelledby="hero-title" className="pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(3.5rem,8vw,5.5rem)] md:pb-0">
+            <section aria-labelledby="hero-title" className="pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(4.5rem,11vw,8rem)]">
                 <div className={cn(container, "flex flex-col items-center text-center")}>
                     <Badge asChild variant="secondary" className="hero-in h-7 gap-2 px-3 text-[13px]">
                         <a href="#contact"><StatusDot />{t("hero.available")}</a>
@@ -77,46 +75,19 @@ export default async function Home() {
                 </div>
             </section>
 
-            {/* ================= SPOTLIGHT ================= */}
-            {/* config.projects.spotlightProjectSlug grows from a framed picture to full bleed while scrolling (Apple product film) */}
-            <section aria-label={spotlightEyebrow}>
-                <ScrollExpand
-                    className="hidden md:block"
-                    useWindowScroll
-                    src={spotlight.img}
-                    alt={spotlight.title}
-                    title={spotlight.title}
-                    startWidth={68}
-                    startHeight={66}
-                    startRadius={28}
-                    mediaZoom={1.15}
-                    scrollDistance={0.9}
-                    holdDistance={0.3}
-                    overlayScrim={0.7}
-                >
-                    <div className="dark mt-auto mb-[2%] flex max-w-2xl flex-col items-center gap-3 rounded-tile bg-black/55 px-10 py-8 text-foreground ring-1 ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
-                        <p className="type-eyebrow text-muted-foreground">{spotlightEyebrow}</p>
-                        <h2 className="type-headline">{spotlight.title}</h2>
-                        <p className="type-lead text-pretty first-letter:uppercase">{spotlight.description}</p>
-                        <SpotlightLinks project={spotlight} className="mt-3" />
-                    </div>
-                </ScrollExpand>
-                {/* phones get a plain framed picture, a portrait crop of a screenshot would hide most of it */}
-                <div className={cn(container, "flex flex-col items-center gap-4 text-center md:hidden")}>
-                    <Image src={spotlight.img} alt={spotlight.title} width={1600} height={900} sizes="(max-width: 768px) 100vw, 1px" className="aspect-video w-full rounded-card object-cover shadow-product ring-1 ring-foreground/10" />
-                    <p className="mt-4 type-eyebrow text-muted-foreground">{spotlightEyebrow}</p>
-                    <h2 className="type-title">{spotlight.title}</h2>
-                    <p className="text-[17px] text-muted-foreground text-pretty first-letter:uppercase">{spotlight.description}</p>
-                    <SpotlightLinks project={spotlight} />
-                </div>
-            </section>
+            {/* ================= STATEMENT ================= */}
+            {/* Apple's text reveal: the video closes into the letters, then the headline takes a gradient */}
+            <StatementReveal title={t("statement.title")} video="/videos/hero.mp4" />
 
             {/* ================= STACK ================= */}
             <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center scrollAppear>
                 <div className="flex flex-col gap-10 text-center">
                     {levels.map(({ level, items }) => (
                         <div key={level} className="scroll-appear flex flex-col gap-4">
-                            <h3 className={cn("type-title", LEVEL_COLORS[level])}>{t("stack.level", { level: String(level) })}</h3>
+                            <h3 className={cn("type-title", LEVEL_COLORS[level])}>
+                                {/* dark mode trades the level colors for the statement's gradient */}
+                                <span className="dark:text-gradient-statement">{t("stack.level", { level: String(level) })}</span>
+                            </h3>
                             <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-7 gap-y-3 text-[17px] font-semibold sm:text-[21px]">
                                 {items.map((tech) => (
                                     <li key={tech.icon} className="flex items-center gap-2.5">
@@ -184,6 +155,9 @@ export default async function Home() {
                 <Expertise specialties={specialties} />
             </Section>
 
+            {/* ================= APPS (the first app of config.apps.appsSlugs, as an Apple product band) ================= */}
+            <AppsBand />
+
             {/* ================= CONTACT ================= */}
             <section id="contact" aria-labelledby="contact-title" className="scroll-mt-11 py-[clamp(4.5rem,11vw,8rem)]">
                 <div className={cn(container, "grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16")}>
@@ -222,17 +196,5 @@ export default async function Home() {
                 </div>
             </section>
         </>
-    );
-}
-
-/** the spotlight's links: detail page first, then demo and source */
-async function SpotlightLinks({ project, className }: { project: Project; className?: string }) {
-    const t = await getTranslations("Project");
-    return (
-        <div className={cn("flex flex-wrap justify-center gap-x-6 gap-y-1 text-[17px]", className)}>
-            <ChevronLink href={`/projects/${project.route}`}>{t("learnMore")}</ChevronLink>
-            {project.demo && <ChevronLink href={project.demo} external>{t("liveDemo")}</ChevronLink>}
-            {project.github && <ChevronLink href={project.github} external>{t("sourceCode")}</ChevronLink>}
-        </div>
     );
 }

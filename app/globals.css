@@ -169,6 +169,12 @@
   /* Apple's gradient figures (specialty stat cards): iPad's indigo and iPhone's lavender to green */
   --gradient-indigo: linear-gradient(90deg, oklch(0.4 0.2 281) 0%, oklch(0.5 0.24 275) 45%, oklch(0.68 0.16 262) 100%);
   --gradient-meadow: linear-gradient(90deg, oklch(0.64 0.13 300) 0%, oklch(0.58 0.06 225) 55%, oklch(0.6 0.14 145) 100%);
+  /* the homepage statement: teal to steel blue, like Apple's chip reveals (dark mode starts from pale mint);
+     its stops are tokens of their own, since the stack section's icons take them as an SVG gradient in dark mode */
+  --statement-from: oklch(0.6 0.09 185);
+  --statement-via: oklch(0.5 0.09 230);
+  --statement-to: oklch(0.4 0.08 255);
+  --gradient-statement: linear-gradient(90deg, var(--statement-from) 0%, var(--statement-via) 50%, var(--statement-to) 100%);
   --destructive: oklch(0.575 0.236 29.2);
   --border: oklch(0.865 0.007 286.3);
   --input: oklch(0.865 0.007 286.3);
@@ -234,6 +240,10 @@
   --chrome-sheen: linear-gradient(105deg, transparent 42%, oklch(0.85 0.1 55 / 0.45) 47%, oklch(0.88 0.07 220 / 0.5) 51%, oklch(0.8 0.1 300 / 0.4) 55%, transparent 60%);
   --gradient-indigo: linear-gradient(90deg, oklch(0.62 0.19 285) 0%, oklch(0.68 0.18 275) 45%, oklch(0.8 0.11 258) 100%);
   --gradient-meadow: linear-gradient(90deg, oklch(0.76 0.12 300) 0%, oklch(0.74 0.06 225) 55%, oklch(0.78 0.15 145) 100%);
+  --statement-from: oklch(0.94 0.04 180);
+  --statement-via: oklch(0.62 0.07 230);
+  --statement-to: oklch(0.5 0.06 255);
+  --gradient-statement: linear-gradient(90deg, var(--statement-from) 0%, var(--statement-via) 50%, var(--statement-to) 100%);
   --destructive: oklch(0.663 0.224 28.3);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
@@ -357,6 +367,21 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* the homepage statement's headline once the video has left its letters; each line gets the full gradient. Put it on an inline span */
+@utility text-gradient-statement {
+  background-image: var(--gradient-statement);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* the statement's gradient on a Phosphor icon: fills it with the <linearGradient id="statement-gradient"> that Notes renders once */
+@utility icon-gradient-statement {
+  fill: url(#statement-gradient);
 }
 
 /* the tinted tile of the projects bento: pale blue (navy in dark mode), secondary text tinted to match */
