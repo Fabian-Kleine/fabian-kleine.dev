@@ -114,7 +114,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
 
         const parsed = contactSchema.safeParse({ name, email, subject, message, privacyPolicy });
         // each field shows its own message under it (Apple style red hairline plus caption)
-        const failed = (field: string) => (!parsed.success && parsed.error.errors.find((err) => err.path[0] === field)?.message) || "";
+        const failed = (field: string) => (!parsed.success && parsed.error.issues.find((err) => err.path[0] === field)?.message) || "";
         store.setNameError(failed("name"));
         store.setEmailError(failed("email"));
         store.setSubjectError(failed("subject"));
