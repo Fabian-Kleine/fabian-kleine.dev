@@ -9,6 +9,7 @@ pnpm dev      # Start development server
 pnpm build    # Production build
 pnpm start    # Start production server
 pnpm lint     # ESLint (flat config in eslint.config.mjs)
+pnpm typecheck # TypeScript 7 (aliased as @typescript/native; `typescript` itself is the TS 6 compat package, since Next.js and typescript-eslint need its API)
 pnpm icons    # Download SimpleIcons brand icons to public/icons/tech
 ```
 
