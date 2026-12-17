@@ -1,0 +1,75 @@
+export const metadata = {
+    title: "Web Screenshot",
+    description: "High resolution website screenshots from your own machine, with no timeouts.",
+    icon: "/apps/web-screenshot/icon.png",
+    headline: "Any page.\nAny size. Locally.",
+    intro: "Web Screenshot drives the Chrome or Edge you already have to capture a site at up to 4x, in full page height if you like. Everything runs on your machine, so there are no request timeouts and nothing is uploaded.",
+    os: "macos",
+    language: { name: "Rust", icon: "rust" },
+    img: "/apps/web-screenshot/preview.png",
+    color: "indigo",
+    platform: "macOS 26 and Windows 10 and 11",
+    version: "0.1.0",
+    download: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest",
+    github: "https://github.com/Fabian-Kleine/web-screenshot",
+    featuresTitle: "Sharp results.\nNo server in between.",
+    features: [
+        {
+            title: "Every screen size.",
+            text: "Presets for desktop, laptop, tablet, iPhone and Android, or your own viewport at 1x to 4x.",
+            icon: "devices",
+        },
+        {
+            title: "Full pages, however tall.",
+            text: "Pages past Chrome's 16,384 px limit are stitched from tiles, up to 65,535 px.",
+            icon: "arrows-vertical",
+        },
+        {
+            title: "Your dev servers too.",
+            text: "Works with localhost and private network addresses.",
+            icon: "plugs-connected",
+        },
+        {
+            title: "Clean every time.",
+            text: "Each capture runs in a fresh browser context, with no shared cookies or storage.",
+            icon: "shield-check",
+        },
+        {
+            title: "Light or dark.",
+            text: "Pick the color scheme, a delay and a load timeout. A page that never finishes loading is captured as rendered.",
+            icon: "moon",
+        },
+        {
+            title: "A local API.",
+            text: "Run it as a server on 127.0.0.1 and capture with a plain GET or POST.",
+            icon: "terminal-window",
+        },
+    ],
+    downloads: [
+        {
+            name: "macOS",
+            text: "A native SwiftUI app for macOS 26 or later.",
+            href: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest/download/web-screenshot-macos.zip",
+        },
+        {
+            name: "Windows",
+            text: "A single exe in its own window. Needs WebView2, which ships with Windows 10 and 11.",
+            href: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest/download/web-screenshot.exe",
+        },
+    ],
+    install: [
+        "Install Chrome or Edge if you have neither. Web Screenshot uses the one it finds.",
+        "On a Mac, unzip the app and run xattr -dr com.apple.quarantine \"Web Screenshot.app\" once, since it is only ad-hoc signed. Or right-click it and choose Open.",
+        "On Windows, run the exe. Settings are kept in %LOCALAPPDATA%\\web-screenshot.",
+    ],
+}
+
+# How it works
+
+The app is a small Rust capture engine with a local HTTP API on `127.0.0.1`. It starts your installed Chrome or Edge in headless mode and talks to it directly, so there is nothing to download besides the app.
+
+The Mac app is written in SwiftUI and starts the Rust binary as a hidden backend, which quits with the app. On Windows the same engine opens a WebView2 window with a React UI.
+
+# Beyond Chrome's limit
+
+Chrome cannot capture more than 16,384 px in one go. Taller pages are captured as tiles and stitched together. PNG and JPEG reach 65,535 px; WebP stops at 16,383 px, which is the format's own limit.
