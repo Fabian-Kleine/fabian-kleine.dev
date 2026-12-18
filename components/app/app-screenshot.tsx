@@ -16,7 +16,7 @@ type AppScreenshotProps = {
 };
 
 /**
- * The app's screenshot under the hero's text: a Mac app's on the MacBook Pro's screen, a Windows app's on its own,
+ * The app's screenshot under the hero's text: a Mac app's as a window on the MacBook Pro's desktop, a Windows app's on its own,
  * like a window on the desktop (Windows 11's small corners and the product shadow).
  */
 export function AppScreenshot({ os, img, title, soon, className }: AppScreenshotProps) {
@@ -30,7 +30,14 @@ export function AppScreenshot({ os, img, title, soon, className }: AppScreenshot
     if (os === "macos") {
         return (
             <DeviceFrame device={devices["macbook-pro"]} sizes="(min-width: 1100px) 1100px, 100vw" className={cn("mx-auto w-full max-w-[1100px]", className)}>
-                {img ? <ThemedImg src={img} alt={title} className="size-full object-cover object-top" /> : <div className="size-full bg-surface">{placeholder}</div>}
+                {/* like the homepage's apps showcase: the screenshot as a window on the wallpaper, with room around it */}
+                {img ? (
+                    <div className="flex size-full items-center justify-center bg-(image:--wallpaper) p-[7%]">
+                        <ThemedImg src={img} alt={title} className="block h-auto max-h-full w-auto max-w-full rounded-control shadow-product" />
+                    </div>
+                ) : (
+                    <div className="size-full bg-surface">{placeholder}</div>
+                )}
             </DeviceFrame>
         );
     }
