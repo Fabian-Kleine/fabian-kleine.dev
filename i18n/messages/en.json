@@ -536,6 +536,14 @@
         "dark": "Dark",
         "auto": "Auto",
         "modeHint": "Auto follows your system. The website switches too.",
+        "iconStyle": "App icon style",
+        "darkIconTiming": "When to use dark icons",
+        "iconAlways": "Always",
+        "iconAutomatic": "Automatic",
+        "iconStyles": {
+          "light": "Standard",
+          "dark": "Dark"
+        },
         "accent": "Accent color",
         "accents": {
           "blue": "Blue",

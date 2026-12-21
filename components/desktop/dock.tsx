@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { CompassIcon, GearSixIcon, TerminalIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
+import { useTheme } from "next-themes";
 
 import { GlassDock, GlassDockItem, GlassDockSeparator } from "@/components/glassyui/glass-dock";
-import { TechIcon } from "@/components/tech-icon";
+import { useIconStyle } from "./icon-style";
 import { DOCK_GAP, DOCK_PAD, useDesktop, type AppId } from "./state";
 
 /** how far from the pointer icons still grow, in icon widths */
@@ -20,6 +21,9 @@ const REACH = 3;
 export function Dock() {
     const t = useTranslations("Desktop.apps");
     const desktop = useDesktop();
+    const iconStyle = useIconStyle();
+    const { resolvedTheme } = useTheme();
+    const style = iconStyle === "dark" || (iconStyle === "automatic" && resolvedTheme === "dark") ? "dark" : "light";
     const { dockSize, magnification, magnificationScale, indicators } = desktop.settings;
     const dockRef = useRef<HTMLDivElement>(null);
     /** each icon's centre at rest, relative to the dock's centre */
@@ -84,28 +88,18 @@ export function Dock() {
                 style={{ "--lg-dock-size": `${dockSize}px`, "--lg-dock-pad": `${DOCK_PAD}px`, "--lg-dock-gap": `${DOCK_GAP}px` } as React.CSSProperties}
             >
                 <GlassDockItem label={t("browser")} active={running("browser")} onClick={() => open("browser")}>
-                    <AppIcon className="bg-linear-to-b from-system-cyan to-system-blue">
-                        <CompassIcon weight="fill" />
-                    </AppIcon>
+                    <AppIcon name={`browser-${style}`} />
                 </GlassDockItem>
                 <GlassDockItem label={t("settings")} active={running("settings")} onClick={() => open("settings")}>
-                    <AppIcon className="bg-linear-to-b from-system-gray/70 to-system-gray">
-                        <GearSixIcon weight="fill" />
-                    </AppIcon>
+                    <AppIcon name={`settings-${style}`} />
                 </GlassDockItem>
                 <GlassDockItem label={t("terminal")} active={running("terminal")} onClick={() => open("terminal")}>
-                    {/* black in both themes, as Terminal's icon is */}
-                    <AppIcon className="bg-black bg-linear-to-b from-system-gray/45 to-transparent">
-                        <TerminalIcon weight="bold" />
-                    </AppIcon>
+                    <AppIcon name={`terminal-${style}`} />
                 </GlassDockItem>
                 <GlassDockSeparator />
                 <GlassDockItem asChild label={t("github")}>
                     <a href="https://github.com/Fabian-Kleine" target="_blank" rel="noreferrer">
-                        {/* the GitHub mark follows the theme (TechIcon's auto mode), so the tile does too */}
-                        <AppIcon className="bg-content">
-                            <TechIcon name="GitHub" icon="github" size={64} className="size-[62%]" />
-                        </AppIcon>
+                        <AppIcon name={`github-${style}`} />
                     </a>
                 </GlassDockItem>
             </GlassDock>
@@ -113,14 +107,17 @@ export function Dock() {
     );
 }
 
-/** app artwork: a rounded square with a glyph, in the proportions of a macOS icon */
-function AppIcon({ className, children }: { className?: string; children: React.ReactNode }) {
+function AppIcon({ name }: { name: string }) {
     return (
-        <span
-            aria-hidden
-            className={`flex size-full items-center justify-center rounded-[22.5%] text-white shadow-[inset_0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.2)] [&>svg]:size-[62%] ${className ?? ""}`}
-        >
-            {children}
-        </span>
+        <Image
+            src={`/icons/desktop/${name}.webp`}
+            alt=""
+            width={320}
+            height={320}
+            unoptimized
+            loading="eager"
+            draggable={false}
+            className="size-full object-contain drop-shadow-[0_2px_3px_rgb(0_0_0/0.2)]"
+        />
     );
 }

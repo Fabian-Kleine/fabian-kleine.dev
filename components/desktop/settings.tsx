@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, useTransition } from "react";
+import { useId, useSyncExternalStore, useTransition } from "react";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { AppWindowIcon, CircleHalfIcon, GlobeIcon, ImageIcon, InfoIcon } from "@phosphor-icons/react/ssr";
@@ -14,6 +15,7 @@ import { PopupButton, PopupButtonContent, PopupButtonItem, PopupButtonTrigger, P
 import { SourceList, SourceListItem, SourceListSection } from "@/components/swiftcn/source-list";
 import { setLocale } from "@/i18n/actions";
 import { locales, type Locale } from "@/i18n/config";
+import { setIconStyle, useIconStyle } from "./icon-style";
 import { accents, panes, useDesktop, wallpapers, type PaneId } from "./state";
 
 const paneIcons: Record<PaneId, React.ComponentType> = {
@@ -137,7 +139,65 @@ function AppearancePane() {
                     </div>
                 </FormRow>
             </FormSection>
+            <IconStylePicker />
         </>
+    );
+}
+
+function IconStylePicker() {
+    const t = useTranslations("Desktop.settings.appearance");
+    const iconStyle = useIconStyle();
+    const labelId = useId();
+    const darkSelected = iconStyle !== "light";
+
+    return (
+        <FormSection>
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 px-2.5 py-3 text-body">
+                <span id={labelId} className="text-label">{t("iconStyle")}</span>
+                <div className="ml-auto flex flex-col items-end gap-3">
+                    <div role="radiogroup" aria-labelledby={labelId} className="flex gap-4">
+                        {(["light", "dark"] as const).map((style) => (
+                            <label key={style} className="flex min-w-14 cursor-pointer flex-col items-center gap-1.5">
+                                <input
+                                    type="radio"
+                                    name={`${labelId}-style`}
+                                    checked={style === (darkSelected ? "dark" : "light")}
+                                    onChange={() => setIconStyle(style)}
+                                    className="peer sr-only"
+                                />
+                                <Image
+                                    src={`/icons/desktop/browser-${style}.webp`}
+                                    alt=""
+                                    width={320}
+                                    height={320}
+                                    unoptimized
+                                    className="size-9 rounded-[22.5%] outline-offset-2 peer-checked:outline-[3px] peer-checked:outline-solid peer-checked:outline-tint peer-focus-visible:sw-focus-ring"
+                                />
+                                <span className="text-callout text-secondary-label peer-checked:font-semibold peer-checked:text-label">
+                                    {t(`iconStyles.${style}`)}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+                    {darkSelected && (
+                        <div role="radiogroup" aria-label={t("darkIconTiming")} className="flex flex-wrap justify-end gap-x-3 gap-y-2">
+                            {(["dark", "automatic"] as const).map((style) => (
+                                <label key={style} className="flex cursor-pointer items-center gap-1.5 text-label">
+                                    <input
+                                        type="radio"
+                                        name={`${labelId}-timing`}
+                                        checked={iconStyle === style}
+                                        onChange={() => setIconStyle(style)}
+                                        className="size-4 accent-tint"
+                                    />
+                                    {t(style === "dark" ? "iconAlways" : "iconAutomatic")}
+                                </label>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </div>
+        </FormSection>
     );
 }
 
