@@ -21,8 +21,12 @@ const START_SCALE = 250;
 const ZOOM_END = 0.8;
 const FADE = 0.15;
 
-/* one class string for both copies of the headline, so they wrap and line up the same */
-const headline = "type-hero text-center text-balance";
+/*
+ * one class string for both copies of the headline, so they wrap and line up the same. No text-balance: browsers
+ * balance the plain mask text but not the gradient span (background-clip: text with box-decoration-break: clone),
+ * so on phones the two broke into different lines and jumped at the handover
+ */
+const headline = "type-hero text-center";
 
 /**
  * Apple's text reveal (the "M6. M5 Pro. M5 Max." film on apple.com): on a stage in the page's color, pinned for the track's length,

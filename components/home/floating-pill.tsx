@@ -10,6 +10,7 @@ import { foldPill, openPill, type PillElements } from "@/components/home/floatin
  * chip swells into the chevron button, then the chip stretches open and the label slides in) and stays open. The springs live in floating-pill-motion.ts, the same physics as the Highlights gallery's controls.
  * Without JS, or with reduced motion, it is simply open
  */
+// on phones the label is a size smaller, so the pill stays clear of the scroll-to-top button in the bottom right corner
 export function FloatingPill({ href, children }: { href: string; children: React.ReactNode }) {
     const rootRef = useRef<HTMLAnchorElement>(null);
     const glassRef = useRef<HTMLSpanElement>(null);
@@ -47,7 +48,7 @@ export function FloatingPill({ href, children }: { href: string; children: React
             ref={rootRef}
             href={href}
             // the content hugs the right edge, so while the chip is narrow the button stays put and the label waits clipped
-            className="group/pill pointer-events-auto relative flex items-center justify-end overflow-hidden rounded-full py-1.5 pr-1.5 pl-6 text-[17px] font-semibold transition-[scale] duration-200 outline-none focus-visible:focus-ring active:scale-95"
+            className="group/pill pointer-events-auto relative flex items-center justify-end overflow-hidden rounded-full py-1.5 pr-1.5 pl-5 text-[15px] font-semibold sm:pl-6 sm:text-[17px] transition-[scale] duration-200 outline-none focus-visible:focus-ring active:scale-95"
         >
             <span ref={glassRef} aria-hidden="true" className="absolute inset-0 rounded-full bg-chip ring-1 ring-foreground/5 ring-inset backdrop-blur-sm backdrop-saturate-150" />
             <span ref={labelRef} className="relative flex-none pr-4 whitespace-nowrap">

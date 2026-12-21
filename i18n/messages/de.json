@@ -694,6 +694,11 @@
       "ping": "Verbindung steht. Immer noch schnell.",
       "hello": "Hallo! Gib help ein, wenn du Hilfe brauchst.",
       "shutdown": "Netter Versuch. Dieser Desktop läuft, solange du da bist."
+    },
+    "mobile": {
+      "title": "Für größere Bildschirme gemacht",
+      "text": "Der Schreibtisch braucht eine Menüleiste, Fenster und ein Dock, die auf einem Smartphone keinen Platz haben. Öffne diese Seite auf einem Computer oder Tablet.",
+      "back": "Zurück zur Website"
     }
   }
 }

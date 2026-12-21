@@ -80,7 +80,7 @@ export default async function Home() {
             <StatementReveal title={t("statement.title")} video="/videos/hero.mp4" />
 
             {/* ================= STACK ================= */}
-            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center scrollAppear>
+            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center scrollAppear className="max-md:pb-8">
                 <div className="flex flex-col gap-10 text-center">
                     {levels.map(({ level, items }) => (
                         <div key={level} className="scroll-appear flex flex-col gap-4">
@@ -104,7 +104,8 @@ export default async function Home() {
                     <Notes />
                 </div>
                 {/* Apple's floating pill: it rides the bottom of the window through the section and comes to rest under the cards;
-                    the specialties show where each skill was used */}
+                    the specialties show where each skill was used. On phones the section ends closer under it (max-md:pb-8),
+                    so the pill does not rest in a wide empty band */}
                 <div className="pointer-events-none sticky bottom-5 z-30 mt-10 flex justify-center sm:bottom-6">
                     <FloatingPill href="#expertise">{t("stack.expertiseCta")}</FloatingPill>
                 </div>

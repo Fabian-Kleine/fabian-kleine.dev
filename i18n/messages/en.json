@@ -694,6 +694,11 @@
       "ping": "Connection is fine. Still fast.",
       "hello": "Hi there! Type help if you need a hand.",
       "shutdown": "Nice try. This desktop stays up as long as you do."
+    },
+    "mobile": {
+      "title": "Made for bigger screens",
+      "text": "The desktop needs a menu bar, windows and a dock, which don't fit on a phone. Open this page on a computer or tablet.",
+      "back": "Back to the website"
     }
   }
 }
