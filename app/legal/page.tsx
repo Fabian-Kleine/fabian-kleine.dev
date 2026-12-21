@@ -18,6 +18,7 @@ export default async function LegalPage() {
                 <li><TypographyLink target="_self" href="/legal/imprint">{t("imprint")}</TypographyLink></li>
                 <li><TypographyLink target="_self" href="/legal/privacy-policy">{t("privacyPolicy")}</TypographyLink></li>
                 <li><TypographyLink target="_self" href="/legal/cookie-policy">{t("cookiePolicy")}</TypographyLink></li>
+                <li><TypographyLink target="_self" href="/legal/sources">{t("sources")}</TypographyLink></li>
             </TypographyList>
         </>
     );

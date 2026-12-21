@@ -83,7 +83,36 @@
     "metaTitle": "{title} | Fabian Kleine",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
-    "imprint": "Legal Notice"
+    "imprint": "Legal Notice",
+    "sources": "Sources & Licenses"
+  },
+  "Sources": {
+    "title": "Sources & Licenses",
+    "intro": "This site stands on the work of others. Below are the device frames, open source packages, components, fonts and icons it uses, with links to where they come from.",
+    "bezels": {
+      "title": "Product bezels",
+      "text": "The devices around the project screenshots are official product images from Apple and Samsung. All product names and images are trademarks of their owners; they are used here only to present my own work."
+    },
+    "packages": {
+      "title": "Open source packages",
+      "text": "The libraries the site runs on, with their licenses."
+    },
+    "vendored": {
+      "title": "Components, fonts and icons",
+      "text": "Code copied into this site from component registries, and fonts, icons and flags it serves itself."
+    },
+    "tools": {
+      "title": "Build tools",
+      "text": "Used to build and check the site, not shipped to your browser."
+    },
+    "notes": {
+      "bezelsApple": "iPhone, iPad, MacBook Pro and MacBook Air frames.",
+      "bezelsSamsung": "Galaxy S25+ and Galaxy Tab S12 Ultra frames.",
+      "vendored": "Components copied into the codebase, some with local changes.",
+      "fontSelfHosted": "Served from this site, no request to Google.",
+      "iconsSelfHosted": "Fallback brand icons, served from this site.",
+      "flagsSelfHosted": "Flag SVGs, served from this site."
+    }
   },
   "Contact": {
     "title": "Get in touch",

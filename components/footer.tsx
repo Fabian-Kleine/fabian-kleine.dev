@@ -31,6 +31,7 @@ export default async function Footer() {
                 <Link key="imprint" href="/legal/imprint" className={link}>{tl("imprint")}</Link>,
                 <Link key="privacy" href="/legal/privacy-policy" className={link}>{tl("privacyPolicy")}</Link>,
                 <Link key="cookies" href="/legal/cookie-policy" className={link}>{tl("cookiePolicy")}</Link>,
+                <Link key="sources" href="/legal/sources" className={link}>{tl("sources")}</Link>,
                 <ConsentSettingsButton key="consent" className="text-left" />,
             ],
         },

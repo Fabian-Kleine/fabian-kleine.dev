@@ -83,7 +83,36 @@
     "metaTitle": "{title} | Fabian Kleine",
     "privacyPolicy": "Datenschutzerklärung",
     "cookiePolicy": "Cookie-Richtlinie",
-    "imprint": "Impressum"
+    "imprint": "Impressum",
+    "sources": "Quellen & Lizenzen"
+  },
+  "Sources": {
+    "title": "Quellen & Lizenzen",
+    "intro": "Diese Seite baut auf der Arbeit anderer auf. Hier stehen die Geräterahmen, Open-Source-Pakete, Komponenten, Schriften und Icons, die sie nutzt, mit Links zu ihrer Herkunft.",
+    "bezels": {
+      "title": "Geräterahmen",
+      "text": "Die Geräte um die Projekt-Screenshots sind offizielle Produktbilder von Apple und Samsung. Alle Produktnamen und -bilder sind Marken ihrer Inhaber und werden hier nur verwendet, um meine eigene Arbeit zu zeigen."
+    },
+    "packages": {
+      "title": "Open-Source-Pakete",
+      "text": "Die Bibliotheken, auf denen die Seite läuft, mit ihren Lizenzen."
+    },
+    "vendored": {
+      "title": "Komponenten, Schriften und Icons",
+      "text": "Code, der aus Komponenten-Registries in diese Seite kopiert wurde, sowie Schriften, Icons und Flaggen, die sie selbst ausliefert."
+    },
+    "tools": {
+      "title": "Build-Werkzeuge",
+      "text": "Werden zum Bauen und Prüfen der Seite verwendet und nicht an deinen Browser ausgeliefert."
+    },
+    "notes": {
+      "bezelsApple": "Rahmen für iPhone, iPad, MacBook Pro und MacBook Air.",
+      "bezelsSamsung": "Rahmen für Galaxy S25+ und Galaxy Tab S12 Ultra.",
+      "vendored": "In den Code kopierte Komponenten, teils mit lokalen Änderungen.",
+      "fontSelfHosted": "Wird von dieser Seite ausgeliefert, ohne Anfrage an Google.",
+      "iconsSelfHosted": "Ersatz-Markenicons, von dieser Seite ausgeliefert.",
+      "flagsSelfHosted": "Flaggen-SVGs, von dieser Seite ausgeliefert."
+    }
   },
   "Contact": {
     "title": "Schreib mir",
