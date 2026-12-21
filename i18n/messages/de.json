@@ -536,6 +536,14 @@
         "dark": "Dunkel",
         "auto": "Automatisch",
         "modeHint": "Automatisch folgt deinem System. Die Website wechselt mit.",
+        "iconStyle": "App-Symbolstil",
+        "darkIconTiming": "Dunkle Symbole verwenden",
+        "iconAlways": "Immer",
+        "iconAutomatic": "Automatisch",
+        "iconStyles": {
+          "light": "Standard",
+          "dark": "Dunkel"
+        },
         "accent": "Akzentfarbe",
         "accents": {
           "blue": "Blau",
