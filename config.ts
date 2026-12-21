@@ -234,9 +234,8 @@ export const config: Config = {
         cookieConsent: false
     },
     legal: {
-        // TODO: fill in before going live
-        name: "Fabian Kleine",
-        address: ["[Street and house number]", "[Postal code and city]"],
-        email: "[email address]",
+        name: "F&E Software GbR",
+        address: ["c/o IP-Management #13511", "Ludwig-Erhard-Straße 18", "20459 Hamburg"],
+        email: "info@fabian-kleine.dev",
     }
 }
