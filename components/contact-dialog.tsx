@@ -140,7 +140,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
             const result = await sendContactMessage({ name, email, subject, message });
 
             if (!result.success) {
-                throw new Error(t("errors.sendFailed"));
+                throw new Error(t(result.rateLimited ? "errors.rateLimited" : "errors.sendFailed"));
             }
 
             setIsLoading(false);
@@ -152,12 +152,12 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
             setCompleted(true);
         } catch (error) {
             if (error instanceof z.ZodError) {
-                setNameError(!!error.errors.find(err => err.path[0] === "name"));
-                setEmailError(!!error.errors.find(err => err.path[0] === "email"));
-                setSubjectError(!!error.errors.find(err => err.path[0] === "subject"));
-                setMessageError(!!error.errors.find(err => err.path[0] === "message"));
+                setNameError(!!error.issues.find(err => err.path[0] === "name"));
+                setEmailError(!!error.issues.find(err => err.path[0] === "email"));
+                setSubjectError(!!error.issues.find(err => err.path[0] === "subject"));
+                setMessageError(!!error.issues.find(err => err.path[0] === "message"));
 
-                const formErrorMessage = error.errors.map(err => err.message).join(", ");
+                const formErrorMessage = error.issues.map(err => err.message).join(", ");
                 setFormError(formErrorMessage);
                 setIsLoading(false);
                 return;

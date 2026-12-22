@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import Project from "@/components/project";
 import { SectionHeading } from "@/components/hud/section-heading";
 import { getProjects } from "@/lib/projects";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("Projects");
+    const tm = await getTranslations("Metadata");
+    return pageMetadata({
+        title: tm("projectTitle", { title: t("title") }),
+        description: tm("description"),
+        path: "/projects",
+    });
+}
 
 export default async function Projects() {
     const projects = await getProjects();

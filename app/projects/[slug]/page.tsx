@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { config } from "@/config";
+import { pageMetadata } from "@/lib/metadata";
 import { getProjects, loadProject } from "@/lib/projects";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -71,7 +72,7 @@ export default async function Page({
                 <Button asChild variant="terminal" size="xs">
                     <Link href="/projects"><ArrowLeft data-icon="inline-start" />{t("back")}</Link>
                 </Button>
-                <span aria-hidden="true">//</span>
+                <span aria-hidden="true">{"//"}</span>
                 <span className="min-w-0 truncate text-heading" aria-current="page">{metadata.title}</span>
             </nav>
 
@@ -196,8 +197,11 @@ export async function generateMetadata({ params }:  { params: Promise<{ slug: st
     const project = await loadProject(slug, await getLocale());
     if (!project) return {};
     const t = await getTranslations("Metadata");
-    return {
+    return pageMetadata({
         title: t("projectTitle", { title: project.metadata.title }),
         description: project.metadata.description,
-    }
+        path: `/projects/${slug}`,
+        type: "article",
+        image: { url: project.metadata.img, alt: project.metadata.title },
+    });
 }

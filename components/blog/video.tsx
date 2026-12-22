@@ -58,19 +58,18 @@ function VideoPlayer({ title, video, width, className }: VideoProps) {
     const [duration, setDuration] = useState(0);
     const rafRef = useRef<number | null>(null);
 
-    const tick = useCallback(() => {
-        const el = videoRef.current;
-        if (el && el.duration) {
-            setProgress((el.currentTime / el.duration) * 100);
-            setCurrentTime(el.currentTime);
-        }
-        rafRef.current = requestAnimationFrame(tick);
-    }, []);
-
     const startRaf = useCallback(() => {
+        const tick = () => {
+            const el = videoRef.current;
+            if (el && el.duration) {
+                setProgress((el.currentTime / el.duration) * 100);
+                setCurrentTime(el.currentTime);
+            }
+            rafRef.current = requestAnimationFrame(tick);
+        };
         if (rafRef.current) cancelAnimationFrame(rafRef.current);
         rafRef.current = requestAnimationFrame(tick);
-    }, [tick]);
+    }, []);
 
     const stopRaf = useCallback(() => {
         if (rafRef.current) {

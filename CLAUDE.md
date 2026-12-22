@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev      # Start development server
 pnpm build    # Production build
 pnpm start    # Start production server
-pnpm lint     # ESLint
+pnpm lint     # ESLint (flat config in eslint.config.mjs)
+pnpm typecheck # TypeScript 7 (aliased as @typescript/native; `typescript` itself is the TS 6 compat package, since Next.js and typescript-eslint need its API)
 ```
 
 No test suite is configured.
@@ -19,7 +20,7 @@ A shadcn MCP server is configured in [.mcp.json](.mcp.json). It exposes shadcn c
 
 ## Architecture
 
-Personal portfolio site built with **Next.js 15 App Router**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **MDX** for project content.
+Personal portfolio site built with **Next.js 16 App Router**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **MDX** for project content.
 
 ### Content Management
 
@@ -39,6 +40,16 @@ Projects are MDX files in [projects/](projects/), one folder per language (`proj
 
 `app/actions/contact.ts` is a server action that validates the form and sends two emails over SMTP with nodemailer (a notification to the contact inbox and a confirmation to the sender). It needs `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS` and `CONTACT_INBOX` (the address that receives contact requests). `MAIL_USER` is the sender address and `MAIL_PASS` its SMTP password or token. Outside `NODE_ENV=production` emails are only logged to the console, never sent, so local development needs none of these variables. The HTML templates live in `lib/mail-templates.ts`; their text and both subjects live in the messages under `Mail`, in the visitor's locale. The dialog state is managed by Zustand in `components/contact-dialog.tsx`.
 
+Before sending, [lib/contact-rate-limit.ts](lib/contact-rate-limit.ts) limits requests per IP and per recipient through the Vercel Firewall rule `contact-form` (setup in the README; needs `CONTACT_RATE_LIMIT_SECRET`). On Vercel, sending fails while the rule or secret is missing.
+
+### Metadata
+
+Every page builds its metadata with `pageMetadata` in [lib/metadata.ts](lib/metadata.ts) (title, description, canonical, Open Graph and Twitter tags). The share image defaults to the generated [app/opengraph-image.tsx](app/opengraph-image.tsx) (its fonts are in `assets/fonts/`); project pages use the project's `img`. The site URL comes from `NEXT_PUBLIC_SITE_URL`, defaulting to `https://tactical.fabian-kleine.dev`. New pages also go into [app/sitemap.ts](app/sitemap.ts).
+
+### Sources
+
+`/legal/sources` lists the open source packages, vendored components, fonts, icons and map data from [lib/sources.ts](lib/sources.ts) (text under `Sources`); add new packages and third-party assets there.
+
 ### MDX Setup
 
 MDX is configured in [next.config.ts](next.config.ts) with rehype plugins for syntax highlighting and GitHub-style alerts. Custom component mappings (styled typography, images) live in [mdx-components.tsx](mdx-components.tsx).
@@ -57,4 +68,4 @@ Lucide React for UI icons. Brand/tech icons are SimpleIcons SVGs self-hosted in 
 
 ### Consent
 
-Third-party hosted project videos (jsDelivr, GitHub) only load after consent. [lib/consent.ts](lib/consent.ts) keeps the decision in localStorage; [components/consent-banner.tsx](components/consent-banner.tsx) renders the banner and the footer "Privacy settings" button. `ImageVideo` falls back to the preview image and `Video` to a placeholder without consent. Any new external resource needs consent gating and a privacy policy entry.
+Project videos are self-hosted in `public/videos/` and load without consent, so `config.cookies.cookieConsent` is off and the banner and the footer's "Privacy settings" button are hidden. The gating stays in place: a video from a third-party host never loads while the switch is off; to add one, turn the switch on and add the provider to the privacy and cookie policies again. [lib/consent.ts](lib/consent.ts) keeps the decision in localStorage; [components/consent-banner.tsx](components/consent-banner.tsx) renders the banner. `ImageVideo` falls back to the preview image and `Video` to a placeholder without consent.

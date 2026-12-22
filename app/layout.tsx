@@ -12,6 +12,7 @@ import { TerminalHotkey } from "@/components/hud/terminal-hotkey";
 import { bootScript } from "@/lib/hud";
 import { getAllTech } from "@/lib/projects";
 import { config } from "@/config";
+import { pageMetadata, siteName, siteUrl } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -25,8 +26,11 @@ const shareTechMono = Share_Tech_Mono({ subsets: ['latin'], weight: '400', varia
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
-    title: t("title"),
-    description: t("description"),
+    metadataBase: siteUrl,
+    applicationName: siteName,
+    authors: [{ name: siteName, url: siteUrl }],
+    creator: siteName,
+    ...(await pageMetadata({ title: t("title"), description: t("description"), path: "/" })),
   };
 }
 

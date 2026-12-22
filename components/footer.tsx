@@ -14,7 +14,7 @@ export default async function Footer() {
         <footer data-hud-chrome="footer" className="relative z-1 mt-[clamp(4rem,9vw,7rem)] border-t bg-background/80">
             <div className="mx-auto flex max-w-310 flex-wrap items-center justify-between gap-4 px-4 py-5 font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
                 <span>
-                    &copy; {new Date().getFullYear()} <Link href="/" className="text-heading hover:text-primary">Fabian Kleine</Link> // KLEINE-OS
+                    &copy; {new Date().getFullYear()} <Link href="/" className="text-heading hover:text-primary">Fabian Kleine</Link>{" // KLEINE-OS"}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                     <Button asChild variant="ghost" size="xs" className="font-mono tracking-[0.16em] text-muted-foreground uppercase">

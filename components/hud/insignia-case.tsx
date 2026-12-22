@@ -86,7 +86,7 @@ function Dossier({ item, landed, imageRef }: { item: InsigniaDossier; landed: bo
     return (
         <div className="flex max-h-[calc(100dvh-2rem)] min-h-0 flex-col">
             <div className="flex flex-none items-center justify-between gap-4 border-b px-4 py-2.5 font-mono text-[0.68rem] tracking-[0.18em] text-muted-foreground sm:px-6">
-                <span className="truncate">{t("dossier")} // <b className="font-normal text-primary">FK-0800-{item.id.charAt(0).toUpperCase()}</b></span>
+                <span className="truncate">{t("dossier")} {"//"} <b className="font-normal text-primary">FK-0800-{item.id.charAt(0).toUpperCase()}</b></span>
                 <DialogClose asChild>
                     <Button variant="terminal" size="xs">{t("close")}</Button>
                 </DialogClose>

@@ -63,6 +63,9 @@ export interface Insignia {
 export const config: Config = {
     projects: {
         projectsSlugs: [
+            "swiftcn",
+            "portfolio-apple",
+            "portfolio-tactical",
             "home-dashboard",
             "favorlist",
             "bang-search",
@@ -226,12 +229,12 @@ export const config: Config = {
         },
     ],
     cookies: {
-        cookieConsent: true
+        // off: every video is self-hosted in public/videos, so there is nothing external to ask about
+        cookieConsent: false
     },
     legal: {
-        // TODO: fill in before going live
-        name: "Fabian Kleine",
-        address: ["[Street and house number]", "[Postal code and city]"],
-        email: "[email address]",
+        name: "F&E Software GbR",
+        address: ["c/o IP-Management #13511", "Ludwig-Erhard-Straße 18", "20459 Hamburg"],
+        email: "info@fabian-kleine.dev",
     }
 }

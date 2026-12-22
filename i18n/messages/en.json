@@ -68,7 +68,30 @@
     "metaTitle": "{title} | Fabian Kleine",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
-    "imprint": "Legal Notice"
+    "imprint": "Legal Notice",
+    "sources": "Sources & Licenses"
+  },
+  "Sources": {
+    "title": "Sources & Licenses",
+    "intro": "This site stands on the work of others. Below are the open source packages, components, fonts, icons and map data it uses, with links to where they come from.",
+    "packages": {
+      "title": "Open source packages",
+      "text": "The libraries the site runs on, with their licenses."
+    },
+    "vendored": {
+      "title": "Components, fonts, icons and data",
+      "text": "Code copied into this site from component registries, and fonts, icons and map data it serves itself."
+    },
+    "tools": {
+      "title": "Build tools",
+      "text": "Used to build and check the site, not shipped to your browser."
+    },
+    "notes": {
+      "vendored": "Components copied into the codebase, some with local changes.",
+      "fontSelfHosted": "Served from this site, no request to Google.",
+      "iconsSelfHosted": "Brand icons, served from this site.",
+      "mapData": "Country outlines of the map in the contact section."
+    }
   },
   "Contact": {
     "title": "Contact Me",
@@ -93,6 +116,7 @@
       "messageRequired": "Message is required",
       "privacyRequired": "Please confirm that you have read the privacy policy",
       "sendFailed": "Failed to send message. Please try again later.",
+      "rateLimited": "Too many contact requests. Please wait a few minutes before trying again.",
       "unknown": "An unknown error occurred"
     }
   },

@@ -17,6 +17,13 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "types": [
+      "mdx",
+      "node",
+      "nodemailer",
+      "react",
+      "react-dom"
+    ],
     "plugins": [
       {
         "name": "next"

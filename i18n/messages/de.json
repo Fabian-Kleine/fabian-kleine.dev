@@ -68,7 +68,30 @@
     "metaTitle": "{title} | Fabian Kleine",
     "privacyPolicy": "Datenschutzerklärung",
     "cookiePolicy": "Cookie-Richtlinie",
-    "imprint": "Impressum"
+    "imprint": "Impressum",
+    "sources": "Quellen & Lizenzen"
+  },
+  "Sources": {
+    "title": "Quellen & Lizenzen",
+    "intro": "Diese Seite baut auf der Arbeit anderer auf. Hier stehen die Open-Source-Pakete, Komponenten, Schriften, Icons und Kartendaten, die sie nutzt, mit Links zu ihrer Herkunft.",
+    "packages": {
+      "title": "Open-Source-Pakete",
+      "text": "Die Bibliotheken, auf denen die Seite läuft, mit ihren Lizenzen."
+    },
+    "vendored": {
+      "title": "Komponenten, Schriften, Icons und Daten",
+      "text": "Code, der aus Komponenten-Registries in diese Seite kopiert wurde, sowie Schriften, Icons und Kartendaten, die sie selbst ausliefert."
+    },
+    "tools": {
+      "title": "Build-Werkzeuge",
+      "text": "Werden zum Bauen und Prüfen der Seite verwendet und nicht an deinen Browser ausgeliefert."
+    },
+    "notes": {
+      "vendored": "In den Code kopierte Komponenten, teils mit lokalen Änderungen.",
+      "fontSelfHosted": "Wird von dieser Seite ausgeliefert, ohne Anfrage an Google.",
+      "iconsSelfHosted": "Markenicons, von dieser Seite ausgeliefert.",
+      "mapData": "Ländergrenzen der Karte im Kontaktbereich."
+    }
   },
   "Contact": {
     "title": "Schreib mir",
@@ -93,6 +116,7 @@
       "messageRequired": "Nachricht fehlt",
       "privacyRequired": "Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.",
       "sendFailed": "Die Nachricht konnte nicht gesendet werden. Versuch es bitte später noch einmal.",
+      "rateLimited": "Zu viele Kontaktanfragen. Bitte warte einige Minuten, bevor du es erneut versuchst.",
       "unknown": "Da ist etwas schiefgelaufen"
     }
   },
