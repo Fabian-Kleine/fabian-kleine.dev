@@ -1,0 +1,75 @@
+export const metadata = {
+    title: "Web Screenshot",
+    description: "Hochauflösende Website-Screenshots von deinem eigenen Rechner, ohne Timeouts.",
+    icon: "/apps/web-screenshot/icon.png",
+    headline: "Jede Seite.\nJede Größe. Lokal.",
+    intro: "Web Screenshot steuert das Chrome oder Edge, das du schon hast, und erfasst eine Seite mit bis zu 4x, auf Wunsch in voller Höhe. Alles läuft auf deinem Rechner: keine Anfrage-Timeouts, nichts wird hochgeladen.",
+    os: "macos",
+    language: { name: "Rust", icon: "rust" },
+    img: "/apps/web-screenshot/preview.png",
+    color: "indigo",
+    platform: "macOS 26 und Windows 10 und 11",
+    version: "0.1.0",
+    download: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest",
+    github: "https://github.com/Fabian-Kleine/web-screenshot",
+    featuresTitle: "Gestochen scharf.\nOhne Server dazwischen.",
+    features: [
+        {
+            title: "Jede Bildschirmgröße.",
+            text: "Voreinstellungen für Desktop, Laptop, Tablet, iPhone und Android oder ein eigener Viewport mit 1x bis 4x.",
+            icon: "devices",
+        },
+        {
+            title: "Ganze Seiten, egal wie lang.",
+            text: "Seiten über Chromes Limit von 16.384 px werden aus Kacheln zusammengesetzt, bis zu 65.535 px.",
+            icon: "arrows-vertical",
+        },
+        {
+            title: "Auch deine Dev-Server.",
+            text: "Funktioniert mit localhost und Adressen im privaten Netz.",
+            icon: "plugs-connected",
+        },
+        {
+            title: "Jedes Mal sauber.",
+            text: "Jede Aufnahme läuft in einem frischen Browser-Kontext, ohne gemeinsame Cookies oder Speicher.",
+            icon: "shield-check",
+        },
+        {
+            title: "Hell oder dunkel.",
+            text: "Wähle das Farbschema, eine Verzögerung und ein Lade-Timeout. Eine Seite, die nie fertig lädt, wird so aufgenommen, wie sie gerendert ist.",
+            icon: "moon",
+        },
+        {
+            title: "Eine lokale API.",
+            text: "Als Server auf 127.0.0.1 starten und mit einem einfachen GET oder POST aufnehmen.",
+            icon: "terminal-window",
+        },
+    ],
+    downloads: [
+        {
+            name: "macOS",
+            text: "Eine native SwiftUI-App für macOS 26 oder neuer.",
+            href: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest/download/web-screenshot-macos.zip",
+        },
+        {
+            name: "Windows",
+            text: "Eine einzelne exe in einem eigenen Fenster. Braucht WebView2, das bei Windows 10 und 11 dabei ist.",
+            href: "https://github.com/Fabian-Kleine/web-screenshot/releases/latest/download/web-screenshot.exe",
+        },
+    ],
+    install: [
+        "Installiere Chrome oder Edge, falls du keins von beiden hast. Web Screenshot nutzt das, was es findet.",
+        "Auf dem Mac entpackst du die App und führst einmal xattr -dr com.apple.quarantine \"Web Screenshot.app\" aus, da sie nur ad hoc signiert ist. Oder Rechtsklick und Öffnen.",
+        "Unter Windows startest du die exe. Einstellungen liegen in %LOCALAPPDATA%\\web-screenshot.",
+    ],
+}
+
+# So funktioniert es
+
+Die App ist eine kleine Capture-Engine in Rust mit lokaler HTTP-API auf `127.0.0.1`. Sie startet dein installiertes Chrome oder Edge headless und spricht direkt mit ihm, du musst also nichts außer der App herunterladen.
+
+Die Mac-App ist in SwiftUI geschrieben und startet das Rust-Binary als verstecktes Backend, das mit der App endet. Unter Windows öffnet dieselbe Engine ein WebView2-Fenster mit einer React-Oberfläche.
+
+# Jenseits von Chromes Limit
+
+Chrome kann nicht mehr als 16.384 px auf einmal aufnehmen. Höhere Seiten werden als Kacheln erfasst und zusammengesetzt. PNG und JPEG kommen auf 65.535 px; WebP endet bei 16.383 px, dem Limit des Formats selbst.

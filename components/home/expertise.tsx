@@ -1,0 +1,571 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import Link from "next/link";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, XIcon } from "@phosphor-icons/react/ssr";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { Separator } from "@/components/ui/separator";
+import { NAV_OFFSET, morph, reducedMotion, useDesktop } from "@/components/home/card-morph";
+import { CertificateScroller, useValidUntil } from "@/components/home/certificate-scroller";
+import { DeviceFrame } from "@/components/home/device-frame";
+import { StatusBar } from "@/components/home/status-bar";
+import { AppTile, maskStyle } from "@/components/app-tile";
+import { TechIcon } from "@/components/tech-icon";
+import type { AppIcon, SpecialtyDetails } from "@/lib/expertise";
+import { brandColor } from "@/lib/brand-logos";
+import { devices } from "@/lib/devices";
+import { cn, getSimpleIconsUrl } from "@/lib/utils";
+
+/** specialty cards like Apple's "reasons to buy" grid; a card opens its details across the whole grid, or in a drawer on phones */
+export function Expertise({ specialties }: { specialties: SpecialtyDetails[] }) {
+    const isDesktop = useDesktop();
+    const [openId, setOpenId] = useState<string | null>(null);
+    // the last opened specialty: the drawer keeps showing it while it slides out, and its card is the one that morphs
+    const [lastId, setLastId] = useState<string | null>(null);
+    const [closing, setClosing] = useState(false);
+    const busy = useRef(false);
+    const stageRef = useRef<HTMLDivElement>(null);
+    const gridRef = useRef<HTMLUListElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const titleRef = useRef<HTMLHeadingElement>(null);
+    const cardRefs = useRef(new Map<string, HTMLButtonElement>());
+    const open = specialties.find((specialty) => specialty.id === openId);
+    const inDrawer = specialties.find((specialty) => specialty.id === lastId);
+    const panelOpen = !!open && isDesktop;
+
+    function show(id: string) {
+        if (busy.current) return;
+        if (!isDesktop) {
+            setOpenId(id);
+            setLastId(id);
+            return;
+        }
+        const stage = stageRef.current;
+        const card = cardRefs.current.get(id);
+        if (!stage || !card) return;
+        const collapsedHeight = stage.offsetHeight;
+
+        flushSync(() => {
+            setOpenId(id);
+            setLastId(id);
+        });
+        const panel = panelRef.current;
+        if (panel && !reducedMotion()) {
+            busy.current = true;
+            morph({ stage, panel, card, collapsedHeight, opening: true }).then(() => (busy.current = false));
+        }
+        titleRef.current?.focus({ preventScroll: true });
+        const top = stage.getBoundingClientRect().top;
+        if (top < NAV_OFFSET) window.scrollBy({ top: top - NAV_OFFSET, behavior: reducedMotion() ? "instant" : "smooth" });
+    }
+
+    function hide() {
+        const id = openId;
+        if (!id || busy.current) return;
+        if (!isDesktop) {
+            setOpenId(null);
+            return;
+        }
+        const stage = stageRef.current;
+        const panel = panelRef.current;
+        const card = cardRefs.current.get(id);
+
+        const done = (animations: Animation[] = []) => {
+            flushSync(() => {
+                setOpenId(null);
+                setClosing(false);
+            });
+            // the closing frames hold their end state until the panel is gone
+            animations.forEach((animation) => animation.cancel());
+            busy.current = false;
+            card?.focus({ preventScroll: true });
+            card?.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "instant" : "smooth" });
+        };
+
+        if (!stage || !panel || !card || !gridRef.current || reducedMotion()) {
+            done();
+            return;
+        }
+        busy.current = true;
+        flushSync(() => setClosing(true));
+        morph({ stage, panel, card, collapsedHeight: gridRef.current.offsetHeight, opening: false }).then(done);
+    }
+
+    // five cards fill a three column grid (and a two column one on phones) when the first one spans two columns
+    const wideOnPhone = specialties.length % 2 === 1;
+    const wideOnDesktop = specialties.length % 3 === 2;
+
+    return (
+        <>
+            {/* the panel and the grid share one cell, so the panel covers the grid exactly and the stage grows with whichever is taller */}
+            <div ref={stageRef} className="grid">
+                {panelOpen && <SpecialtyPanel specialty={open} ref={panelRef} titleRef={titleRef} onClose={hide} />}
+                {/* stays mounted under the panel: the cards keep their reveal state, and the panel closes onto them */}
+                <ul ref={gridRef} inert={panelOpen} className="grid grid-cols-2 gap-3 self-start [grid-area:1/1] md:grid-cols-3 md:gap-5">
+                    {specialties.map((specialty, i) => {
+                        const lifted = panelOpen && specialty.id === lastId;
+                        return (
+                            <li
+                                key={specialty.id}
+                                data-reveal
+                                data-reveal-delay={i * 80}
+                                className={cn(
+                                    i === 0 && wideOnPhone && "col-span-2",
+                                    i === 0 && (wideOnDesktop ? "md:col-span-2" : "md:col-span-1"),
+                                    // the opened card stays above the panel and fades, so its content hands over to the panel's
+                                    lifted && "pointer-events-none relative z-20",
+                                )}
+                            >
+                                <SpecialtyCard
+                                    specialty={specialty}
+                                    ref={(el) => {
+                                        if (el) cardRefs.current.set(specialty.id, el);
+                                        else cardRefs.current.delete(specialty.id);
+                                    }}
+                                    covered={panelOpen && !closing}
+                                    lifted={lifted}
+                                    closing={closing}
+                                    onOpen={() => show(specialty.id)}
+                                />
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+
+            <Drawer open={!!open && !isDesktop} onOpenChange={(value) => !value && hide()}>
+                <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[90svh]">
+                    {inDrawer && (
+                        <div className="overflow-y-auto px-2 pb-6">
+                            <DrawerHeader className="items-center gap-0 pt-4 text-center">
+                                <TechIcon name="" icon={inDrawer.tech} size={56} className="mb-4 size-14" />
+                                <p className="text-sm font-semibold text-muted-foreground">{inDrawer.unit}</p>
+                                <DrawerTitle className="text-[28px] leading-tight font-semibold">{inDrawer.name}</DrawerTitle>
+                                <DrawerDescription className="mt-2 text-[15px] text-pretty">{inDrawer.summary}</DrawerDescription>
+                            </DrawerHeader>
+                            <div className="flex flex-col gap-6 px-4">
+                                <SpecialtyStats specialty={inDrawer} />
+                                <SpecialtyFacts specialty={inDrawer} />
+                            </div>
+                        </div>
+                    )}
+                </DrawerContent>
+            </Drawer>
+        </>
+    );
+}
+
+/**
+ * `covered`: the panel is open over the grid, so the card is hidden; `lifted`: it is the opened card, which stays above
+ * the panel while it fades; `closing`: the panel is shrinking back, the card reappears as it lands.
+ */
+function SpecialtyCard({
+    specialty,
+    ref,
+    covered,
+    lifted,
+    closing,
+    onOpen,
+}: {
+    specialty: SpecialtyDetails;
+    ref: React.Ref<HTMLButtonElement>;
+    covered: boolean;
+    lifted: boolean;
+    closing: boolean;
+    onOpen: () => void;
+}) {
+    const t = useTranslations("Expertise");
+
+    return (
+        <button
+            ref={ref}
+            type="button"
+            aria-label={t("open", { name: specialty.name })}
+            onClick={onOpen}
+            className={cn(
+                "group/specialty @container relative flex h-full min-h-72 w-full flex-col items-center overflow-hidden rounded-tile bg-card text-center outline-none focus-visible:focus-ring md:min-h-80",
+                "transition-opacity duration-300 ease-(--ease-apple) motion-reduce:transition-none",
+                covered && "opacity-0",
+                // on the way back the neighbors appear as the panel uncovers them, the opened card as the panel lands on it
+                closing && (lifted ? "delay-250 duration-250" : "delay-100"),
+            )}
+        >
+            <CardFace specialty={specialty} />
+            <span aria-hidden="true" className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-chip backdrop-blur-md transition-colors group-hover/specialty:bg-chip-hover md:right-5 md:bottom-5">
+                <PlusIcon weight="bold" className="size-4" />
+            </span>
+        </button>
+    );
+}
+
+/** gray semibold copy at the top of a picture card, like Apple's */
+const headline = "relative px-6 pt-8 text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:px-10 md:pt-10 md:text-[21px]";
+/** pictures lean in a little on hover */
+const lean = "transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:scale-[1.03] motion-reduce:transition-none";
+const gradients = { indigo: "text-gradient-indigo", meadow: "text-gradient-meadow" } as const;
+
+/** what a card shows, by its style in config.ts: a picture with a headline, a big gradient figure, a feature line or an icon wall */
+function CardFace({ specialty }: { specialty: SpecialtyDetails }) {
+    const t = useTranslations("Expertise.cards");
+    const { card } = specialty;
+
+    switch (card.kind) {
+        case "certificates":
+            return (
+                <span className="flex w-full flex-1" style={{ "--brand": specialty.color } as React.CSSProperties}>
+                    {/* a big headline on the left, like Apple's Wallet card, its second sentence in the brand color (darkened on white to stay legible) */}
+                    <span className="flex min-w-0 flex-1 items-center py-10 pr-2 pl-6 text-left md:pl-10">
+                        <span className="font-heading text-[clamp(1.375rem,5cqi,2.5rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance">
+                            {t.rich("certificates", {
+                                count: specialty.certificates.length,
+                                issuer: specialty.certificateIssuer ?? "",
+                                accent: (chunks) => <span className="text-[color-mix(in_oklch,var(--brand)_78%,black)] dark:text-(--brand)">{chunks}</span>,
+                            })}
+                        </span>
+                    </span>
+                    {/* on the right a phone with the Wallet app open, running off the card's bottom edge */}
+                    <span aria-hidden="true" className="relative w-[42%] shrink-0">
+                        <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 260px" className={cn("absolute top-8 left-[2%] w-[80%] max-w-64 origin-top md:top-10", lean)}>
+                            <WalletScreen specialty={specialty} />
+                        </DeviceFrame>
+                    </span>
+                </span>
+            );
+
+        case "device":
+            return (
+                <>
+                    <p className={headline}>
+                        {t.rich("device", {
+                            // the logo stands in for the name; its own box keeps it inline, since Logoforge shows the dark copy with `dark:block`
+                            logo: () => (
+                                <span className="inline-block size-[1.2em] align-[-0.25em]">
+                                    <TechIcon name={specialty.name} icon={specialty.tech} size={24} className="size-full" />
+                                </span>
+                            ),
+                            count: specialty.projectCount,
+                        })}
+                    </p>
+                    {/* the device runs off the card's right and bottom edges, like Apple's product shots */}
+                    <span aria-hidden="true" className="relative mt-6 w-full flex-1">
+                        {specialty.screenshot && (
+                            <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 70vw, 460px" className={cn("absolute top-0 left-[16%] w-[125%] origin-top-left", lean)}>
+                                <Image src={specialty.screenshot.src} alt="" fill sizes="(max-width: 768px) 70vw, 460px" className="object-cover object-top" />
+                            </DeviceFrame>
+                        )}
+                    </span>
+                </>
+            );
+
+        case "phone":
+            return (
+                <>
+                    <p className={headline}>{specialty.tagline}</p>
+                    {/* the phone stands in the middle and runs off the card's bottom edge */}
+                    <span aria-hidden="true" className="relative mt-6 w-full flex-1">
+                        <DeviceFrame device={devices[card.device]} sizes="(max-width: 768px) 40vw, 200px" className={cn("absolute top-0 left-1/2 w-[52%] max-w-60 -translate-x-1/2 origin-top", lean)}>
+                            <PhoneScreen tech={specialty.tech} />
+                        </DeviceFrame>
+                    </span>
+                </>
+            );
+
+        case "stat":
+            return (
+                <span className="flex w-full flex-1 flex-col items-center justify-center gap-1 px-6 py-10">
+                    {card.icon && <TechIcon name="" icon={specialty.tech} size={56} className="mb-3 size-12 md:size-14" />}
+                    <span className="text-[17px] font-semibold text-muted-foreground md:text-[21px]">{specialty.name}</span>
+                    {/* sized by the card's width, so long words fit narrow cards */}
+                    <span className="font-heading text-[clamp(2rem,16cqi,3.25rem)] leading-[1.08] font-semibold tracking-[-0.015em] text-balance hyphens-auto">
+                        <span className={gradients[card.gradient]}>{specialty.caption}</span>
+                    </span>
+                    <span className="mt-1 text-[15px] font-semibold text-muted-foreground md:text-[17px]">{specialty.unit}</span>
+                </span>
+            );
+
+        case "feature":
+            return (
+                <span className="flex w-full flex-1 flex-col items-center justify-center gap-6 px-8 pt-10 pb-14">
+                    <TechIcon name="" icon={specialty.tech} size={80} className={cn("size-16 md:size-20", lean)} />
+                    <p className="text-[17px] leading-snug font-semibold text-balance text-muted-foreground md:text-[21px]">{specialty.tagline}</p>
+                </span>
+            );
+
+        case "apps":
+            return (
+                <>
+                    {/* columns of app icons hang from the card's top, longest in the middle, pointing at the specialty's own icon; */}
+                    {/* size containment keeps the columns from making the card taller, so they run off its top edge instead */}
+                    <span aria-hidden="true" className="flex w-full flex-1 items-end justify-center gap-3 pb-4 [contain:size]">
+                        {wallColumns(specialty.wall ?? []).map((column, c) => (
+                            <span
+                                key={c}
+                                className="flex shrink-0 flex-col gap-3 transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:translate-x-(--drift-x) group-hover/specialty:translate-y-(--drift-y) motion-reduce:transition-none"
+                                style={
+                                    {
+                                        marginBottom: `${Math.abs(c - WALL_MIDDLE) * 0.8 + (c % 2) * 0.4}rem`,
+                                        // on hover the columns make room for the growing icon: out from the middle, up by uneven amounts
+                                        "--drift-x": `${(c - WALL_MIDDLE) * 0.15}rem`,
+                                        "--drift-y": `${-(0.3 + ((c * 3) % 4) * 0.15)}rem`,
+                                    } as React.CSSProperties
+                                }
+                            >
+                                {column.map((app, i) => (
+                                    <AppTile key={i} app={app} className="size-10" />
+                                ))}
+                            </span>
+                        ))}
+                    </span>
+                    {specialty.app && (
+                        <span className="mb-8 flex flex-col items-center gap-2 md:mb-9">
+                            <AppTile app={specialty.app} large className={cn("size-16 md:size-18", lean)} />
+                            <span className="text-[17px] font-semibold md:text-[19px]">{specialty.name}</span>
+                        </span>
+                    )}
+                </>
+            );
+    }
+}
+
+/** how far each pass in the stack sits below the one behind it, in the screen's width: enough to show its top row */
+const PASS_STEP = 13;
+
+/** the Wallet app: its title and buttons, then the certificates as a stack of passes, the front one whole */
+function WalletScreen({ specialty }: { specialty: SpecialtyDetails }) {
+    return (
+        // the container is the bare screen, so the units inside are its width (padding on it would be in the card's units)
+        <span className="@container absolute inset-0 bg-neutral-100 text-black">
+            <span className="flex h-full flex-col px-[4cqi]">
+                {/* the status bar, either side of the Dynamic Island, across the screen's full width */}
+                <StatusBar island className="-mx-[4cqi] h-[16cqi]" />
+                <span className="mt-[2cqi] flex items-center justify-between pl-[1cqi]">
+                    <span className="text-[8.5cqi] font-bold tracking-tight">Wallet</span>
+                    <span className="flex items-center gap-[2cqi]">
+                        <span className="flex size-[10cqi] items-center justify-center rounded-full bg-white">
+                            <PlusIcon weight="bold" className="size-[5cqi]" />
+                        </span>
+                        <span className="flex h-[10cqi] items-center gap-[4cqi] rounded-full bg-white px-[3cqi]">
+                            <MagnifyingGlassIcon weight="bold" className="size-[5cqi]" />
+                            <DotsThreeIcon weight="bold" className="size-[5cqi]" />
+                        </span>
+                    </span>
+                </span>
+                <span className="relative mt-[4cqi]">
+                    {specialty.certificates.map((cert, i) => (
+                        <CertificatePass key={cert.file} cert={cert} tech={specialty.tech} color={specialty.color} index={i} count={specialty.certificates.length} />
+                    ))}
+                </span>
+            </span>
+        </span>
+    );
+}
+
+/**
+ * A certificate as an Apple Wallet pass in the brand's color, drawn rather than a picture so it stays sharp at any size.
+ * The passes behind show their top row (the brand mark and the certificate's title), the front one also its fields. They
+ * get lighter towards the front and spread out on hover.
+ */
+function CertificatePass({ cert, tech, color, index, count }: { cert: SpecialtyDetails["certificates"][number]; tech: string; color: string; index: number; count: number }) {
+    const t = useTranslations("Expertise.cards.pass");
+    const validUntil = useValidUntil();
+    const depth = count - 1 - index;
+    // "Shopware 6 Certified Backend Developer" → "Backend Developer"
+    const title = cert.name.includes(" Certified ") ? cert.name.split(" Certified ")[1] : cert.name;
+    const base = `color-mix(in oklch, ${color} ${100 - depth * 14}%, black)`;
+
+    return (
+        <span
+            className="absolute inset-x-0 flex aspect-[1.586] flex-col rounded-[4.5cqi] px-[4cqi] pb-[4cqi] text-white transition-transform duration-700 ease-(--ease-apple) group-hover/specialty:translate-y-[calc(var(--index)*2.5cqi)] motion-reduce:transition-none"
+            style={
+                {
+                    top: `${index * PASS_STEP}cqi`,
+                    "--index": index,
+                    background: `linear-gradient(160deg, color-mix(in oklch, ${base} 78%, white), ${base} 60%, color-mix(in oklch, ${base} 82%, black))`,
+                    boxShadow: "0 -1.5cqi 4cqi -2.5cqi rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.25)",
+                } as React.CSSProperties
+            }
+        >
+            {/* exactly the strip that shows behind the next pass (PASS_STEP) */}
+            <span className="flex h-[13cqi] shrink-0 items-center gap-[2.5cqi]">
+                <span className="size-[5.5cqi] shrink-0 bg-white" style={maskStyle(getSimpleIconsUrl(tech))} />
+                <span className="truncate text-[4.2cqi] font-semibold">{title}</span>
+            </span>
+            <span className="mt-auto flex gap-[7cqi] text-left">
+                {cert.validUntil && <PassField label={t("validUntil")} value={validUntil(cert.validUntil)} />}
+                <PassField label={t("issuer")} value={cert.issuer} />
+            </span>
+        </span>
+    );
+}
+
+function PassField({ label, value }: { label: string; value: string }) {
+    return (
+        <span className="flex flex-col">
+            <span className="text-[2.8cqi] font-semibold tracking-wide text-white/70 uppercase">{label}</span>
+            <span className="text-[4.4cqi] font-semibold">{value}</span>
+        </span>
+    );
+}
+
+const WALL_COLUMNS = 9;
+const WALL_MIDDLE = (WALL_COLUMNS - 1) / 2;
+/** icons per column, enough to reach past the card's top edge */
+const WALL_DEPTH = 5;
+
+/** where the white tiles go, as [column, row from the bottom]: apart from each other, all in view */
+const WHITE_SPOTS = [
+    [2, 1],
+    [6, 0],
+    [4, 2],
+    [7, 2],
+    [1, 3],
+] as const;
+
+/**
+ * the wall's columns, from the left: the colored tiles fill it from the bottom row up and from the middle out, so the first
+ * ones are in view; the white tiles take the WHITE_SPOTS, once each
+ */
+function wallColumns(wall: AppIcon[]) {
+    const columns: AppIcon[][] = Array.from({ length: WALL_COLUMNS }, () => []);
+    const colored = wall.filter((app) => app.finish !== "white");
+    const white = wall.filter((app) => app.finish === "white");
+    if (colored.length === 0) return columns;
+    const middleOut = [...columns.keys()].sort((a, b) => Math.abs(a - WALL_MIDDLE) - Math.abs(b - WALL_MIDDLE) || a - b);
+    let next = 0;
+    for (let row = 0; row < WALL_DEPTH; row++) {
+        for (const c of middleOut) {
+            const spot = WHITE_SPOTS.findIndex(([column, r]) => column === c && r === row);
+            columns[c].unshift(white[spot] ?? colored[next++ % colored.length]);
+        }
+    }
+    return columns;
+}
+
+/** the phone's screen: the top of an app built with the tech, its logo as the header and its brand color on the controls */
+function PhoneScreen({ tech }: { tech: string }) {
+    const accent = brandColor(tech) ?? "black";
+
+    return (
+        <span className="@container absolute inset-0 flex flex-col bg-white px-[8cqi] text-black">
+            {/* the status bar, either side of the camera */}
+            <StatusBar className="h-[13cqi] px-[4cqi]" />
+            <TechIcon name="" icon={tech} size={96} className="mx-auto mt-[6cqi] h-auto w-[30%]" />
+            {/* a heading and a line of text */}
+            <span className="mx-auto mt-[7cqi] h-[4.5cqi] w-[56%] shrink-0 rounded-full bg-black/85" />
+            <span className="mx-auto mt-[3cqi] h-[3cqi] w-[74%] shrink-0 rounded-full bg-black/10" />
+            {/* settings rows with switches */}
+            <span className="mt-[7cqi] flex flex-col gap-[3cqi]">
+                {[true, false, true, false].map((on, i) => (
+                    <span key={i} className="flex items-center gap-[4cqi] rounded-[5cqi] bg-black/[0.04] p-[3.5cqi]">
+                        <span className="size-[8cqi] shrink-0 rounded-[2.5cqi]" style={{ backgroundColor: i % 2 ? "rgb(0 0 0 / 0.1)" : accent }} />
+                        <span className="h-[3cqi] flex-1 rounded-full bg-black/15" />
+                        <span className="relative h-[7cqi] w-[12cqi] shrink-0 rounded-full" style={{ backgroundColor: on ? accent : "rgb(0 0 0 / 0.12)" }}>
+                            <span className={cn("absolute top-[0.8cqi] size-[5.4cqi] rounded-full bg-white ring-1 ring-black/5", on ? "left-[5.8cqi]" : "left-[0.8cqi]")} />
+                        </span>
+                    </span>
+                ))}
+            </span>
+        </span>
+    );
+}
+
+/** the opened specialty, covering the whole grid; Escape or the close button folds it back into its card */
+function SpecialtyPanel({ specialty, ref, titleRef, onClose }: { specialty: SpecialtyDetails; ref: React.Ref<HTMLDivElement>; titleRef: React.Ref<HTMLHeadingElement>; onClose: () => void }) {
+    const t = useTranslations("Expertise");
+    const titleId = `specialty-${specialty.id}-title`;
+
+    return (
+        <div
+            ref={ref}
+            role="region"
+            aria-labelledby={titleId}
+            onKeyDown={(event) => event.key === "Escape" && onClose()}
+            className="relative z-10 rounded-tile bg-card p-8 [grid-area:1/1] lg:p-12"
+        >
+            <Button data-morph-fade variant="chip" size="icon-xl" onClick={onClose} aria-label={t("close")} className="absolute top-5 right-5">
+                <XIcon weight="bold" />
+            </Button>
+
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+                <div className="flex flex-col items-start gap-6">
+                    <div data-morph-fade className="flex flex-col gap-1">
+                        <TechIcon name="" icon={specialty.tech} size={56} className="mb-5 size-14" />
+                        <p className="text-sm font-semibold text-muted-foreground">{specialty.unit}</p>
+                        <h3 ref={titleRef} id={titleId} tabIndex={-1} className="font-heading text-[40px] leading-tight font-semibold outline-none">{specialty.name}</h3>
+                        <p className="mt-2 max-w-prose text-[17px] text-muted-foreground text-pretty">{specialty.summary}</p>
+                    </div>
+                    <div data-morph-fade className="w-full">
+                        <SpecialtyStats specialty={specialty} />
+                    </div>
+                </div>
+                <div data-morph-fade>
+                    <SpecialtyFacts specialty={specialty} />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function SpecialtyStats({ specialty, className }: { specialty: SpecialtyDetails; className?: string }) {
+    return (
+        <dl className={cn("grid grid-cols-3 gap-2 text-center", className)}>
+            {specialty.stats.map((stat) => (
+                <div key={stat.label} className="rounded-card bg-surface px-2 py-4">
+                    <dd className="font-heading text-3xl font-semibold tabular-nums">{stat.value}</dd>
+                    <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
+                </div>
+            ))}
+        </dl>
+    );
+}
+
+/** certificates, the projects that use the technology and the technologies it is paired with */
+function SpecialtyFacts({ specialty }: { specialty: SpecialtyDetails }) {
+    const t = useTranslations("Expertise");
+
+    return (
+        <div className="flex flex-col gap-6">
+            {specialty.certificates.length > 0 && <CertificateScroller certificates={specialty.certificates} />}
+
+            {specialty.certificates.length > 0 && (specialty.projects.length > 0 || specialty.partners.length > 0) && <Separator />}
+
+            <div className="grid gap-6 sm:grid-cols-2">
+                {specialty.projects.length > 0 && (
+                    <section className="flex flex-col gap-3">
+                        <h4 className="text-[17px] font-semibold">{t("usedIn")}</h4>
+                        <ul className="flex flex-col gap-2 text-[15px]">
+                            {specialty.projects.map((project) => (
+                                <li key={project.title}>
+                                    {project.route ? (
+                                        <Link href={`/projects/${project.route}`} className="text-link hover:underline">{project.title}</Link>
+                                    ) : (
+                                        <span className="text-foreground/85">{project.title}</span>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+                {specialty.partners.length > 0 && (
+                    <section className="flex flex-col gap-3">
+                        <h4 className="text-[17px] font-semibold">{t("partners")}</h4>
+                        <div className="flex flex-wrap gap-1.5">
+                            {specialty.partners.map((partner) => (
+                                <Badge key={partner.icon} variant="secondary" className="h-7 gap-1.5 px-3 text-[13px]">
+                                    <TechIcon name="" icon={partner.icon} size={14} />
+                                    {partner.name}
+                                </Badge>
+                            ))}
+                        </div>
+                    </section>
+                )}
+            </div>
+        </div>
+    );
+}

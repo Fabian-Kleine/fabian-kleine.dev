@@ -1,0 +1,56 @@
+import { useId, type SVGProps } from "react";
+
+export type CsharpLogoProps = Omit<SVGProps<SVGSVGElement>, "type"> & {
+  /** "color" (brand colors, automatic dark mode) or "mono" (currentColor, a local addition). */
+  variant?: "color" | "mono";
+  /** "auto" swaps with your `.dark` class (Tailwind); "light" / "dark" force one file. */
+  mode?: "auto" | "light" | "dark";
+  /** Accessible name. Pass "" when the logo is decorative. */
+  title?: string;
+};
+
+const join = (...classes: (string | undefined)[]) => classes.filter(Boolean).join(" ");
+
+const Icon = ({ uid = "", ...props }: SVGProps<SVGSVGElement> & { uid?: string }) => <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 256 285" {...props}><defs><linearGradient id={`csharp-a${uid}`} x1="17.42%" x2="56.516%" y1="21.86%" y2="97.437%"><stop offset="0%" stopColor="#927be5" /><stop offset="100%" stopColor="#512bd4" /></linearGradient></defs><path fill={`url(#csharp-a${uid})`} d="M0 89.355v105.576c0 13.06 6.967 25.14 18.286 31.666l91.429 52.794a36.56 36.56 0 0 0 36.571 0l91.429-52.794A36.56 36.56 0 0 0 256 194.93V89.356a36.56 36.56 0 0 0-18.285-31.672l-91.43-52.78a36.55 36.55 0 0 0-36.57 0l-91.43 52.78A36.57 36.57 0 0 0 0 89.356" /><path fill="#fff" d="M64.003 123.872v36.575a9.13 9.13 0 0 0 9.145 9.145 9.14 9.14 0 0 0 9.145-9.145 9.142 9.142 0 1 1 18.285 0c0 15.149-12.28 27.43-27.43 27.43s-27.43-12.281-27.43-27.43v-36.57c0-15.15 12.28-27.43 27.43-27.43s27.43 12.28 27.43 27.43a9.142 9.142 0 0 1-18.285 0 9.142 9.142 0 1 0-18.285 0zm146.29 36.575a9.134 9.134 0 0 1-9.146 9.145h-9.145v9.14c0 2.427-.96 4.753-2.678 6.466a9.124 9.124 0 0 1-12.928 0 9.17 9.17 0 0 1-2.679-6.467v-9.14h-18.284v9.14a9.124 9.124 0 0 1-9.146 9.146 9.124 9.124 0 0 1-9.14-9.146v-9.14h-9.15a9.142 9.142 0 0 1 0-18.284h9.145v-18.285h-9.145a9.142 9.142 0 0 1 0-18.285h9.145v-9.145a9.142 9.142 0 0 1 18.285 0v9.14h18.285v-9.14a9.142 9.142 0 0 1 18.285 0v9.14h9.145a9.12 9.12 0 0 1 6.461 2.678 9.124 9.124 0 0 1 0 12.928 9.13 9.13 0 0 1-6.46 2.684h-9.146v18.285h9.145a9.166 9.166 0 0 1 9.145 9.14zm-36.576-27.425h-18.284v18.285h18.284z" style={{
+    mixBlendMode: "screen"
+  }} /></svg>;
+
+const IconDark = ({ uid = "", ...props }: SVGProps<SVGSVGElement> & { uid?: string }) => <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 256 285" {...props}><defs><linearGradient id={`csharp-a-dark${uid}`} x1="17.42%" x2="56.516%" y1="21.86%" y2="97.437%"><stop offset="0%" stopColor="#927be5" /><stop offset="100%" stopColor="#6644d9" /></linearGradient></defs><path fill={`url(#csharp-a-dark${uid})`} d="M0 89.355v105.576c0 13.06 6.967 25.14 18.286 31.666l91.429 52.794a36.56 36.56 0 0 0 36.571 0l91.429-52.794A36.56 36.56 0 0 0 256 194.93V89.356a36.56 36.56 0 0 0-18.285-31.672l-91.43-52.78a36.55 36.55 0 0 0-36.57 0l-91.43 52.78A36.57 36.57 0 0 0 0 89.356" /><path fill="#fff" d="M64.003 123.872v36.575a9.13 9.13 0 0 0 9.145 9.145 9.14 9.14 0 0 0 9.145-9.145 9.142 9.142 0 1 1 18.285 0c0 15.149-12.28 27.43-27.43 27.43s-27.43-12.281-27.43-27.43v-36.57c0-15.15 12.28-27.43 27.43-27.43s27.43 12.28 27.43 27.43a9.142 9.142 0 0 1-18.285 0 9.142 9.142 0 1 0-18.285 0zm146.29 36.575a9.134 9.134 0 0 1-9.146 9.145h-9.145v9.14c0 2.427-.96 4.753-2.678 6.466a9.124 9.124 0 0 1-12.928 0 9.17 9.17 0 0 1-2.679-6.467v-9.14h-18.284v9.14a9.124 9.124 0 0 1-9.146 9.146 9.124 9.124 0 0 1-9.14-9.146v-9.14h-9.15a9.142 9.142 0 0 1 0-18.284h9.145v-18.285h-9.145a9.142 9.142 0 0 1 0-18.285h9.145v-9.145a9.142 9.142 0 0 1 18.285 0v9.14h18.285v-9.14a9.142 9.142 0 0 1 18.285 0v9.14h9.145a9.12 9.12 0 0 1 6.461 2.678 9.124 9.124 0 0 1 0 12.928 9.13 9.13 0 0 1-6.46 2.684h-9.146v18.285h9.145a9.166 9.166 0 0 1 9.145 9.14zm-36.576-27.425h-18.284v18.285h18.284z" style={{
+    mixBlendMode: "screen"
+  }} /></svg>;
+
+// local addition: Logoforge has no one-color C#, so this is the official mark in the current color,
+// the hexagon with the letters cut out of it (even-odd fill)
+const IconMono = (props: SVGProps<SVGSVGElement>) => <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" preserveAspectRatio="xMidYMid" viewBox="0 0 256 285" {...props}><path fillRule="evenodd" d="M0 89.355v105.576c0 13.06 6.967 25.14 18.286 31.666l91.429 52.794a36.56 36.56 0 0 0 36.571 0l91.429-52.794A36.56 36.56 0 0 0 256 194.93V89.356a36.56 36.56 0 0 0-18.285-31.672l-91.43-52.78a36.55 36.55 0 0 0-36.57 0l-91.43 52.78A36.57 36.57 0 0 0 0 89.356M64.003 123.872v36.575a9.13 9.13 0 0 0 9.145 9.145 9.14 9.14 0 0 0 9.145-9.145 9.142 9.142 0 1 1 18.285 0c0 15.149-12.28 27.43-27.43 27.43s-27.43-12.281-27.43-27.43v-36.57c0-15.15 12.28-27.43 27.43-27.43s27.43 12.28 27.43 27.43a9.142 9.142 0 0 1-18.285 0 9.142 9.142 0 1 0-18.285 0zm146.29 36.575a9.134 9.134 0 0 1-9.146 9.145h-9.145v9.14c0 2.427-.96 4.753-2.678 6.466a9.124 9.124 0 0 1-12.928 0 9.17 9.17 0 0 1-2.679-6.467v-9.14h-18.284v9.14a9.124 9.124 0 0 1-9.146 9.146 9.124 9.124 0 0 1-9.14-9.146v-9.14h-9.15a9.142 9.142 0 0 1 0-18.284h9.145v-18.285h-9.145a9.142 9.142 0 0 1 0-18.285h9.145v-9.145a9.142 9.142 0 0 1 18.285 0v9.14h18.285v-9.14a9.142 9.142 0 0 1 18.285 0v9.14h9.145a9.12 9.12 0 0 1 6.461 2.678 9.124 9.124 0 0 1 0 12.928 9.13 9.13 0 0 1-6.46 2.684h-9.146v18.285h9.145a9.166 9.166 0 0 1 9.145 9.14zm-36.576-27.425h-18.284v18.285h18.284z" /></svg>;
+
+export function CsharpLogo({
+  variant = "color",
+  mode = "auto",
+  title = "C#",
+  className,
+  ...props
+}: CsharpLogoProps) {
+  // local addition: a suffix for the SVG ids, unique per rendered logo, so copies on one page (and the hidden
+  // light or dark one in "auto" mode) never point at each other's gradients
+  const uid = useId().replace(/[^\w-]/g, "");
+  const shared = {
+    height: "1em",
+    ...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true }),
+    ...props,
+  } as SVGProps<SVGSVGElement>;
+
+  if (variant === "mono") return <IconMono {...shared} className={className} />;
+
+  return mode === "light" ? (
+    <Icon {...shared} uid={uid} className={className} />
+  ) : mode === "dark" ? (
+    <IconDark {...shared} uid={uid} className={className} />
+  ) : (
+    <>
+      <Icon {...shared} uid={uid} className={join(className, "dark:hidden")} />
+      <IconDark {...shared} uid={uid} className={join(className, "hidden dark:block not-dark:hidden")} />
+    </>
+  );
+}
+
+export default CsharpLogo;

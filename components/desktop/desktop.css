@@ -1,0 +1,100 @@
+/* The desktop at /desktop (components/desktop/desktop.tsx). Colours come from swiftcn's system palette
+   (app/swiftcn.css), which is only defined while the desktop is mounted. */
+
+/* the desktop covers the site's own page, which must not scroll underneath it */
+html:has([data-desktop]) {
+    overflow: hidden;
+}
+
+/* GlassyUI's switches, slider fills and focus rings take swiftcn's accent, so the accent setting tints them too */
+[data-desktop] {
+    --lg-switch-on: var(--tint);
+    --lg-accent: var(--tint);
+    --lg-focus-ring: color-mix(in srgb, var(--tint) 50%, transparent);
+}
+
+/* the desktop loads no videos itself; the portfolio in its browser asks for consent on its own */
+html:has([data-desktop]) [data-consent-banner] {
+    display: none;
+}
+
+/* while a window is dragged or resized, the browser's page must not swallow the pointer */
+[data-desktop][data-dragging] iframe {
+    pointer-events: none;
+}
+
+/* windows: minimizing shrinks them into the dock (and hides them once there); zooming, flagged by
+   [data-zooming] for its duration (ZOOM_MS in window.tsx), glides the frame between its place and the full screen */
+[data-desktop-window] {
+    transition:
+        scale 300ms cubic-bezier(0.32, 0.72, 0, 1),
+        translate 300ms cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-desktop-window][data-minimized] {
+    transition:
+        scale 300ms cubic-bezier(0.32, 0.72, 0, 1),
+        translate 300ms cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 300ms cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s 300ms;
+}
+
+[data-desktop-window][data-zooming] {
+    transition:
+        left 380ms cubic-bezier(0.32, 0.72, 0, 1),
+        top 380ms cubic-bezier(0.32, 0.72, 0, 1),
+        width 380ms cubic-bezier(0.32, 0.72, 0, 1),
+        height 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-desktop-window] {
+        transition: none !important;
+    }
+}
+
+/* magnification: the dock items follow their --lg-dock-scale smoothly */
+[data-desktop] .lg-dock-item {
+    transition:
+        width 140ms cubic-bezier(0.2, 0.9, 0.25, 1),
+        height 140ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-desktop] .lg-dock-item {
+        transition: none;
+    }
+}
+
+/* wallpapers: soft light blooms over a base colour */
+[data-wallpaper="sky"] {
+    background:
+        radial-gradient(110% 80% at 12% 8%, color-mix(in oklab, var(--system-cyan) 85%, white) 0%, transparent 55%),
+        radial-gradient(80% 70% at 88% 22%, var(--system-indigo) 0%, transparent 60%),
+        radial-gradient(100% 75% at 55% 105%, var(--system-purple) 0%, transparent 62%),
+        var(--system-blue);
+}
+
+[data-wallpaper="sunset"] {
+    background:
+        radial-gradient(110% 80% at 10% 6%, color-mix(in oklab, var(--system-yellow) 80%, white) 0%, transparent 52%),
+        radial-gradient(85% 70% at 90% 25%, var(--system-pink) 0%, transparent 60%),
+        radial-gradient(100% 80% at 45% 108%, var(--system-purple) 0%, transparent 60%),
+        var(--system-orange);
+}
+
+[data-wallpaper="meadow"] {
+    background:
+        radial-gradient(110% 80% at 15% 10%, color-mix(in oklab, var(--system-mint) 75%, white) 0%, transparent 55%),
+        radial-gradient(80% 70% at 85% 30%, var(--system-teal) 0%, transparent 60%),
+        radial-gradient(100% 80% at 50% 105%, color-mix(in oklab, var(--system-green) 70%, black) 0%, transparent 62%),
+        var(--system-green);
+}
+
+[data-wallpaper="graphite"] {
+    background:
+        radial-gradient(110% 80% at 15% 8%, color-mix(in oklab, var(--system-gray) 50%, white) 0%, transparent 55%),
+        radial-gradient(90% 80% at 85% 100%, color-mix(in oklab, var(--system-gray) 40%, black) 0%, transparent 65%),
+        color-mix(in oklab, var(--system-gray) 80%, black);
+}

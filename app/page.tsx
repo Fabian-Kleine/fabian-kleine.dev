@@ -1,190 +1,201 @@
-import { TypingAnimation } from "@/components/magicui/typing-animation";
-import { BlurFade } from "@/components/magicui/blur-fade";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { EnvelopeSimpleIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { ExternalLink, FolderGit2, Mail, Award } from "lucide-react";
-import GithubIcon from "@/components/icons/github";
-import Link from "next/link";
-import { TechStackMarqueesHome } from "@/components/home/techstack-marquees-home";
-import { LiquidBlob } from "@/components/home/liquid-blob";
-import Project from "@/components/project";
-import { ProjectMetaData } from "@/types";
 import ContactDialog from "@/components/contact-dialog";
+import { ChevronLink } from "@/components/chevron-link";
+import { Section, container } from "@/components/section";
+import { StatusDot } from "@/components/status-badge";
+import { TechIcon } from "@/components/tech-icon";
+import { Expertise } from "@/components/home/expertise";
+import { Notes } from "@/components/home/notes";
+import { ProjectGallery } from "@/components/home/project-gallery";
+import { StatementReveal } from "@/components/home/statement-reveal";
+import { AppsBand } from "@/components/home/apps-band";
+import { MapsPhone } from "@/components/home/maps-phone";
+import { FloatingPill } from "@/components/home/floating-pill";
+import { LocalTime } from "@/components/home/local-time";
+import { MetallicText } from "@/components/metallic-text";
 import { config } from "@/config";
-import Image from "next/image";
+import { getSpecialties } from "@/lib/expertise";
+import { GITHUB_URL } from "@/lib/nav";
+import { getAllTech, getProjects } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
-const certificates = [
-  {
-    name: "Shopware 6 Certified Backend Developer",
-    file: "shopware6-certified-backend-developer",
-    issuer: "Shopware AG",
-  },
-  {
-    name: "Shopware 6 Certified Backend Developer (Intermediate)",
-    file: "shopware6-certified-backend-developer-intermediate",
-    issuer: "Shopware AG",
-  },
-  {
-    name: "Shopware 6 Certified Frontend Developer",
-    file: "shopware6-certified-frontend-developer",
-    issuer: "Shopware AG",
-  },
-];
-
-const getFeaturedProjects = async () => {
-  const featuredProjects = await Promise.all(
-    config.projects.featuredProjectsSlugs.map(async (slug) => {
-      const { metadata } = await import(`@/projects/${slug}.mdx`) as { metadata: ProjectMetaData };
-      return metadata;
-    })
-  );
-  return featuredProjects;
-}
+/** heading color of each skill level; none is the action blue, which means clickable */
+const LEVEL_COLORS = { 4: "text-level-4", 3: "text-level-3", 2: "text-level-2", 1: "text-level-1" } as const;
 
 export default async function Home() {
-  const featuredProjects = await getFeaturedProjects();
+    const t = await getTranslations("Home");
+    const projects = await getProjects();
+    const featured = await getProjects(config.projects.featuredProjectsSlugs);
+    const archived = projects.filter((p) => !featured.some((f) => f.title === p.title));
+    const allTech = getAllTech();
+    const specialties = await getSpecialties();
+    const latest = projects[0];
 
-  return (
-    <>
-      {/* Hero */}
-      <section id="about" aria-label="about" className="flex flex-col justify-center min-h-screen w-full px-6 lg:px-36 border-b">
-        <div className="container py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <BlurFade delay={0.2} duration={0.6} direction="up">
-                <div className="flex items-center gap-2 mb-8">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-primary" />
-                  </span>
-                  <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                    Open to opportunities
-                  </span>
-                </div>
-              </BlurFade>
+    /* the stack as one statement per skill level, the strongest first */
+    const stack = config.techStack;
+    const levels = ([4, 3, 2, 1] as const)
+        .map((level) => ({ level, items: stack.filter((tech) => tech.level === level) }))
+        .filter(({ items }) => items.length > 0);
 
-              <BlurFade delay={0.35} duration={0.7} direction="up">
-                <h1 className="tracking-tight text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6">
-                  Hi, I&apos;m{" "}
-                  <span className="text-primary">
-                    Fabian Kleine
-                  </span>
-                </h1>
-              </BlurFade>
+    return (
+        <>
+            {/* ================= RIBBON ================= */}
+            <p className="bg-surface px-5 py-3 text-center text-sm">
+                {t("ribbon.latest", { title: latest.title })}{" "}
+                <ChevronLink href={`/projects/${latest.route}`}>{t("ribbon.cta")}</ChevronLink>
+            </p>
 
-              <BlurFade delay={0.5} duration={0.7} direction="up">
-                <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-                  I&apos;m an apprentice and self-taught programmer focusing on web development.
-                  I build modern, accessible web applications with a focus on clean code and great user experience.
-                </p>
-              </BlurFade>
-
-              <BlurFade delay={0.65} duration={0.7} direction="up">
-                <div className="flex flex-wrap gap-3 items-center">
-                  <Link href="/projects">
-                    <Button size="lg">
-                      <FolderGit2 />
-                      View Projects
-                    </Button>
-                  </Link>
-                  <a href="https://github.com/Fabian-Kleine" target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" variant="outline">
-                      <GithubIcon />
-                      GitHub
-                    </Button>
-                  </a>
-                  <ContactDialog>
-                    <Button size="lg" variant="ghost">
-                      <Mail />
-                      Get in Touch
-                    </Button>
-                  </ContactDialog>
-                </div>
-              </BlurFade>
-            </div>
-
-            <BlurFade delay={0.5} duration={0.9} direction="up" className="hidden lg:flex justify-center items-center">
-              <LiquidBlob />
-            </BlurFade>
-          </div>
-        </div>
-      </section>
-
-      {/* Technology Stack */}
-      <section id="technologies" className="w-full bg-background px-6 lg:px-36 py-24 border-b">
-        <div className="container">
-          <BlurFade delay={0.2} duration={0.6}>
-            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">Expertise</p>
-            <h2 className="tracking-tight text-2xl sm:text-3xl md:text-4xl font-bold mb-10">Technology Stack</h2>
-          </BlurFade>
-          <TechStackMarqueesHome className="mt-2" />
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section id="certifications" className="w-full bg-muted/30 px-6 lg:px-36 py-24 border-b">
-        <div className="container">
-          <BlurFade delay={0.2} duration={0.6}>
-            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">Credentials</p>
-            <h2 className="tracking-tight text-2xl sm:text-3xl md:text-4xl font-bold mb-10">Certifications</h2>
-          </BlurFade>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {certificates.map((cert, index) => (
-              <BlurFade key={cert.file} delay={0.2 + index * 0.15} duration={0.6} className="h-full">
-                <div className="group h-full flex flex-col rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5">
-                  <div className="relative aspect-4/3 max-h-44 bg-muted overflow-hidden">
-                    <Image
-                      src={`/certificats/${cert.file}.png`}
-                      alt={cert.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain p-3 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                  <Separator />
-                  <div className="p-4 flex items-start gap-3 mt-auto">
-                    <div className="mt-0.5 rounded-md bg-primary/10 p-1.5 text-primary shrink-0">
-                      <Award className="size-4" />
+            {/* ================= HERO ================= */}
+            <section aria-labelledby="hero-title" className="pt-[clamp(3.5rem,9vw,6.5rem)] pb-[clamp(4.5rem,11vw,8rem)]">
+                <div className={cn(container, "flex flex-col items-center text-center")}>
+                    <Badge asChild variant="secondary" className="hero-in h-7 gap-2 px-3 text-[13px]">
+                        <a href="#contact"><StatusDot />{t("hero.available")}</a>
+                    </Badge>
+                    <p className="hero-in mt-6 type-eyebrow text-muted-foreground" style={{ "--hero-delay": 80 } as React.CSSProperties}>{t("hero.eyebrow")}</p>
+                    {/* the metal is drawn one line at a time, so phones get the name as two stacked lines */}
+                    <h1 id="hero-title" aria-label="Fabian Kleine" className="hero-in mt-3 type-hero font-name-wide font-black tracking-normal text-[15vw] sm:text-[min(7.2vw,8rem)]" style={{ "--hero-delay": 140 } as React.CSSProperties}>
+                        <span className="flex flex-col items-center leading-[0.9] sm:hidden">
+                            <MetallicText text="FABIAN" />
+                            <MetallicText text="KLEINE" />
+                        </span>
+                        <MetallicText text="FABIAN KLEINE" className="hidden sm:inline-block" />
+                    </h1>
+                    <p className="hero-in mt-5 max-w-2xl type-lead text-muted-foreground text-pretty" style={{ "--hero-delay": 240 } as React.CSSProperties}>{t("hero.intro")}</p>
+                    <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" style={{ "--hero-delay": 340 } as React.CSSProperties}>
+                        <Button asChild size="xl">
+                            <Link href="#projects">{t("hero.viewProjects")}</Link>
+                        </Button>
+                        <ChevronLink href="#contact" className="text-[17px]">{t("hero.contact")}</ChevronLink>
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold leading-snug">{cert.name}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{cert.issuer}</p>
-                    </div>
-                  </div>
                 </div>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
+            </section>
 
-      {/* Featured Projects */}
-      <section id="featured" className="w-full bg-background px-6 lg:px-36 py-24">
-        <div className="container">
-          <BlurFade delay={0.2} duration={0.6}>
-            <div className="flex justify-between items-end flex-wrap gap-4 mb-16">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">Portfolio</p>
-                <h2 className="tracking-tight text-2xl sm:text-3xl md:text-4xl font-bold">Featured Projects</h2>
-              </div>
-              <Link href="/projects">
-                <Button variant="outline">
-                  All Projects
-                  <ExternalLink />
-                </Button>
-              </Link>
-            </div>
-          </BlurFade>
-          <div className="space-y-28">
-            {featuredProjects.map((project, index) => (
-              <BlurFade key={index} delay={0.2 + index * 0.15} duration={0.6}>
-                <Project metadata={project} />
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+            {/* ================= STATEMENT ================= */}
+            {/* Apple's text reveal: the video closes into the letters, then the headline takes a gradient */}
+            <StatementReveal title={t("statement.title")} video="/videos/hero.mp4" />
+
+            {/* ================= STACK ================= */}
+            <Section id="stack" eyebrow={t("stack.eyebrow")} title={t("stack.title")} lead={t("stack.lead", { count: allTech.length })} center scrollAppear className="max-md:pb-8">
+                <div className="flex flex-col gap-10 text-center">
+                    {levels.map(({ level, items }) => (
+                        <div key={level} className="scroll-appear flex flex-col gap-4">
+                            <h3 className={cn("type-title", LEVEL_COLORS[level])}>
+                                {/* dark mode trades the level colors for the statement's gradient */}
+                                <span className="dark:text-gradient-statement">{t("stack.level", { level: String(level) })}</span>
+                            </h3>
+                            <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-7 gap-y-3 text-[17px] font-semibold sm:text-[21px]">
+                                {items.map((tech) => (
+                                    <li key={tech.icon} className="flex items-center gap-2.5">
+                                        <TechIcon name="" icon={tech.icon} size={24} />
+                                        {tech.name}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+                {/* three things worth knowing, as Apple's environment cards */}
+                <div className="mt-[clamp(4rem,9vw,6rem)]">
+                    <Notes />
+                </div>
+                {/* Apple's floating pill: it rides the bottom of the window through the section and comes to rest under the cards;
+                    the specialties show where each skill was used. On phones the section ends closer under it (max-md:pb-8),
+                    so the pill does not rest in a wide empty band */}
+                <div className="pointer-events-none sticky bottom-5 z-30 mt-10 flex justify-center sm:bottom-6">
+                    <FloatingPill href="#expertise">{t("stack.expertiseCta")}</FloatingPill>
+                </div>
+            </Section>
+
+            {/* ================= PROJECTS ================= */}
+            <Section id="projects" title={t("projects.title")} action={<ChevronLink href="/projects">{t("projects.moreCta")}</ChevronLink>} className="overflow-x-clip">
+                <ProjectGallery projects={featured} more={archived} />
+            </Section>
+
+            {/* ================= ABOUT ================= */}
+            <Section id="about" eyebrow={t("about.eyebrow")} title={t("about.title")} surface>
+                <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+                    {/* monogram in the same liquid metal as the hero and the specialties; decorative, the name is the page's h1 */}
+                    <div data-reveal aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-tile bg-card ring-1 ring-foreground/5">
+                        <div className="font-name-wide text-[clamp(6rem,30vw,9.5rem)] leading-none font-black">
+                            <MetallicText text="FK" />
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-8">
+                        <p data-reveal className="type-lead text-pretty">{t("about.summary")}</p>
+                        <div data-reveal className="flex flex-col gap-4">
+                            <h3 className="text-[21px] font-semibold">{t("about.journey")}</h3>
+                            <ol className="relative flex flex-col gap-8 border-l pl-6">
+                                {t.raw("about.record").map((entry: { period: string; title: string; org: string; bullets: string[] }, i: number) => (
+                                    <li key={entry.title} className="relative">
+                                        <span aria-hidden="true" className={cn("absolute top-1.5 -left-[1.82rem] size-2.5 rounded-full ring-4 ring-surface", i === 0 ? "bg-foreground" : "bg-muted-foreground/50")} />
+                                        <p className="text-sm text-muted-foreground">{entry.period}</p>
+                                        <p className="mt-0.5 text-[19px] font-semibold">{entry.title}</p>
+                                        <p className="text-[15px] text-muted-foreground">{entry.org}</p>
+                                        {entry.bullets.length > 0 && (
+                                            <ul className="mt-3 flex flex-col gap-1.5 text-[15px] text-foreground/85">
+                                                {entry.bullets.map((bullet) => (
+                                                    <li key={bullet} className="relative pl-4 before:absolute before:top-[0.6em] before:left-0 before:size-1 before:rounded-full before:bg-muted-foreground/60">{bullet}</li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </Section>
+
+            {/* ================= EXPERTISE (a card grid in one surface panel, like Apple's "reasons to buy") ================= */}
+            <Section id="expertise" eyebrow={t("expertise.eyebrow")} title={t("expertise.title")} lead={t("expertise.lead")} panel>
+                <Expertise specialties={specialties} />
+            </Section>
+
+            {/* ================= APPS (the first app of config.apps.appsSlugs, as an Apple product band) ================= */}
+            <AppsBand />
+
+            {/* ================= CONTACT ================= */}
+            <section id="contact" aria-labelledby="contact-title" className="scroll-mt-11 py-[clamp(4.5rem,11vw,8rem)]">
+                <div className={cn(container, "grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16")}>
+                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+                        <p data-reveal className="type-eyebrow text-muted-foreground">{t("contact.eyebrow")}</p>
+                        <h2 id="contact-title" data-reveal className="mt-3 type-headline text-balance">
+                            {t("contact.title")}<br />
+                            <span className="text-muted-foreground">{t("contact.tagline")}</span>
+                        </h2>
+                        <p data-reveal className="mt-5 max-w-xl type-lead text-muted-foreground text-pretty">{t("contact.text")}</p>
+                        <div data-reveal className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                            <ContactDialog>
+                                <Button size="xl">
+                                    <EnvelopeSimpleIcon data-icon="inline-start" />
+                                    {t("contact.message")}
+                                </Button>
+                            </ContactDialog>
+                            <Button asChild size="xl" variant="outline-primary">
+                                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                                    <GithubLogoIcon data-icon="inline-start" />
+                                    {t("contact.github")}
+                                </a>
+                            </Button>
+                        </div>
+                    </div>
+
+                    {/* an iPhone that opens Apple Maps on the location as it scrolls into view */}
+                    <figure data-reveal className="mx-auto w-full max-w-80">
+                        <MapsPhone
+                            label={t("contact.mapLabel")}
+                            place={t("contact.mapPlace")}
+                            title={t("contact.location")}
+                            subtitle={t.rich("contact.localTime", { time: () => <LocalTime /> })}
+                        />
+                    </figure>
+                </div>
+            </section>
+        </>
+    );
 }

@@ -2,7 +2,10 @@
 
 import nodemailer, { type SendMailOptions } from "nodemailer";
 import { z } from "zod";
+import { getLocale, getTranslations } from "next-intl/server";
 import { contactFromTemplate, contactToTemplate } from "@/lib/mail-templates";
+import { mailLogo } from "@/lib/mail-logo";
+import { isContactRateLimited } from "@/lib/contact-rate-limit";
 
 const contactSchema = z.object({
     name: z.string().trim().min(1).max(200),
@@ -13,7 +16,7 @@ const contactSchema = z.object({
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
-export type ContactResult = { success: true } | { success: false; error: string };
+export type ContactResult = { success: true } | { success: false; error: string; rateLimited?: true };
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -59,19 +62,25 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
 
     const data = parsed.data;
     const from = process.env.MAIL_USER;
-    const contactInbox = process.env.CONTACT_INBOX;
+    // Outside production the mails are only logged, so a placeholder inbox is enough there
+    const contactInbox = process.env.CONTACT_INBOX || (isProduction ? undefined : "contact@example.com");
 
     if (!contactInbox) {
         console.error("Contact form: CONTACT_INBOX is not set");
         return { success: false, error: "Server configuration error. Please try again later." };
     }
 
+    // Both mails use the language the visitor sees the site in
+    const locale = await getLocale();
+    const t = await getTranslations("Mail");
+
     const notification: SendMailOptions = {
         from,
         to: contactInbox,
         replyTo: data.email,
-        subject: `New contact request from ${data.name}: ${data.subject}`,
-        html: contactToTemplate(data),
+        subject: t("notification.subject", { name: data.name, subject: data.subject }),
+        html: contactToTemplate(data, { locale, t }),
+        attachments: [mailLogo],
     };
 
     const confirmation: SendMailOptions = {
@@ -79,8 +88,9 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
         to: data.email,
         // The sender address (no-reply) is not monitored, so route replies to the contact inbox
         replyTo: contactInbox,
-        subject: "Thank you for your message!",
-        html: contactFromTemplate(data),
+        subject: t("confirmation.subject"),
+        html: contactFromTemplate(data, { locale, t }),
+        attachments: [mailLogo],
     };
 
     if (!isProduction) {
@@ -93,6 +103,15 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
 
     if (!transporter) {
         console.error("Contact form: MAIL_HOST, MAIL_PORT, MAIL_USER or MAIL_PASS is not set");
+        return { success: false, error: "Server configuration error. Please try again later." };
+    }
+
+    try {
+        if (await isContactRateLimited(data.email)) {
+            return { success: false, error: "Too many contact requests. Please try again later.", rateLimited: true };
+        }
+    } catch (error) {
+        console.error("Contact form: rate limit check failed", error);
         return { success: false, error: "Server configuration error. Please try again later." };
     }
 

@@ -1,0 +1,713 @@
+{
+  "Metadata": {
+    "title": "Fabian Kleine | Webentwickler",
+    "description": "Fabian Kleine ist Webentwickler aus Deutschland. Projekte, Tech-Stack und Kontakt.",
+    "projectTitle": "{title} | Fabian Kleine"
+  },
+  "Nav": {
+    "main": "Hauptnavigation",
+    "home": "Übersicht",
+    "projects": "Projekte",
+    "apps": "Apps",
+    "about": "Über mich",
+    "expertise": "Schwerpunkte",
+    "contact": "Kontakt",
+    "toggle": "Menü öffnen",
+    "theme": "Dunkelmodus umschalten",
+    "toTop": "Nach oben",
+    "flyout": {
+      "apps": {
+        "toggle": "Apps anzeigen",
+        "explore": "Apps entdecken",
+        "download": "Laden",
+        "downloadApp": "{title} laden",
+        "more": "Mehr",
+        "all": "Alle Apps"
+      },
+      "projects": {
+        "toggle": "Projekte anzeigen",
+        "explore": "Projekte entdecken",
+        "others": "Weitere Projekte",
+        "more": "Mehr",
+        "all": "Alle Projekte"
+      }
+    }
+  },
+  "Search": {
+    "open": "Suche",
+    "title": "Suche",
+    "placeholder": "fabian-kleine.dev durchsuchen",
+    "empty": "Keine Ergebnisse.",
+    "pages": "Seiten",
+    "home": "Übersicht",
+    "projects": "Alle Projekte",
+    "apps": "Alle Apps",
+    "about": "Über mich",
+    "expertise": "Schwerpunkte",
+    "projectsGroup": "Projekte",
+    "appsGroup": "Apps",
+    "actions": "Aktionen",
+    "contact": "Nachricht schreiben",
+    "appearance": "Darstellung",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Wie System",
+    "quickLinks": "Quick Links"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "Footer": {
+    "label": "Seitenübersicht",
+    "contactLine": "Weitere Wege zu mir: <contact>Nachricht schreiben</contact> oder auf <github>GitHub</github> vorbeischauen.",
+    "explore": "Entdecken",
+    "connect": "Kontakt",
+    "legal": "Rechtliches",
+    "contact": "Kontaktformular",
+    "copyright": "Copyright © {year} Fabian Kleine. Alle Rechte vorbehalten."
+  },
+  "Consent": {
+    "eyebrow": "Datenschutz",
+    "title": "Projektvideos laden?",
+    "description": "Die Projektvideos werden über jsDelivr und GitHub bereitgestellt. Beim Laden wird deine IP-Adresse an diese Anbieter übertragen, teilweise in die USA. Ohne deine Einwilligung werden nur Vorschaubilder angezeigt.",
+    "details": "Mehr dazu in der <link>Datenschutzerklärung</link>. Du kannst deine Wahl jederzeit über „Datenschutz-Einstellungen“ im Footer ändern.",
+    "allow": "Videos erlauben",
+    "deny": "Nur Bilder",
+    "settings": "Datenschutz-Einstellungen",
+    "videoBlocked": "Dieses Video wird über {host} bereitgestellt. Beim Laden wird deine IP-Adresse an diesen Anbieter übertragen."
+  },
+  "Legal": {
+    "title": "Rechtliches",
+    "metaTitle": "{title} | Fabian Kleine",
+    "privacyPolicy": "Datenschutzerklärung",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "imprint": "Impressum",
+    "sources": "Quellen & Lizenzen"
+  },
+  "Sources": {
+    "title": "Quellen & Lizenzen",
+    "intro": "Diese Seite baut auf der Arbeit anderer auf. Hier stehen die Geräterahmen, Open-Source-Pakete, Komponenten, Schriften und Icons, die sie nutzt, mit Links zu ihrer Herkunft.",
+    "bezels": {
+      "title": "Geräterahmen",
+      "text": "Die Geräte um die Projekt-Screenshots sind offizielle Produktbilder von Apple und Samsung. Alle Produktnamen und -bilder sind Marken ihrer Inhaber und werden hier nur verwendet, um meine eigene Arbeit zu zeigen."
+    },
+    "packages": {
+      "title": "Open-Source-Pakete",
+      "text": "Die Bibliotheken, auf denen die Seite läuft, mit ihren Lizenzen."
+    },
+    "vendored": {
+      "title": "Komponenten, Schriften und Icons",
+      "text": "Code, der aus Komponenten-Registries in diese Seite kopiert wurde, sowie Schriften, Icons und Flaggen, die sie selbst ausliefert."
+    },
+    "tools": {
+      "title": "Build-Werkzeuge",
+      "text": "Werden zum Bauen und Prüfen der Seite verwendet und nicht an deinen Browser ausgeliefert."
+    },
+    "notes": {
+      "bezelsApple": "Rahmen für iPhone, iPad, MacBook Pro und MacBook Air.",
+      "bezelsSamsung": "Rahmen für Galaxy S25+ und Galaxy Tab S12 Ultra.",
+      "vendored": "In den Code kopierte Komponenten, teils mit lokalen Änderungen.",
+      "fontSelfHosted": "Wird von dieser Seite ausgeliefert, ohne Anfrage an Google.",
+      "iconsSelfHosted": "Ersatz-Markenicons, von dieser Seite ausgeliefert.",
+      "flagsSelfHosted": "Flaggen-SVGs, von dieser Seite ausgeliefert."
+    }
+  },
+  "Contact": {
+    "title": "Schreib mir",
+    "description": "Fragen, Ideen oder ein konkretes Projekt? Füll einfach das Formular aus und ich melde mich so schnell wie möglich.",
+    "name": "Name",
+    "namePlaceholder": "Max Mustermann",
+    "email": "E-Mail",
+    "emailPlaceholder": "max.mustermann@example.com",
+    "subject": "Betreff",
+    "subjectPlaceholder": "Worum geht's?",
+    "message": "Nachricht",
+    "messagePlaceholder": "Deine Nachricht",
+    "acceptPrivacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen.",
+    "sending": "Wird gesendet",
+    "success": "Danke für deine Nachricht! Ich melde mich so schnell wie möglich bei dir.",
+    "send": "Nachricht senden",
+    "close": "Schließen",
+    "errors": {
+      "nameRequired": "Name fehlt",
+      "invalidEmail": "E-Mail-Adresse ungültig",
+      "subjectRequired": "Betreff fehlt",
+      "messageRequired": "Nachricht fehlt",
+      "privacyRequired": "Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.",
+      "sendFailed": "Die Nachricht konnte nicht gesendet werden. Versuch es bitte später noch einmal.",
+      "rateLimited": "Zu viele Kontaktanfragen. Bitte warte einige Minuten, bevor du es erneut versuchst.",
+      "unknown": "Da ist etwas schiefgelaufen"
+    }
+  },
+  "Mail": {
+    "role": "Webentwickler · F&E Software",
+    "legal": {
+      "imprint": "Impressum",
+      "privacy-policy": "Datenschutzerklärung",
+      "cookie-policy": "Cookie-Richtlinie"
+    },
+    "automated": "Dies ist eine automatisch erstellte Nachricht. Bitte antworte nicht auf diese E-Mail.",
+    "notification": {
+      "eyebrow": "Neue Nachricht",
+      "subject": "Neue Kontaktanfrage von {name}: {subject}",
+      "title": "Neue Kontaktanfrage von {name}",
+      "heading": "Nachricht von {name}",
+      "details": "Details",
+      "name": "Name",
+      "email": "E-Mail",
+      "subjectLabel": "Betreff",
+      "reply": "Antworten"
+    },
+    "confirmation": {
+      "eyebrow": "Nachricht angekommen",
+      "subject": "Danke für deine Nachricht!",
+      "greeting": "Hallo {name},",
+      "body": "Danke für deine Nachricht! Ich melde mich bald bei dir.",
+      "regards": "Viele Grüße"
+    }
+  },
+  "Media": {
+    "play": "Abspielen",
+    "replay": "Erneut abspielen",
+    "pause": "Pausieren",
+    "unavailable": "Video nicht verfügbar"
+  },
+  "Project": {
+    "live": "Live",
+    "source": "Open Source",
+    "offline": "Offline",
+    "learnMore": "Mehr erfahren",
+    "liveDemo": "Live-Demo",
+    "sourceCode": "Quellcode"
+  },
+  "ProjectPage": {
+    "languageLabel": "Sprachhinweis",
+    "languageFallback": "Dieses Projekt ist nur auf {language, select, de {Deutsch} other {Englisch}} verfügbar.",
+    "back": "Alle Projekte",
+    "liveDemo": "Live-Demo ausprobieren",
+    "viewCode": "Quellcode ansehen",
+    "highlightsEyebrow": "Highlights",
+    "highlightsTitle": "Was es kann.",
+    "storyEyebrow": "Hinter den Kulissen",
+    "storyTitle": "Wie es entstanden ist.",
+    "specs": "Technische Daten",
+    "status": "Status",
+    "demo": "Live-Demo",
+    "source": "Quellcode",
+    "builtWith": "Gebaut mit",
+    "next": "Nächstes Projekt",
+    "features": "Funktionen",
+    "featureClose": "Funktion schließen",
+    "featurePrevious": "Vorherige Funktion",
+    "featureNext": "Nächste Funktion",
+    "featureSoon": "Screenshot folgt in Kürze",
+    "featurePlay": "Video abspielen",
+    "featureReplay": "Video erneut abspielen",
+    "featureLoading": "Video wird geladen"
+  },
+  "Projects": {
+    "eyebrow": "Projekte",
+    "title": "Alles, was ich gebaut habe.",
+    "lead": "{total} Projekte, davon {openSource} Open Source."
+  },
+  "Apps": {
+    "title": "Apps",
+    "description": "Kleine, kostenlose Open-Source-Apps von Fabian Kleine, jede gebaut, um ein alltägliches Ärgernis zu beheben.",
+    "headline": "Kleine Apps.\nFür alltägliche Ärgernisse.",
+    "intro": "Tools, die ich gebaut habe, weil mir etwas immer wieder im Weg stand. Kostenlos, Open Source und bereit zum Download.",
+    "listTitle": "Gebaut für eine Sache. Und die richtig.",
+    "learnMore": "Weitere Infos",
+    "about": "über {title}",
+    "platform": "Plattform",
+    "language": "Sprache",
+    "os": "{os, select, macos {macOS} other {Windows}}"
+  },
+  "AppPage": {
+    "languageLabel": "Sprachhinweis",
+    "languageFallback": "Diese App ist nur auf {language, select, en {Englisch} other {Deutsch}} beschrieben.",
+    "back": "Alle Apps",
+    "download": "Laden",
+    "downloadFile": "{name} laden",
+    "viewCode": "Quellcode ansehen",
+    "free": "Kostenlos und Open Source",
+    "version": "Version {version}",
+    "downloadEyebrow": "Download",
+    "downloadTitle": "Hol dir {title}.",
+    "downloadLead": "Kostenlos und Open Source, für {platform}.",
+    "allReleases": "Alle Releases",
+    "installTitle": "Schnell eingerichtet.",
+    "storyEyebrow": "Unter der Haube",
+    "storyTitle": "So funktioniert es.",
+    "moreTitle": "Mehr zu {title}.",
+    "screenshotSoon": "Screenshot folgt",
+    "moreLink": "Alles Weitere steht in der README auf GitHub",
+    "sourceCard": "Lies den <hl>Quellcode</hl> oder bau die App selbst.",
+    "releasesCard": "Sieh nach, was sich in <hl>jeder Version</hl> geändert hat.",
+    "issuesCard": "Einen Fehler gefunden? <hl>Eröffne ein Issue</hl> auf GitHub."
+  },
+  "Home": {
+    "ribbon": {
+      "latest": "Neues Projekt: {title}.",
+      "cta": "Mehr erfahren"
+    },
+    "hero": {
+      "eyebrow": "Webentwickler",
+      "available": "Offen für neue Projekte",
+      "intro": "Ich mache gerade meine Ausbildung und habe mir das Programmieren selbst beigebracht. Ich baue moderne, barrierefreie Webanwendungen mit sauberem Code und einer guten User Experience.",
+      "viewProjects": "Projekte ansehen",
+      "contact": "Kontakt aufnehmen"
+    },
+    "statement": {
+      "title": "Design. Build. Ship."
+    },
+    "apps": {
+      "title": "Gebaut, weil mich etwas gestört hat.",
+      "lead": "Kleine Tools für mein eigenes Setup. Kostenlos, Open Source und bereit zum Download.",
+      "version": "Version"
+    },
+    "projects": {
+      "title": "Ausgewählte Projekte",
+      "moreTitle": "Und noch mehr.",
+      "moreText": "{count} weitere Projekte, von kleinen Tools bis zu frühen Experimenten.",
+      "moreCta": "Alle Projekte ansehen",
+      "nav": "Projekt auswählen",
+      "show": "{title} anzeigen",
+      "play": "Abspielen",
+      "pause": "Pausieren",
+      "replay": "Erneut abspielen"
+    },
+    "stack": {
+      "eyebrow": "Technische Daten",
+      "title": "Der Stack.",
+      "lead": "{count} Technologien, mit denen ich arbeite, und wie gut ich sie jeweils kenne.",
+      "level": "{level, select, 1 {Grundlagen in} 2 {Vertraut mit} 3 {Erfahren in} other {Versiert in}}",
+      "expertiseCta": "Mehr über meine Kenntnisse"
+    },
+    "notes": {
+      "close": "Schließen",
+      "more": "{topic}: mehr erfahren",
+      "agents": {
+        "title": "KI-Agenten",
+        "card": "<hl>KI-Agenten</hl> für Probleme, nicht für ganze Projekte.",
+        "items": {
+          "architecture": {
+            "name": "Entwurf von mir",
+            "text": "Architektur und Muster lege ich fest."
+          },
+          "scoped": {
+            "name": "Klare Aufgaben",
+            "text": "Eine Komponente, ein Refactoring, ein eingekreister Fehler."
+          },
+          "review": {
+            "name": "Geprüft",
+            "text": "Jede veröffentlichte Änderung, einzeln."
+          },
+          "internal": {
+            "name": "Vibe Coding",
+            "text": "Nur für interne Tools."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "card": "<hl>DSGVO-konform</hl>. Keine Cookies, keine Dritten.",
+        "items": {
+          "cookies": {
+            "name": "Keine Cookies",
+            "text": "Diese Website setzt keine."
+          },
+          "analytics": {
+            "name": "Statistik ohne Cookies",
+            "text": "Vercel Web Analytics, über diese Domain."
+          },
+          "consent": {
+            "name": "Erst fragen",
+            "text": "Externe Inhalte laden erst nach deiner Zustimmung."
+          },
+          "clients": {
+            "name": "Auch für Kunden",
+            "text": "Kundenprojekte nach demselben Maßstab."
+          }
+        }
+      },
+      "skills": {
+        "title": "Weitere Fähigkeiten",
+        "card": "<hl>Drei Sprachen</hl>, Video- und Bildbearbeitung.",
+        "items": {
+          "de": {
+            "name": "Deutsch",
+            "text": "Muttersprache"
+          },
+          "nl": {
+            "name": "Niederländisch",
+            "text": "Fließend"
+          },
+          "en": {
+            "name": "Englisch",
+            "text": "B2/C1"
+          },
+          "video": {
+            "name": "Videoschnitt",
+            "text": "Solide Grundlagen"
+          },
+          "photo": {
+            "name": "Bildbearbeitung",
+            "text": "Solide Grundlagen"
+          }
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "Über mich",
+      "title": "Von der Schule direkt in den Code.",
+      "summary": "Mein bisheriger Weg: von der Schule direkt in die Ausbildung zum Fachinformatiker für Anwendungsentwicklung, in der ich Shopware-Shops und -Plugins entwickle und betreue.",
+      "journey": "Werdegang",
+      "record": [
+        {
+          "period": "Seit 2024",
+          "title": "Fachinformatiker für Anwendungsentwicklung",
+          "org": "Ausbildung in einer Shopware-Agentur",
+          "bullets": [
+            "Aufbau und Betreuung von Kundenshops und Shopware-Store-Plugins",
+            "Shopware-6-zertifiziert in Backend- und Frontend-Entwicklung"
+          ]
+        },
+        {
+          "period": "2024",
+          "title": "Abitur",
+          "org": "Allgemeine Hochschulreife",
+          "bullets": []
+        }
+      ]
+    },
+    "expertise": {
+      "eyebrow": "Schwerpunkte",
+      "title": "Wo ich in die Tiefe gehe.",
+      "lead": "Die Technologien, in die ich richtig Zeit gesteckt habe. Wähle eine aus, um zu sehen, was ich damit gebaut habe.",
+      "certificationsCaption": "{count, plural, one {# Zertifikat} other {# Zertifikate}}",
+      "projectsCaption": "{count, plural, one {# Projekt} other {# Projekte}}",
+      "certifications": "Zertifikate",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "projects": "Projekte",
+      "liveDemos": "Live-Demos",
+      "openSource": "Open Source"
+    },
+    "contact": {
+      "eyebrow": "Kontakt",
+      "title": "Ein Projekt im Kopf?",
+      "tagline": "Lass uns reden.",
+      "text": "Ob Frage, Idee oder konkretes Projekt: Schreib mir eine Nachricht und ich melde mich so schnell wie möglich zurück.",
+      "message": "Nachricht schreiben",
+      "github": "Zu GitHub",
+      "location": "Niederrhein, Deutschland",
+      "localTime": "Hier ist es <time></time> Uhr.",
+      "mapLabel": "Europakarte mit einer Markierung am Niederrhein in Deutschland, wo ich wohne",
+      "mapPlace": "Niederrhein",
+      "apps": {
+        "calendar": "Kalender",
+        "photos": "Fotos",
+        "camera": "Kamera",
+        "mail": "Mail",
+        "clock": "Uhr",
+        "weather": "Wetter",
+        "maps": "Karten",
+        "notes": "Notizen",
+        "reminders": "Erinnerungen",
+        "wallet": "Wallet",
+        "appStore": "App Store",
+        "settings": "Einstellungen",
+        "phone": "Telefon",
+        "safari": "Safari",
+        "messages": "Nachrichten",
+        "music": "Musik",
+        "search": "Suchen"
+      }
+    }
+  },
+  "Expertise": {
+    "open": "Details zu {name} anzeigen",
+    "close": "Details schließen",
+    "certifications": "Zertifikate",
+    "validUntil": "Gültig bis {date}",
+    "previous": "Vorherige Zertifikate",
+    "next": "Nächste Zertifikate",
+    "usedIn": "Eingesetzt in",
+    "partners": "Passt gut zu",
+    "cards": {
+      "certificates": "{count, plural, one {# offizielles Zertifikat.} other {# offizielle Zertifikate.}} <accent>Ausgestellt von der {issuer}.</accent>",
+      "pass": {
+        "validUntil": "Gültig bis",
+        "issuer": "Ausgestellt von"
+      },
+      "device": "<logo></logo> in {count, plural, one {# Projekt} other {# Projekten}}, etwa diese Portfolio-Seite"
+    },
+    "taglines": {
+      "react": "Schnelle, barrierearme Oberflächen, vom Entwurf bis zur fertigen App.",
+      "postgresql": "Typsichere Daten vom Schema bis zur Abfrage, mit Drizzle und Prisma."
+    },
+    "items": {
+      "shopware": {
+        "unit": "Commerce-Spezialist",
+        "summary": "Mein Arbeitsalltag in einer Shopware-Agentur: Kundenshops aufbauen und betreuen sowie Plugins für den Shopware Store entwickeln. Dazu offiziell zertifiziert von der Shopware AG: Backend-Entwicklung und Frontend-Entwicklung für die Storefront, jeweils auf zwei Stufen.",
+        "work": [
+          "Kundenshops in einer Shopware-Agentur (Aufbau und Betreuung)",
+          "Shopware-Store-Plugin (eigenständig entwickelt)",
+          "Umfassende Neuentwicklung von zwei Store-Plugins"
+        ]
+      },
+      "nextjs": {
+        "unit": "Full-Stack-Entwickler",
+        "summary": "Mein Framework der Wahl für Full-Stack-Apps mit React, von Web-Apps mit Datenbank im Rücken bis zu diesem Portfolio."
+      },
+      "react": {
+        "unit": "Interface-Entwickler",
+        "summary": "Oberflächen aus Komponenten, von kleinen Tools mit klarem Zweck bis zu ausgewachsenen Anwendungen."
+      },
+      "postgresql": {
+        "unit": "Datenarchitekt",
+        "summary": "Die relationale Datenbank hinter meinen Full-Stack-Apps, immer kombiniert mit einem typsicheren TypeScript-ORM: Drizzle für einen schlanken, SQL-nahen Ansatz, Prisma für einen Schema-first-Workflow mit generiertem Client und Migrationen, dazu Prisma Accelerate für Query-Caching."
+      },
+      "tailwindcss": {
+        "unit": "Design-Systeme",
+        "summary": "Mein Standard fürs Styling, im Einsatz in fast jedem Projekt. Zusammen mit Shadcn UI bekomme ich barrierearme Komponenten, die als Quellcode in meinem Projekt liegen und sich an jedes Design anpassen lassen."
+      }
+    }
+  },
+  "Desktop": {
+    "title": "Schreibtisch",
+    "description": "Mein Portfolio auf einem Schreibtisch im Mac-Stil, gebaut mit swiftcn und GlassyUI.",
+    "label": "Schreibtisch",
+    "menu": {
+      "system": "Fabian Kleine",
+      "about": "Über diesen Schreibtisch",
+      "settings": "Systemeinstellungen …",
+      "exit": "Zurück zur Website",
+      "desktop": "Schreibtisch",
+      "aboutApp": "Über {app}",
+      "quitApp": "{app} beenden",
+      "file": "Ablage",
+      "closeWindow": "Fenster schließen",
+      "view": "Darstellung",
+      "reload": "Seite neu laden",
+      "openInTab": "In neuem Tab öffnen",
+      "window": "Fenster",
+      "minimize": "Im Dock ablegen",
+      "zoom": "Zoomen"
+    },
+    "apps": {
+      "browser": "Browser",
+      "settings": "Systemeinstellungen",
+      "github": "GitHub",
+      "terminal": "Terminal"
+    },
+    "window": {
+      "close": "Schließen",
+      "minimize": "Im Dock ablegen",
+      "zoom": "Zoomen",
+      "resize": "Fenstergröße ändern"
+    },
+    "browser": {
+      "back": "Zurück",
+      "forward": "Vorwärts",
+      "reload": "Neu laden",
+      "openInTab": "In neuem Tab öffnen",
+      "address": "Adresse",
+      "placeholder": "Seite von fabian-kleine.dev eingeben",
+      "blockedTitle": "Diese Seite kann hier nicht geöffnet werden",
+      "blockedText": "Dieser Browser öffnet nur fabian-kleine.dev. {host} kann stattdessen in einem neuen Tab geöffnet werden.",
+      "blockedAction": "In neuem Tab öffnen",
+      "blockedBack": "Zurück"
+    },
+    "settings": {
+      "sidebar": "Einstellungen",
+      "panes": {
+        "appearance": "Erscheinungsbild",
+        "wallpaper": "Hintergrundbild",
+        "dock": "Dock",
+        "language": "Sprache",
+        "about": "Info"
+      },
+      "appearance": {
+        "title": "Erscheinungsbild",
+        "mode": "Erscheinungsbild",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "auto": "Automatisch",
+        "modeHint": "Automatisch folgt deinem System. Die Website wechselt mit.",
+        "iconStyle": "App-Symbolstil",
+        "darkIconTiming": "Dunkle Symbole verwenden",
+        "iconAlways": "Immer",
+        "iconAutomatic": "Automatisch",
+        "iconStyles": {
+          "light": "Standard",
+          "dark": "Dunkel"
+        },
+        "accent": "Akzentfarbe",
+        "accents": {
+          "blue": "Blau",
+          "purple": "Lila",
+          "pink": "Rosa",
+          "red": "Rot",
+          "orange": "Orange",
+          "green": "Grün",
+          "graphite": "Graphit"
+        }
+      },
+      "wallpaper": {
+        "title": "Hintergrundbild",
+        "names": {
+          "sky": "Himmel",
+          "sunset": "Abendrot",
+          "meadow": "Wiese",
+          "graphite": "Graphit"
+        }
+      },
+      "dock": {
+        "title": "Dock",
+        "size": "Größe",
+        "small": "Klein",
+        "large": "Groß",
+        "magnification": "Vergrößerung",
+        "magnificationHint": "Symbole wachsen unter dem Zeiger.",
+        "magnificationSize": "Vergrößerte Größe",
+        "indicators": "Anzeige für geöffnete Apps"
+      },
+      "language": {
+        "title": "Sprache",
+        "label": "Sprache",
+        "hint": "Schreibtisch und Website wechseln gemeinsam."
+      },
+      "about": {
+        "title": "Info",
+        "name": "fabian-kleine.dev",
+        "kind": "Schreibtisch",
+        "text": "Ein Schreibtisch im Mac-Stil für mein Portfolio. Menüs, Fenster und Einstellungen sind aus swiftcn gebaut, meinen Komponenten im SwiftUI-Stil für shadcn/ui; Dock, Schalter und Regler stammen von GlassyUI.",
+        "swiftcn": "Über swiftcn",
+        "glassyui": "GlassyUI"
+      }
+    },
+    "terminal": {
+      "input": "Befehl",
+      "lastLogin": "Letzte Anmeldung: {date} auf ttys000",
+      "welcome": "Willkommen bei fksh. Gib help ein, um zu sehen, was ich kann.",
+      "helpIntro": "Befehle:",
+      "helpHidden": "Es gibt auch ein paar versteckte Befehle. Viel Glück.",
+      "help": {
+        "help": "zeigt diese Liste",
+        "whoami": "wer ist das eigentlich",
+        "ls": "listet einen Ordner (-a zeigt versteckte Dateien)",
+        "cd": "wechselt den Ordner",
+        "cat": "gibt eine Datei aus",
+        "open": "öffnet ein Projekt oder eine Seite dieser Website im Browser",
+        "pwd": "zeigt den aktuellen Ordner",
+        "echo": "gibt Text aus",
+        "date": "zeigt Datum und Uhrzeit",
+        "neofetch": "zeigt Systeminfos, mit Stil",
+        "theme": "wechselt zu hell, dunkel oder automatisch",
+        "lang": "wechselt die Sprache (en, de)",
+        "contact": "nimmt Kontakt auf",
+        "history": "listet deine bisherigen Befehle",
+        "clear": "leert den Bildschirm (oder Strg+L)",
+        "exit": "schließt das Terminal"
+      },
+      "whoami": "Webentwickler aus Deutschland. Baut Dinge fürs Web, meist mit React, Next.js und Shopware.",
+      "levels": {
+        "1": "Grundlagen",
+        "2": "Vertraut",
+        "3": "Erfahren",
+        "4": "Fließend"
+      },
+      "files": {
+        "about": [
+          "Hi, ich bin Fabian.",
+          "Ich bin Webentwickler aus Deutschland und mag klare Oberflächen, schnelle Seiten und gut benannte Variablen.",
+          "Mit cat skills.txt siehst du meinen Stack, mit ls projects, was ich gebaut habe."
+        ],
+        "contact": [
+          "GitHub: github.com/Fabian-Kleine",
+          "Am schnellsten erreichst du mich über das Kontaktformular. Gib contact ein, um es zu öffnen."
+        ],
+        "secret": [
+          "Du hast die geheime Datei gefunden.",
+          "Das Geheimnis: Es gibt keins. Aber du liest offenbar zum Spaß Quellcode, also sollten wir reden.",
+          "Gib hire-me ein."
+        ]
+      },
+      "notFound": "{command}: Datei oder Ordner nicht gefunden: {path}",
+      "notDirectory": "{command}: kein Ordner: {path}",
+      "isDirectory": "cat: {path}: ist ein Ordner",
+      "outsideHome": "cd: Außerhalb des Home-Ordners gibt es nichts. Glaub mir.",
+      "cdProject": "{name} ist ein Projekt, kein Ordner. Versuch open {name}.",
+      "catUsage": "Verwendung: cat [Datei]",
+      "catProject": "{name} ist ein Projekt. Mit open {name} siehst du es im Browser.",
+      "openUsage": "Verwendung: open [Projekt | /Pfad]",
+      "openFile": "Hier gibt es keinen Texteditor. Versuch cat {name}.",
+      "opening": "Öffne {path} im Browser…",
+      "themeUsage": "Verwendung: theme [light | dark | auto] (jetzt: {current})",
+      "themeSet": "Darstellung auf {mode} gestellt.",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "langUsage": "Verwendung: lang [en | de] (jetzt: {current})",
+      "langSame": "Die spreche ich schon.",
+      "langSet": "Wechsle die Sprache…",
+      "contact": "Öffne den Kontaktbereich…",
+      "hireMe": "Ausgezeichnete Entscheidung. Öffne den Kontaktbereich…",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "coffeeLevel": "bedenklich hoch",
+      "notCommand": "fksh: Befehl nicht gefunden: {name}",
+      "sudoUsage": "Verwendung: sudo [Befehl]",
+      "sudoPassword": "[sudo] Passwort für {user}: ********",
+      "sudoDenied": "{user} steht nicht in der sudoers-Datei. Dieser Vorfall wird gemeldet.",
+      "sandwich": "Was? Mach es dir doch selbst.",
+      "sandwichSudo": "Okay.",
+      "make": "make: *** Keine Regel für dieses Ziel. Meintest du make me a sandwich?",
+      "rmSteps": [
+        "Lösche /System…",
+        "Lösche /Users/fabian/projects…",
+        "Lösche node_modules (das kann ein paar Jahre dauern)…",
+        "Lösche das letzte Backup…"
+      ],
+      "rmDone": "Nur ein Scherz. Alles ist noch da.",
+      "rmDenied": "rm: Zugriff verweigert. Dieses Portfolio ist schreibgeschützt.",
+      "vim": "Du steckst jetzt in vim fest. Nur ein Scherz, hier gibt es kein vim, also kommst du diesmal sogar wieder raus.",
+      "nano": "nano ist eine gute Wahl, aber hier gibt es nichts zu bearbeiten.",
+      "emacs": "emacs ist ein großartiges Betriebssystem. Nur ein guter Texteditor fehlt.",
+      "sl": "Du hast sl statt ls getippt. Tschu tschu!",
+      "cowDefault": "Muh. Stell Fabian ein.",
+      "fortunes": [
+        "Es gibt 10 Arten von Menschen: die, die Binär verstehen, und die, die es nicht tun.",
+        "Auf meinem Rechner läuft's. Und jetzt auch auf deinem Desktop.",
+        "Ein guter Programmierer schaut auch in der Einbahnstraße in beide Richtungen.",
+        "99 kleine Bugs im Code. Einen gefixt, neu gebaut, 127 kleine Bugs im Code.",
+        "Der beste Code ist gar kein Code.",
+        "Wochen des Programmierens können Stunden der Planung sparen.",
+        "Es gibt zwei schwere Dinge in der Informatik: Cache-Invalidierung, Namensgebung und Off-by-one-Fehler.",
+        "!false. Lustig, weil wahr."
+      ],
+      "teapot": "Fehler 418: Ich bin eine Teekanne.",
+      "brew": "Homebrew hat kein Bier mehr. Versuch brew coffee.",
+      "npmUsage": "{name}: Der einzige Befehl, den je jemand ausführt, ist {name} install.",
+      "npmSteps": [
+        "⠋ löse Abhängigkeiten auf…",
+        "⠙ lade das halbe Internet herunter…",
+        "1337 Pakete hinzugefügt, 1338 Pakete in 42 s geprüft",
+        "0 Sicherheitslücken gefunden (soweit wir wissen)"
+      ],
+      "gitBlame": "Das war ich. Es ist immer ich.",
+      "gitForce": "Nicht an einem Freitag.",
+      "gitCommit": "[main 1a2b3c4] fix: fix the fix of the previous fix",
+      "gitStatus": "Auf Branch main. Nichts zu committen, Arbeitsverzeichnis sauber. Anders als mein Schreibtisch.",
+      "ping": "Verbindung steht. Immer noch schnell.",
+      "hello": "Hallo! Gib help ein, wenn du Hilfe brauchst.",
+      "shutdown": "Netter Versuch. Dieser Desktop läuft, solange du da bist."
+    },
+    "mobile": {
+      "title": "Für größere Bildschirme gemacht",
+      "text": "Der Schreibtisch braucht eine Menüleiste, Fenster und ein Dock, die auf einem Smartphone keinen Platz haben. Öffne diese Seite auf einem Computer oder Tablet.",
+      "back": "Zurück zur Website"
+    }
+  }
+}

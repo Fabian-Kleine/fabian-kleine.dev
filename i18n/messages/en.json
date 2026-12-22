@@ -1,0 +1,713 @@
+{
+  "Metadata": {
+    "title": "Fabian Kleine | Web Developer",
+    "description": "Fabian Kleine is a web developer from Germany. Projects, tech stack and how to get in touch.",
+    "projectTitle": "{title} | Fabian Kleine"
+  },
+  "Nav": {
+    "main": "Main",
+    "home": "Overview",
+    "projects": "Projects",
+    "apps": "Apps",
+    "about": "About",
+    "expertise": "Expertise",
+    "contact": "Contact",
+    "toggle": "Open menu",
+    "theme": "Toggle dark mode",
+    "toTop": "Back to top",
+    "flyout": {
+      "apps": {
+        "toggle": "Show apps",
+        "explore": "Explore apps",
+        "download": "Download",
+        "downloadApp": "Download {title}",
+        "more": "More",
+        "all": "All apps"
+      },
+      "projects": {
+        "toggle": "Show projects",
+        "explore": "Explore projects",
+        "others": "More projects",
+        "more": "More",
+        "all": "All projects"
+      }
+    }
+  },
+  "Search": {
+    "open": "Search",
+    "title": "Search",
+    "placeholder": "Search fabian-kleine.dev",
+    "empty": "No results.",
+    "pages": "Pages",
+    "home": "Overview",
+    "projects": "All projects",
+    "apps": "All apps",
+    "about": "About",
+    "expertise": "Expertise",
+    "projectsGroup": "Projects",
+    "appsGroup": "Apps",
+    "actions": "Actions",
+    "contact": "Send a message",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match system",
+    "quickLinks": "Quick Links"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "Footer": {
+    "label": "Site map",
+    "contactLine": "More ways to reach me: <contact>send a message</contact> or find me on <github>GitHub</github>.",
+    "explore": "Explore",
+    "connect": "Connect",
+    "legal": "Legal",
+    "contact": "Contact form",
+    "copyright": "Copyright © {year} Fabian Kleine. All rights reserved."
+  },
+  "Consent": {
+    "eyebrow": "Privacy",
+    "title": "Load project videos?",
+    "description": "The project showcase videos are hosted by jsDelivr and GitHub. Loading them sends your IP address to these providers, partly in the USA. Without your consent, only preview images are shown.",
+    "details": "More in the <link>Privacy Policy</link>. You can change your choice at any time via \"Privacy settings\" in the footer.",
+    "allow": "Allow videos",
+    "deny": "Images only",
+    "settings": "Privacy settings",
+    "videoBlocked": "This video is hosted on {host}. Loading it sends your IP address to that provider."
+  },
+  "Legal": {
+    "title": "Legal",
+    "metaTitle": "{title} | Fabian Kleine",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "imprint": "Legal Notice",
+    "sources": "Sources & Licenses"
+  },
+  "Sources": {
+    "title": "Sources & Licenses",
+    "intro": "This site stands on the work of others. Below are the device frames, open source packages, components, fonts and icons it uses, with links to where they come from.",
+    "bezels": {
+      "title": "Product bezels",
+      "text": "The devices around the project screenshots are official product images from Apple and Samsung. All product names and images are trademarks of their owners; they are used here only to present my own work."
+    },
+    "packages": {
+      "title": "Open source packages",
+      "text": "The libraries the site runs on, with their licenses."
+    },
+    "vendored": {
+      "title": "Components, fonts and icons",
+      "text": "Code copied into this site from component registries, and fonts, icons and flags it serves itself."
+    },
+    "tools": {
+      "title": "Build tools",
+      "text": "Used to build and check the site, not shipped to your browser."
+    },
+    "notes": {
+      "bezelsApple": "iPhone, iPad, MacBook Pro and MacBook Air frames.",
+      "bezelsSamsung": "Galaxy S25+ and Galaxy Tab S12 Ultra frames.",
+      "vendored": "Components copied into the codebase, some with local changes.",
+      "fontSelfHosted": "Served from this site, no request to Google.",
+      "iconsSelfHosted": "Fallback brand icons, served from this site.",
+      "flagsSelfHosted": "Flag SVGs, served from this site."
+    }
+  },
+  "Contact": {
+    "title": "Get in touch",
+    "description": "Questions, ideas or a concrete project? Fill in the form and I'll get back to you as soon as I can.",
+    "name": "Name",
+    "namePlaceholder": "John Doe",
+    "email": "Email",
+    "emailPlaceholder": "john.doe@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "What's it about?",
+    "message": "Message",
+    "messagePlaceholder": "Your message",
+    "acceptPrivacy": "I have read the <link>Privacy Policy</link>.",
+    "sending": "Sending",
+    "success": "Thank you for your message! I will get back to you as soon as possible.",
+    "send": "Send message",
+    "close": "Close",
+    "errors": {
+      "nameRequired": "Name is required",
+      "invalidEmail": "Invalid email address",
+      "subjectRequired": "Subject is required",
+      "messageRequired": "Message is required",
+      "privacyRequired": "Please confirm that you have read the privacy policy",
+      "sendFailed": "Failed to send message. Please try again later.",
+      "rateLimited": "Too many contact requests. Please wait a few minutes before trying again.",
+      "unknown": "An unknown error occurred"
+    }
+  },
+  "Mail": {
+    "role": "Web Developer · F&E Software",
+    "legal": {
+      "imprint": "Legal Notice",
+      "privacy-policy": "Privacy Policy",
+      "cookie-policy": "Cookie Policy"
+    },
+    "automated": "This is an automated message. Please do not reply to this email.",
+    "notification": {
+      "eyebrow": "New message",
+      "subject": "New contact request from {name}: {subject}",
+      "title": "New contact request from {name}",
+      "heading": "Message received from {name}",
+      "details": "Info",
+      "name": "Name",
+      "email": "Email",
+      "subjectLabel": "Subject",
+      "reply": "Reply"
+    },
+    "confirmation": {
+      "eyebrow": "Message received",
+      "subject": "Thank you for your message!",
+      "greeting": "Hello {name},",
+      "body": "Thank you for your message! I will get back to you soon.",
+      "regards": "Best regards,"
+    }
+  },
+  "Media": {
+    "play": "Play",
+    "replay": "Replay",
+    "pause": "Pause",
+    "unavailable": "Video not available"
+  },
+  "Project": {
+    "live": "Live",
+    "source": "Open source",
+    "offline": "Offline",
+    "learnMore": "Learn more",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code"
+  },
+  "ProjectPage": {
+    "languageLabel": "Language notice",
+    "languageFallback": "This project is only available in {language, select, de {German} other {English}}.",
+    "back": "All projects",
+    "liveDemo": "Try the live demo",
+    "viewCode": "View source code",
+    "highlightsEyebrow": "Highlights",
+    "highlightsTitle": "What it does.",
+    "storyEyebrow": "Behind the scenes",
+    "storyTitle": "How it was built.",
+    "specs": "Tech specs",
+    "status": "Status",
+    "demo": "Live demo",
+    "source": "Source",
+    "builtWith": "Built with",
+    "next": "Next project",
+    "features": "Features",
+    "featureClose": "Close feature",
+    "featurePrevious": "Previous feature",
+    "featureNext": "Next feature",
+    "featureSoon": "Screenshot coming soon",
+    "featurePlay": "Play video",
+    "featureReplay": "Replay video",
+    "featureLoading": "Video loading"
+  },
+  "Projects": {
+    "eyebrow": "Projects",
+    "title": "Everything I've built.",
+    "lead": "{total} projects, {openSource} of them open source."
+  },
+  "Apps": {
+    "title": "Apps",
+    "description": "Small, free and open source apps by Fabian Kleine, made to fix one everyday annoyance each.",
+    "headline": "Small apps.\nFor everyday annoyances.",
+    "intro": "Tools I built because something kept getting in my way. Free, open source and ready to download.",
+    "listTitle": "Made to fix one thing. And fix it well.",
+    "learnMore": "Learn more",
+    "about": "about {title}",
+    "platform": "Platform",
+    "language": "Language",
+    "os": "{os, select, macos {macOS} other {Windows}}"
+  },
+  "AppPage": {
+    "languageLabel": "Language notice",
+    "languageFallback": "This app is only described in {language, select, de {German} other {English}}.",
+    "back": "All apps",
+    "download": "Download",
+    "downloadFile": "Download {name}",
+    "viewCode": "View source code",
+    "free": "Free and open source",
+    "version": "Version {version}",
+    "downloadEyebrow": "Download",
+    "downloadTitle": "Get {title}.",
+    "downloadLead": "Free and open source, for {platform}.",
+    "allReleases": "All releases",
+    "installTitle": "Up and running.",
+    "storyEyebrow": "Under the hood",
+    "storyTitle": "How it works.",
+    "moreTitle": "More on {title}.",
+    "screenshotSoon": "Screenshot coming soon",
+    "moreLink": "Everything else is in the README on GitHub",
+    "sourceCard": "Read the <hl>source code</hl>, or build the app yourself.",
+    "releasesCard": "See what changed in <hl>every release</hl>.",
+    "issuesCard": "Found a bug? <hl>Open an issue</hl> on GitHub."
+  },
+  "Home": {
+    "ribbon": {
+      "latest": "New project: {title}.",
+      "cta": "Learn more"
+    },
+    "hero": {
+      "eyebrow": "Web Developer",
+      "available": "Available for new projects",
+      "intro": "I'm an apprentice and self-taught developer. I build modern, accessible web apps with clean code and a great user experience.",
+      "viewProjects": "View projects",
+      "contact": "Get in touch"
+    },
+    "statement": {
+      "title": "Design. Build. Ship."
+    },
+    "apps": {
+      "title": "Built because something got in my way.",
+      "lead": "Small tools I built for my own setup. Free, open source and ready to download.",
+      "version": "Version"
+    },
+    "projects": {
+      "title": "Featured projects.",
+      "moreTitle": "And more.",
+      "moreText": "{count} more projects, from small tools to early experiments.",
+      "moreCta": "See all projects",
+      "nav": "Choose a project",
+      "show": "Show {title}",
+      "play": "Play",
+      "pause": "Pause",
+      "replay": "Replay"
+    },
+    "stack": {
+      "eyebrow": "Tech specs",
+      "title": "The stack.",
+      "lead": "{count} technologies I work with, and how well I know each of them.",
+      "level": "{level, select, 1 {Basics in} 2 {Familiar with} 3 {Experienced in} other {Fluent in}}",
+      "expertiseCta": "Learn more about my skills"
+    },
+    "notes": {
+      "close": "Close",
+      "more": "{topic}: more details",
+      "agents": {
+        "title": "AI agents",
+        "card": "<hl>AI agents</hl> for problems, not whole projects.",
+        "items": {
+          "architecture": {
+            "name": "I design it",
+            "text": "Architecture and patterns are my call."
+          },
+          "scoped": {
+            "name": "Scoped tasks",
+            "text": "A component, a refactor, a narrowed down bug."
+          },
+          "review": {
+            "name": "Reviewed",
+            "text": "Every published change, one by one."
+          },
+          "internal": {
+            "name": "Vibe coding",
+            "text": "Only for internal tools."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "card": "<hl>GDPR compliant</hl>. No cookies, no third parties.",
+        "items": {
+          "cookies": {
+            "name": "No cookies",
+            "text": "This site sets none."
+          },
+          "analytics": {
+            "name": "Cookieless analytics",
+            "text": "Vercel Web Analytics, on this domain."
+          },
+          "consent": {
+            "name": "Consent first",
+            "text": "External content loads only once you allow them."
+          },
+          "clients": {
+            "name": "Same for clients",
+            "text": "Client projects get the same standard."
+          }
+        }
+      },
+      "skills": {
+        "title": "Other skills",
+        "card": "<hl>Three languages</hl>, video and photo editing.",
+        "items": {
+          "de": {
+            "name": "German",
+            "text": "Native"
+          },
+          "nl": {
+            "name": "Dutch",
+            "text": "Fluent"
+          },
+          "en": {
+            "name": "English",
+            "text": "B2/C1"
+          },
+          "video": {
+            "name": "Video editing",
+            "text": "Moderate"
+          },
+          "photo": {
+            "name": "Photo editing",
+            "text": "Moderate"
+          }
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "From school straight into code.",
+      "summary": "My path so far: from school straight into an apprenticeship as an IT specialist for application development, where I build and maintain Shopware shops and plugins.",
+      "journey": "Journey",
+      "record": [
+        {
+          "period": "Since 2024",
+          "title": "IT Specialist for Application Development",
+          "org": "Apprenticeship at a Shopware agency",
+          "bullets": [
+            "Building and maintaining client shops and Shopware Store plugins",
+            "Shopware 6 certified in backend and frontend development"
+          ]
+        },
+        {
+          "period": "2024",
+          "title": "Abitur",
+          "org": "University entrance qualification",
+          "bullets": []
+        }
+      ]
+    },
+    "expertise": {
+      "eyebrow": "Expertise",
+      "title": "Where I go deep.",
+      "lead": "The technologies I've put serious time into. Select one to see what I've built with it.",
+      "certificationsCaption": "{count, plural, one {# certification} other {# certifications}}",
+      "projectsCaption": "{count, plural, one {# project} other {# projects}}",
+      "certifications": "Certifications",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "projects": "Projects",
+      "liveDemos": "Live demos",
+      "openSource": "Open source"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Have a project in mind?",
+      "tagline": "Let's talk.",
+      "text": "Questions, ideas or a concrete project: send me a message and I'll get back to you as soon as I can.",
+      "message": "Send a message",
+      "github": "Find me on GitHub",
+      "location": "Niederrhein, Germany",
+      "localTime": "It's <time></time> here.",
+      "mapLabel": "Map of Europe with a pin on the Niederrhein region in Germany, where I live",
+      "mapPlace": "Niederrhein",
+      "apps": {
+        "calendar": "Calendar",
+        "photos": "Photos",
+        "camera": "Camera",
+        "mail": "Mail",
+        "clock": "Clock",
+        "weather": "Weather",
+        "maps": "Maps",
+        "notes": "Notes",
+        "reminders": "Reminders",
+        "wallet": "Wallet",
+        "appStore": "App Store",
+        "settings": "Settings",
+        "phone": "Phone",
+        "safari": "Safari",
+        "messages": "Messages",
+        "music": "Music",
+        "search": "Search"
+      }
+    }
+  },
+  "Expertise": {
+    "open": "Show details for {name}",
+    "close": "Close details",
+    "certifications": "Certifications",
+    "validUntil": "Valid until {date}",
+    "previous": "Previous certificates",
+    "next": "Next certificates",
+    "usedIn": "Used in",
+    "partners": "Works well with",
+    "cards": {
+      "certificates": "{count, plural, one {# official certification.} other {# official certifications.}} <accent>Issued by {issuer}.</accent>",
+      "pass": {
+        "validUntil": "Valid until",
+        "issuer": "Issued by"
+      },
+      "device": "<logo></logo> in {count, plural, one {# project} other {# projects}}, like this portfolio page"
+    },
+    "taglines": {
+      "react": "Fast, accessible interfaces, from the first sketch to the finished app.",
+      "postgresql": "Type safe data from schema to query, with Drizzle and Prisma."
+    },
+    "items": {
+      "shopware": {
+        "unit": "Commerce Specialist",
+        "summary": "My daily work at a Shopware agency: building and maintaining client shops and developing plugins for the Shopware Store. Backed by official Shopware 6 certifications from Shopware AG, covering backend and storefront frontend development, each at two levels.",
+        "work": [
+          "Client shops at a Shopware agency (build and maintenance)",
+          "Shopware Store plugin (sole developer)",
+          "Major rewrites of two Store plugins"
+        ]
+      },
+      "nextjs": {
+        "unit": "Full-Stack Builder",
+        "summary": "My framework of choice for full stack React apps, from database backed web apps to this portfolio."
+      },
+      "react": {
+        "unit": "Interface Builder",
+        "summary": "Component driven interfaces, from small single purpose tools to full applications."
+      },
+      "postgresql": {
+        "unit": "Data Architect",
+        "summary": "The relational database behind my full stack apps, always paired with a type safe TypeScript ORM: Drizzle for a lightweight, SQL-like approach, Prisma for a schema first workflow with a generated client and migrations, plus Prisma Accelerate for query caching."
+      },
+      "tailwindcss": {
+        "unit": "Design Systems",
+        "summary": "My default for styling, used in nearly every project. Paired with Shadcn UI, I get accessible components that live as source code in my project and can be shaped to fit any design."
+      }
+    }
+  },
+  "Desktop": {
+    "title": "Desktop",
+    "description": "My portfolio on a Mac-style desktop, built with swiftcn and GlassyUI.",
+    "label": "Desktop",
+    "menu": {
+      "system": "Fabian Kleine",
+      "about": "About This Desktop",
+      "settings": "System Settings…",
+      "exit": "Back to the Website",
+      "desktop": "Desktop",
+      "aboutApp": "About {app}",
+      "quitApp": "Quit {app}",
+      "file": "File",
+      "closeWindow": "Close Window",
+      "view": "View",
+      "reload": "Reload Page",
+      "openInTab": "Open in New Tab",
+      "window": "Window",
+      "minimize": "Minimize",
+      "zoom": "Zoom"
+    },
+    "apps": {
+      "browser": "Browser",
+      "settings": "System Settings",
+      "github": "GitHub",
+      "terminal": "Terminal"
+    },
+    "window": {
+      "close": "Close",
+      "minimize": "Minimize",
+      "zoom": "Zoom",
+      "resize": "Resize window"
+    },
+    "browser": {
+      "back": "Back",
+      "forward": "Forward",
+      "reload": "Reload",
+      "openInTab": "Open in new tab",
+      "address": "Address",
+      "placeholder": "Enter a page of fabian-kleine.dev",
+      "blockedTitle": "This page can't open here",
+      "blockedText": "This browser only opens fabian-kleine.dev. {host} can open in a new tab instead.",
+      "blockedAction": "Open in New Tab",
+      "blockedBack": "Go Back"
+    },
+    "settings": {
+      "sidebar": "Settings",
+      "panes": {
+        "appearance": "Appearance",
+        "wallpaper": "Wallpaper",
+        "dock": "Dock",
+        "language": "Language",
+        "about": "About"
+      },
+      "appearance": {
+        "title": "Appearance",
+        "mode": "Appearance",
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "Auto",
+        "modeHint": "Auto follows your system. The website switches too.",
+        "iconStyle": "App icon style",
+        "darkIconTiming": "When to use dark icons",
+        "iconAlways": "Always",
+        "iconAutomatic": "Automatic",
+        "iconStyles": {
+          "light": "Standard",
+          "dark": "Dark"
+        },
+        "accent": "Accent color",
+        "accents": {
+          "blue": "Blue",
+          "purple": "Purple",
+          "pink": "Pink",
+          "red": "Red",
+          "orange": "Orange",
+          "green": "Green",
+          "graphite": "Graphite"
+        }
+      },
+      "wallpaper": {
+        "title": "Wallpaper",
+        "names": {
+          "sky": "Sky",
+          "sunset": "Sunset",
+          "meadow": "Meadow",
+          "graphite": "Graphite"
+        }
+      },
+      "dock": {
+        "title": "Dock",
+        "size": "Size",
+        "small": "Small",
+        "large": "Large",
+        "magnification": "Magnification",
+        "magnificationHint": "Icons grow under the pointer.",
+        "magnificationSize": "Magnified size",
+        "indicators": "Show indicators for open apps"
+      },
+      "language": {
+        "title": "Language",
+        "label": "Language",
+        "hint": "The desktop and the website switch together."
+      },
+      "about": {
+        "title": "About",
+        "name": "fabian-kleine.dev",
+        "kind": "Desktop",
+        "text": "A Mac-style desktop for my portfolio. Its menus, windows and settings are built from swiftcn, my SwiftUI-style components for shadcn/ui; the dock, the switches and the sliders come from GlassyUI.",
+        "swiftcn": "About swiftcn",
+        "glassyui": "GlassyUI"
+      }
+    },
+    "terminal": {
+      "input": "Command",
+      "lastLogin": "Last login: {date} on ttys000",
+      "welcome": "Welcome to fksh. Type help to see what I can do.",
+      "helpIntro": "Commands:",
+      "helpHidden": "There are a few hidden commands too. Good luck.",
+      "help": {
+        "help": "show this list",
+        "whoami": "who is this, anyway",
+        "ls": "list a folder (-a shows hidden files)",
+        "cd": "change folder",
+        "cat": "print a file",
+        "open": "open a project or a page of this site in the browser",
+        "pwd": "print the current folder",
+        "echo": "print some text",
+        "date": "print the date and time",
+        "neofetch": "show system info, with style",
+        "theme": "switch to light, dark or auto",
+        "lang": "switch the language (en, de)",
+        "contact": "get in touch",
+        "history": "list the commands you typed",
+        "clear": "clear the screen (or Ctrl+L)",
+        "exit": "close the terminal"
+      },
+      "whoami": "Web developer from Germany. Builds things for the web, mostly with React, Next.js and Shopware.",
+      "levels": {
+        "1": "Basics",
+        "2": "Familiar",
+        "3": "Experienced",
+        "4": "Fluent"
+      },
+      "files": {
+        "about": [
+          "Hi, I'm Fabian.",
+          "I'm a web developer from Germany who likes clean interfaces, fast pages and well-named variables.",
+          "Run cat skills.txt for my stack, or ls projects to see what I've built."
+        ],
+        "contact": [
+          "GitHub: github.com/Fabian-Kleine",
+          "The quickest way to reach me is the contact form. Run contact to open it."
+        ],
+        "secret": [
+          "You found the secret file.",
+          "The secret is: there is no secret. But you clearly read source code for fun, so we should talk.",
+          "Run hire-me."
+        ]
+      },
+      "notFound": "{command}: no such file or directory: {path}",
+      "notDirectory": "{command}: not a directory: {path}",
+      "isDirectory": "cat: {path}: Is a directory",
+      "outsideHome": "cd: there is nothing outside the home folder. Trust me.",
+      "cdProject": "{name} is a project, not a folder. Try open {name}.",
+      "catUsage": "usage: cat [file]",
+      "catProject": "{name} is a project. Run open {name} to see it in the browser.",
+      "openUsage": "usage: open [project | /path]",
+      "openFile": "There's no text editor here. Try cat {name}.",
+      "opening": "Opening {path} in the browser…",
+      "themeUsage": "usage: theme [light | dark | auto] (now: {current})",
+      "themeSet": "Theme set to {mode}.",
+      "light": "Light",
+      "dark": "Dark",
+      "langUsage": "usage: lang [en | de] (now: {current})",
+      "langSame": "Already speaking that one.",
+      "langSet": "Switching language…",
+      "contact": "Opening the contact section…",
+      "hireMe": "Excellent decision. Opening the contact section…",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "coffeeLevel": "dangerously high",
+      "notCommand": "fksh: command not found: {name}",
+      "sudoUsage": "usage: sudo [command]",
+      "sudoPassword": "[sudo] password for {user}: ********",
+      "sudoDenied": "{user} is not in the sudoers file. This incident will be reported.",
+      "sandwich": "What? Make it yourself.",
+      "sandwichSudo": "Okay.",
+      "make": "make: *** No rule to make target. Did you mean make me a sandwich?",
+      "rmSteps": [
+        "Deleting /System…",
+        "Deleting /Users/fabian/projects…",
+        "Deleting node_modules (this may take a few years)…",
+        "Deleting the last backup…"
+      ],
+      "rmDone": "Just kidding. Everything is still here.",
+      "rmDenied": "rm: permission denied. This portfolio is read-only.",
+      "vim": "You are now trapped in vim. Just kidding, there is no vim here, so for once you can't get stuck.",
+      "nano": "nano is a fine choice, but there's nothing here to edit.",
+      "emacs": "emacs is a great operating system. It just lacks a decent text editor.",
+      "sl": "You typed sl instead of ls. Choo choo!",
+      "cowDefault": "Moo. Hire Fabian.",
+      "fortunes": [
+        "There are 10 kinds of people: those who understand binary and those who don't.",
+        "It works on my machine. And now it works on your desktop too.",
+        "A good programmer looks both ways before crossing a one-way street.",
+        "99 little bugs in the code. Take one down, patch it around, 127 little bugs in the code.",
+        "The best code is no code at all.",
+        "Weeks of coding can save you hours of planning.",
+        "There are two hard things in computer science: cache invalidation, naming things and off-by-one errors.",
+        "!false. It's funny because it's true."
+      ],
+      "teapot": "Error 418: I'm a teapot.",
+      "brew": "Homebrew is out of beer. Try brew coffee.",
+      "npmUsage": "{name}: the only command anyone ever runs is {name} install.",
+      "npmSteps": [
+        "⠋ resolving dependencies…",
+        "⠙ downloading half of the internet…",
+        "added 1337 packages, and audited 1338 packages in 42s",
+        "found 0 vulnerabilities (that we know of)"
+      ],
+      "gitBlame": "It was me. It's always me.",
+      "gitForce": "Not on a Friday.",
+      "gitCommit": "[main 1a2b3c4] fix: fix the fix of the previous fix",
+      "gitStatus": "On branch main. Nothing to commit, working tree clean. Unlike my desk.",
+      "ping": "Connection is fine. Still fast.",
+      "hello": "Hi there! Type help if you need a hand.",
+      "shutdown": "Nice try. This desktop stays up as long as you do."
+    },
+    "mobile": {
+      "title": "Made for bigger screens",
+      "text": "The desktop needs a menu bar, windows and a dock, which don't fit on a phone. Open this page on a computer or tablet.",
+      "back": "Back to the website"
+    }
+  }
+}
