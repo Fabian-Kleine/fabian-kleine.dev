@@ -388,10 +388,13 @@ const drawTextSource = async (
 ): Promise<HTMLCanvasElement | null> => {
   const size = 320;
   const font = `${fontWeight} ${size}px ${fontFamily}`;
+  // local addition: a failed load no longer gives up. The load rejects as soon as any face in the stack fails,
+  // and next/font's fallback faces point at local("Arial"), which Android lacks, so there the metal never drew
+  // although the real font had loaded; a face that really failed just draws in the next font of the stack
   try {
     await document.fonts?.load(font, text);
   } catch {
-    return null;
+    // keep going
   }
   const probe = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
   probe.font = font;
