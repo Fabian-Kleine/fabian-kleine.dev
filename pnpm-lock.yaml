@@ -38,6 +38,9 @@ importers:
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.2(@babel/core@7.29.20)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      '@vercel/firewall':
+        specifier: ^2.0.2
+        version: 2.0.2
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -2172,6 +2175,10 @@ packages:
         optional: true
       vue-router:
         optional: true
+
+  '@vercel/firewall@2.0.2':
+    resolution: {integrity: sha512-VrXNShq9JdvXnUio/29Pdb9HTdEaUHV8Q8PulV8arUfWwB5sMwgqbqaSIRf6E0DvHTmVLioBp+vegWkDinR2eQ==}
+    engines: {node: '>= 22'}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -6336,6 +6343,8 @@ snapshots:
     optionalDependencies:
       next: 16.5.2(@babel/core@7.29.20)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
+
+  '@vercel/firewall@2.0.2': {}
 
   acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:

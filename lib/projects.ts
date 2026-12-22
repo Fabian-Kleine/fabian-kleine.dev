@@ -11,6 +11,8 @@ type ProjectModule = { default: React.ComponentType<{ components?: MDXComponents
  * falls back to that language; `locale` on the result says which one was loaded.
  */
 export async function loadProject(slug: string, locale: Locale) {
+    if (!config.projects.projectsSlugs.includes(slug)) return null;
+
     for (const candidate of [locale, ...locales.filter((l) => l !== locale)]) {
         try {
             const project = await import(`@/projects/${candidate}/${slug}.mdx`) as ProjectModule;

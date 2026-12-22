@@ -137,6 +137,7 @@
       "messageRequired": "Nachricht fehlt",
       "privacyRequired": "Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.",
       "sendFailed": "Die Nachricht konnte nicht gesendet werden. Versuch es bitte später noch einmal.",
+      "rateLimited": "Zu viele Kontaktanfragen. Bitte warte einige Minuten, bevor du es erneut versuchst.",
       "unknown": "Da ist etwas schiefgelaufen"
     }
   },

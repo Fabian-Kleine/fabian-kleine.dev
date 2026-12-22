@@ -129,7 +129,7 @@ export default function ContactDialog({ children, open, onOpenChange, onCloseAut
         store.setIsLoading(true);
         try {
             const result = await sendContactMessage({ name, email, subject, message });
-            if (!result.success) throw new Error(t("errors.sendFailed"));
+            if (!result.success) throw new Error(t(result.rateLimited ? "errors.rateLimited" : "errors.sendFailed"));
             store.setName("");
             store.setEmail("");
             store.setSubject("");

@@ -42,6 +42,7 @@ export const packages: Source[] = [
     { name: "tailwind-merge", href: "https://github.com/dcastil/tailwind-merge", license: "MIT" },
     { name: "tw-animate-css", href: "https://github.com/Wombosvideo/tw-animate-css", license: "MIT" },
     { name: "Vercel Analytics", href: "https://github.com/vercel/analytics", license: "MIT" },
+    { name: "Vercel Firewall SDK", href: "https://github.com/vercel/vercel/tree/main/packages/firewall", license: "Apache-2.0" },
 ];
 
 /** Development dependencies in package.json */

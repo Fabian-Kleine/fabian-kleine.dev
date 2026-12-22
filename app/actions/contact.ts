@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getLocale, getTranslations } from "next-intl/server";
 import { contactFromTemplate, contactToTemplate } from "@/lib/mail-templates";
 import { mailLogo } from "@/lib/mail-logo";
+import { isContactRateLimited } from "@/lib/contact-rate-limit";
 
 const contactSchema = z.object({
     name: z.string().trim().min(1).max(200),
@@ -15,7 +16,7 @@ const contactSchema = z.object({
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
-export type ContactResult = { success: true } | { success: false; error: string };
+export type ContactResult = { success: true } | { success: false; error: string; rateLimited?: true };
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -102,6 +103,15 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
 
     if (!transporter) {
         console.error("Contact form: MAIL_HOST, MAIL_PORT, MAIL_USER or MAIL_PASS is not set");
+        return { success: false, error: "Server configuration error. Please try again later." };
+    }
+
+    try {
+        if (await isContactRateLimited(data.email)) {
+            return { success: false, error: "Too many contact requests. Please try again later.", rateLimited: true };
+        }
+    } catch (error) {
+        console.error("Contact form: rate limit check failed", error);
         return { success: false, error: "Server configuration error. Please try again later." };
     }
 

@@ -137,6 +137,7 @@
       "messageRequired": "Message is required",
       "privacyRequired": "Please confirm that you have read the privacy policy",
       "sendFailed": "Failed to send message. Please try again later.",
+      "rateLimited": "Too many contact requests. Please wait a few minutes before trying again.",
       "unknown": "An unknown error occurred"
     }
   },
