@@ -1,0 +1,78 @@
+export const metadata = {
+    title: "Quayside",
+    description: "Eine Mac-App, die die Webserver deiner Coding-Agents zeigt, mit Branch und den geänderten Seiten.",
+    icon: "/apps/quayside/icon.webp",
+    headline: "Jeder Dev-Server.\nAlles im Blick.",
+    intro: "Coding-Agents starten überall Webserver. Quayside zeigt, auf welchem Port jeder läuft, aus welchem Branch und Worktree er kommt und welche Seiten die Änderungen betreffen. Öffnen oder beenden kannst du ihn mit einem Klick.",
+    os: "macos",
+    language: { name: "Swift", icon: "swift" },
+    img: { light: "/apps/quayside/preview-light.png", dark: "/apps/quayside/preview-dark.png" },
+    color: "indigo",
+    platform: "macOS 15 oder neuer",
+    version: "0.1.0",
+    download: "https://github.com/Fabian-Kleine/quayside/releases/latest",
+    github: "https://github.com/Fabian-Kleine/quayside",
+    featuresTitle: "Wissen, was läuft.\nUnd woher es kommt.",
+    features: [
+        {
+            title: "Agents melden sich an.",
+            text: "Ein kleiner MCP-Server steckt in der App, über den Claude Code und Codex melden, was sie starten.",
+            icon: "plugs-connected",
+        },
+        {
+            title: "Branch und Worktree.",
+            text: "Live aus Git gelesen, damit du zwei Kopien eines Projekts nie verwechselst.",
+            icon: "git-branch",
+        },
+        {
+            title: "Direkt zur Änderung.",
+            text: "Jeder Server listet seine betroffenen Seiten, einen Klick entfernt.",
+            icon: "list-checks",
+        },
+        {
+            title: "Beendet heißt beendet.",
+            text: "Kill beendet den Server und das Skript, das ihn gestartet hat. So kommt er nicht zurück.",
+            icon: "stop-circle",
+        },
+        {
+            title: "Watch Mode.",
+            text: "Zeigt jeden Webserver auf den Ports 3000 bis 8999, auch wenn ihn niemand gemeldet hat.",
+            icon: "eye",
+        },
+        {
+            title: "Container inklusive.",
+            text: "Verwalte Docker- und Colima-Container im selben Fenster.",
+            icon: "cube",
+        },
+    ],
+    install: [
+        "Verschiebe Quayside in den Ordner Programme. Die Befehle, die deine Agents verbinden, zeigen dorthin.",
+        "Die App ist nur ad hoc signiert. Falls macOS sie blockiert, führe einmal xattr -dr com.apple.quarantine /Applications/Quayside.app aus.",
+        "Öffne in der App Connect agents und führe den Befehl für Claude Code oder Codex aus.",
+    ],
+}
+
+# So melden sich Agents an
+
+Quayside bringt einen kleinen MCP-Server mit. Einmal verbunden, fordert er deine Agents auf, jeden gestarteten Webserver anzumelden:
+
+```sh
+claude mcp add --scope user port-manager -- '/Applications/Quayside.app/Contents/MacOS/portmanager-mcp'
+codex mcp add port-manager -- '/Applications/Quayside.app/Contents/MacOS/portmanager-mcp'
+```
+
+Ein Agent hat dann drei Tools: `register_server` trägt einen Server mit Worktree und betroffenen Seiten ein, `list_servers` zeigt, welche Ports belegt sind, und `unregister_server` entfernt einen Eintrag, ohne etwas zu beenden.
+
+Die Einträge liegen in einer Datei auf deinem Mac, Agents können sich also auch anmelden, wenn die App geschlossen ist. Vergisst es einer, erscheint sein Server trotzdem unter „Not registered“, solange er aus einem Git-Checkout läuft.
+
+# Watch Mode ohne Rauschen
+
+Der Watch Mode zeigt die Webserver auf den Ports 3000 bis 8999, egal von wo sie laufen. Um sie von Datenbanken und anderen Diensten zu unterscheiden, schickt Quayside jedem neuen Prozess eine kleine HTTP-Anfrage, `OPTIONS *`, und versucht es ohne Antwort noch ein paar Mal. Sie betrifft den Server als Ganzes, es wird also keine Seite gebaut oder ausgeführt. Standardmäßig ist der Watch Mode aus.
+
+# Den richtigen Prozess beenden
+
+Nur den Prozess auf dem Port zu beenden reicht oft nicht, denn `npm run dev` oder `nodemon` starten ihn womöglich neu. Deshalb beendet Quayside auch seine Kindprozesse und den Runner darüber. Erst höflich mit SIGTERM, nach drei Sekunden mit SIGKILL.
+
+- Der Agent, das Terminal oder der Editor, von dem alles ausging, bleibt unberührt.
+- Übernimmt ein anderes Projekt einen Port, sagt die App das und bietet nicht an, es als den angemeldeten Server zu beenden.
+- Prozesse, die Container-Ports weiterleiten, werden nie beendet, denn das würde alle Container abschneiden.
