@@ -233,6 +233,9 @@
     "viewCode": "View source code",
     "free": "Free and open source",
     "version": "Version {version}",
+    "vibeCoded": "Vibe coded",
+    "vibeCodedTooltip": "A tool I use myself, written by AI without a code review from me.",
+    "vibeCodedNote": "{title} is vibe coded: a tool I use myself, written by AI without a code review from me.",
     "downloadEyebrow": "Download",
     "downloadTitle": "Get {title}.",
     "downloadLead": "Free and open source, for {platform}.",
@@ -302,11 +305,11 @@
           },
           "review": {
             "name": "Reviewed",
-            "text": "Every published change, one by one."
+            "text": "Every change in my projects, one by one."
           },
           "internal": {
             "name": "Vibe coding",
-            "text": "Only for internal tools."
+            "text": "Only for small tools I use myself."
           }
         }
       },

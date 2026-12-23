@@ -6,6 +6,7 @@ import { ArrowUpRightIcon, BugIcon, CodeIcon, DownloadSimpleIcon, InfoIcon, Note
 
 import { AppFeatureIcon } from "@/components/app/app-feature-icon";
 import { AppScreenshot } from "@/components/app/app-screenshot";
+import { VibeCoded } from "@/components/app/vibe-coded";
 import { TypographyH2, TypographyH3, TypographyH4 } from "@/components/blog/typography";
 import { ChevronLink } from "@/components/chevron-link";
 import { LocalNav } from "@/components/local-nav";
@@ -102,6 +103,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                             </div>
                             <p className="text-xs text-muted-foreground">
                                 {[t("free"), metadata.platform, metadata.version && t("version", { version: metadata.version })].filter(Boolean).join(" · ")}
+                                {metadata.vibeCoded && <>{"\u00a0· "}<VibeCoded /></>}
                             </p>
                         </div>
                     </div>
@@ -178,6 +180,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                             <ChevronLink href={metadata.download} external>{t("allReleases")}</ChevronLink>
                         </p>
                     ) : null}
+
+                    {/* fine print, spelling out the hero's "Vibe coded" where the app is downloaded */}
+                    {metadata.vibeCoded && (
+                        <p className="mt-6 text-center text-xs text-muted-foreground text-pretty">{t("vibeCodedNote", { title: metadata.title })}</p>
+                    )}
 
                     {metadata.install?.length ? (
                         <div className={cn(narrow, "mt-[clamp(4rem,9vw,6rem)]")}>

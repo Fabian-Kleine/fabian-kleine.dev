@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { DownloadSimpleIcon, ImageIcon } from "@phosphor-icons/react";
 
+import { VibeCoded } from "@/components/app/vibe-coded";
 import { Button } from "@/components/ui/button";
 import { ChevronLink } from "@/components/chevron-link";
 import { DeviceFrame } from "@/components/home/device-frame";
@@ -13,7 +14,7 @@ import { devices } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 import type { App } from "@/lib/apps";
 
-export type ShowcaseApp = Pick<App, "route" | "title" | "description" | "icon" | "img" | "download" | "platform" | "language" | "version"> & {
+export type ShowcaseApp = Pick<App, "route" | "title" | "description" | "icon" | "img" | "download" | "platform" | "language" | "version" | "vibeCoded"> & {
     /** the app's color as a CSS color (`appColors`), for its specs */
     accent: string;
 };
@@ -201,6 +202,7 @@ export function AppsShowcase({ apps }: { apps: ShowcaseApp[] }) {
                                             </div>
                                         ))}
                                     </dl>
+                                    {app.vibeCoded && <p className="text-xs"><VibeCoded /></p>}
                                 </div>
                             ))}
                         </div>
