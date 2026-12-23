@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { APP_SLOTS, AppsHero, CHICLET_SLOTS, type Chiclet } from "@/components/app/apps-hero";
+import { VibeCoded } from "@/components/app/vibe-coded";
 import { ChevronLink } from "@/components/chevron-link";
 import { container } from "@/components/section";
 import { config } from "@/config";
@@ -69,6 +70,7 @@ export default async function Apps() {
                                         </div>
                                     ))}
                                 </dl>
+                                {app.vibeCoded && <p className="mt-3 text-xs"><VibeCoded side="top" /></p>}
                                 <ChevronLink href={`/apps/${app.route}`} className="mt-4">
                                     {t("learnMore")}
                                     <span className="sr-only"> {t("about", { title: app.title })}</span>

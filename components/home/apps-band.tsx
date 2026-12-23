@@ -17,7 +17,7 @@ export async function AppsBand() {
 
     return (
         <Section id="apps" surface title={t("title")} lead={t("lead")} action={<ChevronLink href="/apps">{tPage("back")}</ChevronLink>} className="overflow-x-clip">
-            <AppsShowcase apps={apps.map(({ route, title, description, icon, img, download, platform, language, version, color }) => ({ route, title, description, icon, img, download, platform, language, version, accent: appColors[color] }))} />
+            <AppsShowcase apps={apps.map(({ route, title, description, icon, img, download, platform, language, version, vibeCoded, color }) => ({ route, title, description, icon, img, download, platform, language, version, vibeCoded, accent: appColors[color] }))} />
         </Section>
     );
 }

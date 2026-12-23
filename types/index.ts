@@ -94,6 +94,8 @@ export interface AppMetaData {
     platform: string;
     color: AppColor;
     version?: string;
+    /** written by AI without a code review: marked as "Vibe coded" in small print wherever the app is shown (set it in every language) */
+    vibeCoded?: boolean;
     /** where the hero's download button leads: the latest release, a store page */
     download: string;
     github?: string;
