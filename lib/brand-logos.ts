@@ -29,6 +29,7 @@ import { RollupLogo } from "@/components/logos/rollup";
 import { ShadcnUiLogo } from "@/components/logos/shadcn-ui";
 import { StorybookLogo } from "@/components/logos/storybook";
 import { SupabaseLogo } from "@/components/logos/supabase";
+import { SwiftLogo } from "@/components/logos/swift";
 import { SymfonyLogo } from "@/components/logos/symfony";
 import { TailwindcssLogo } from "@/components/logos/tailwindcss";
 import { TypescriptLogo } from "@/components/logos/typescript";
@@ -80,6 +81,7 @@ export const brandLogos: Record<string, { Logo: LogoComponent; color: string; mo
     "shadcnui": { Logo: ShadcnUiLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "storybook": { Logo: StorybookLogo as LogoComponent, color: "#ff4785", mono: true, themed: true },
     "supabase": { Logo: SupabaseLogo as LogoComponent, color: "#3fcf8e", mono: true, themed: true },
+    "swift": { Logo: SwiftLogo as LogoComponent, color: "#f05138", mono: true, themed: false },
     "symfony": { Logo: SymfonyLogo as LogoComponent, color: "#000000", mono: true, themed: true },
     "tailwindcss": { Logo: TailwindcssLogo as LogoComponent, color: "#06b6d4", mono: true, themed: true },
     "typescript": { Logo: TypescriptLogo as LogoComponent, color: "#3178c6", mono: true, themed: false },

@@ -1,0 +1,78 @@
+export const metadata = {
+    title: "Quayside",
+    description: "A Mac app that shows the web servers your coding agents run, with their branch and the pages they changed.",
+    icon: "/apps/quayside/icon.webp",
+    headline: "Every dev server.\nOne clear view.",
+    intro: "Coding agents start web servers all over the place. Quayside shows which port each one is on, which branch and worktree it runs from, and which pages the changes affect. Open or stop it with a click.",
+    os: "macos",
+    language: { name: "Swift", icon: "swift" },
+    img: { light: "/apps/quayside/preview-light.png", dark: "/apps/quayside/preview-dark.png" },
+    color: "indigo",
+    platform: "macOS 15 or later",
+    version: "0.1.0",
+    download: "https://github.com/Fabian-Kleine/quayside/releases/latest",
+    github: "https://github.com/Fabian-Kleine/quayside",
+    featuresTitle: "Know what is running.\nAnd where it came from.",
+    features: [
+        {
+            title: "Agents check in.",
+            text: "A small MCP server ships inside the app, so Claude Code and Codex can announce what they start.",
+            icon: "plugs-connected",
+        },
+        {
+            title: "Branch and worktree.",
+            text: "Read live from git, so two copies of one project never get mixed up.",
+            icon: "git-branch",
+        },
+        {
+            title: "Straight to the change.",
+            text: "Each server lists its affected pages, one click away.",
+            icon: "list-checks",
+        },
+        {
+            title: "Stopped means stopped.",
+            text: "Kill ends the server and the script that started it, so it doesn't come back.",
+            icon: "stop-circle",
+        },
+        {
+            title: "Watch mode.",
+            text: "Lists every web server on ports 3000 to 8999, even ones nobody announced.",
+            icon: "eye",
+        },
+        {
+            title: "Containers too.",
+            text: "Manage Docker and Colima containers in the same window.",
+            icon: "cube",
+        },
+    ],
+    install: [
+        "Move Quayside to your Applications folder. The commands that connect your agents point there.",
+        "It is only ad-hoc signed. If macOS blocks it, run xattr -dr com.apple.quarantine /Applications/Quayside.app once.",
+        "Open Connect agents in the app and run the command for Claude Code or Codex.",
+    ],
+}
+
+# How agents check in
+
+Quayside ships with a small MCP server. Connect it once, and it tells your agents to register every web server they start:
+
+```sh
+claude mcp add --scope user port-manager -- '/Applications/Quayside.app/Contents/MacOS/portmanager-mcp'
+codex mcp add port-manager -- '/Applications/Quayside.app/Contents/MacOS/portmanager-mcp'
+```
+
+An agent then has three tools: `register_server` adds a server with its worktree and affected pages, `list_servers` shows which ports are taken, and `unregister_server` removes an entry without stopping anything.
+
+Registrations live in a file on your Mac, so agents can check in while the app is closed. If one forgets, its server still shows up under "Not registered", as long as it runs from a git checkout.
+
+# Watch mode without the noise
+
+Watch mode lists the web servers on ports 3000 to 8999, wherever they run from. To tell them from databases and other services, Quayside sends each new process one small HTTP request, `OPTIONS *`, and retries a few times if there is no answer. That concerns the server as a whole, so no page gets built or run. Watch mode is off by default.
+
+# Stopping the right process
+
+Stopping only the process on the port is often not enough, since `npm run dev` or `nodemon` may start it again. So Quayside also stops its children and the runner above it. It asks politely with SIGTERM first and sends SIGKILL after three seconds.
+
+- The agent, terminal or editor that started it all is left alone.
+- If a different project takes over a port, the app says so and won't offer to kill it as the registered server.
+- Processes that forward container ports are never killed, since that would cut off every container.

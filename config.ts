@@ -114,6 +114,7 @@ export const config: Config = {
         appsSlugs: [
             "powertoys-game-guard",
             "web-screenshot",
+            "quayside",
         ],
     },
     techStack: [

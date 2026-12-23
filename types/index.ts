@@ -47,7 +47,7 @@ export interface ProjectFeature extends FeatureShot {
 }
 
 /** icons an app's feature tiles can show, by Phosphor name (registered in components/app/app-feature-icon.tsx) */
-export type AppFeatureIcon = "game-controller" | "eye" | "timer" | "shield-check" | "list-checks" | "lifebuoy" | "devices" | "arrows-vertical" | "plugs-connected" | "moon" | "terminal-window";
+export type AppFeatureIcon = "game-controller" | "eye" | "timer" | "shield-check" | "list-checks" | "lifebuoy" | "devices" | "arrows-vertical" | "plugs-connected" | "moon" | "terminal-window" | "git-branch" | "stop-circle" | "cube";
 
 /** a tile of an app page's features section */
 export interface AppFeature {
